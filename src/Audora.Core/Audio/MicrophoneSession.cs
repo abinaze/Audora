@@ -6,9 +6,10 @@ using NAudio.Wave;
 namespace Audora.Core.Audio;
 
 /// <summary>
-/// Listens to one microphone and cleans its voice. It never saves, plays or sends the sound. It only measures
+/// Listens to one microphone and cleans its voice. It never writes sound to disk, plays it or sends it. It measures
 /// loudness. Nothing starts until <see cref="Start"/>, and noise removal stays off until it is switched on. If the
-/// microphone cannot be opened, <see cref="Start"/> says why instead of throwing.
+/// microphone cannot be opened, <see cref="Start"/> says why instead of throwing. With <see cref="RecordVoice"/> on, the
+/// voice is also kept in memory, before and after cleaning, so a test can be played back.
 /// </summary>
 public sealed class MicrophoneSession : IDisposable
 {
@@ -22,6 +23,8 @@ public sealed class MicrophoneSession : IDisposable
     private readonly string _appFolder;
     private string _engine = NoiseEngines.Default;
     private NoiseEngineSelector? _selector;
+    private MicrophoneRecording? _recording;
+    private bool _recordVoice;
     private bool _disposed;
 
     public MicrophoneSession(string deviceId, string? appFolder = null)
@@ -71,6 +74,10 @@ public sealed class MicrophoneSession : IDisposable
             {
                 _noiseRemoval = value;
                 cleaner = _cleaner;
+                if (value)
+                {
+                    _recording?.MarkCleaningOn();
+                }
             }
 
             if (cleaner is not null)
@@ -155,6 +162,41 @@ public sealed class MicrophoneSession : IDisposable
         }
     }
 
+    /// <summary>
+    /// Keeps the voice of this session in memory, before and after cleaning, so a test can be played back.
+    /// Nothing is written to disk or sent. Set it before <see cref="Start"/>.
+    /// </summary>
+    public bool RecordVoice
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _recordVoice;
+            }
+        }
+
+        set
+        {
+            lock (_gate)
+            {
+                _recordVoice = value;
+            }
+        }
+    }
+
+    /// <summary>The voice recorded since the latest <see cref="Start"/>, or null. It stays after <see cref="Stop"/>.</summary>
+    public MicrophoneRecording? Recording
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _recording;
+            }
+        }
+    }
+
     /// <summary>True when noise removal could not start or stopped working. The sound is then left untouched.</summary>
     public bool NoiseRemovalFailed
     {
@@ -222,6 +264,13 @@ public sealed class MicrophoneSession : IDisposable
                 Channels = format.Channels;
                 cleaner.Strength = _strength;
                 cleaner.Enabled = _noiseRemoval;
+                _recording = _recordVoice ? new MicrophoneRecording(format.SampleRate) : null;
+                if (_recording is not null && _noiseRemoval)
+                {
+                    _recording.MarkCleaningOn();
+                }
+
+                cleaner.Recording = _recording;
                 capture.DataAvailable += OnData;
                 capture.RecordingStopped += OnStopped;
                 capture.StartRecording();

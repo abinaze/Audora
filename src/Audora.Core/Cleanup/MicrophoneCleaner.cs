@@ -1,3 +1,4 @@
+using Audora.Core.Audio;
 using NAudio.Wave;
 using NAudio.Wave.SampleProviders;
 
@@ -10,7 +11,7 @@ public readonly record struct MicrophoneLevels(float InputPeak, float InputRms, 
 /// Cleans the voice in the sound of one microphone. Feed it the bytes a Windows capture gives you (32-bit float,
 /// mono or stereo) with <see cref="Push"/>, then collect the cleaned mono sound with <see cref="ReadAvailable"/>.
 /// The output has the sample rate of the microphone. Until it is switched on it changes nothing. If the cleaning
-/// fails, the sound passes through untouched. It never saves or sends any sound.
+/// fails, the sound passes through untouched. It never writes sound to disk or sends it. A <see cref="Recording"/> can keep it in memory.
 /// </summary>
 public sealed class MicrophoneCleaner : IDisposable
 {
@@ -23,6 +24,7 @@ public sealed class MicrophoneCleaner : IDisposable
     private readonly string? _reason;
     private readonly float[] _scratch = new float[4800];
     private float _outputPeak;
+    private volatile MicrophoneRecording? _recording;
     private double _outputSquares;
     private long _outputSamples;
     private bool _disposed;
@@ -55,12 +57,22 @@ public sealed class MicrophoneCleaner : IDisposable
             mono = new StereoToMonoSampleProvider(mono);
         }
 
-        _inputTap = new LevelTap(mono);
+        _inputTap = new LevelTap(mono, (data, offset, count) => _recording?.AppendOriginal(data, offset, count));
         _cleaner = new VoiceCleanupSampleProvider(_inputTap, denoiserFactory, resampleIfNeeded: true);
     }
 
     /// <summary>True when this microphone's sound can be handled.</summary>
     public bool IsSupported => _cleaner is not null;
+
+    /// <summary>
+    /// Keeps the sound in memory while it is set: the mono sound before cleaning and the sound after it.
+    /// Set it before the sound flows. Nothing is written to disk or sent.
+    /// </summary>
+    public MicrophoneRecording? Recording
+    {
+        get => _recording;
+        set => _recording = value;
+    }
 
     /// <summary>True when noise removal could not start or stopped working. The sound then passes through untouched.</summary>
     public bool Failed => _cleaner?.Failed ?? false;
@@ -140,6 +152,7 @@ public sealed class MicrophoneCleaner : IDisposable
                 }
 
                 Measure(read);
+                _recording?.AppendCleaned(_scratch, 0, read);
                 total += read;
                 sink?.Invoke(_scratch, read);
                 if (read < _scratch.Length)
@@ -206,13 +219,15 @@ public sealed class MicrophoneCleaner : IDisposable
     private sealed class LevelTap : ISampleProvider
     {
         private readonly ISampleProvider _inner;
+        private readonly Action<float[], int, int>? _onSamples;
         private float _peak;
         private double _squares;
         private long _samples;
 
-        public LevelTap(ISampleProvider inner)
+        public LevelTap(ISampleProvider inner, Action<float[], int, int>? onSamples = null)
         {
             _inner = inner;
+            _onSamples = onSamples;
         }
 
         public WaveFormat WaveFormat => _inner.WaveFormat;
@@ -233,6 +248,11 @@ public sealed class MicrophoneCleaner : IDisposable
             }
 
             _samples += read;
+            if (read > 0)
+            {
+                _onSamples?.Invoke(buffer, offset, read);
+            }
+
             return read;
         }
 
