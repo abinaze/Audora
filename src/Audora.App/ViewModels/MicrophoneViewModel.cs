@@ -31,7 +31,8 @@ public sealed class MicrophoneChoice
 
 /// <summary>
 /// The Microphone page. Nothing listens until you press Test, and a test stops by itself after 15 seconds. The sound
-/// is only measured: it is never saved, played or sent. The choices are remembered per microphone.
+/// is measured, and the voice of the last test is kept in memory so you can play it back and delete it. It is never
+/// written to disk or sent. The choices are remembered per microphone.
 /// </summary>
 public sealed class MicrophoneViewModel : ObservableObject, IDisposable
 {
@@ -48,6 +49,10 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     private double _noiseStrength = 100;
     private string _engine = NoiseEngines.Default;
     private string _engineText = string.Empty;
+    private readonly RecordingPlayer _player = new();
+    private MicrophoneRecording? _recording;
+    private string _recordingText = string.Empty;
+    private string? _playing;
     private bool _applying;
     private bool _testing;
     private int _elapsedMs;
@@ -77,6 +82,10 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
             }
         });
         TestCommand = new RelayCommand(ToggleTest, () => _selected is not null);
+        PlayBeforeCommand = new RelayCommand(() => PlayRecording(false), () => _recording is not null);
+        PlayAfterCommand = new RelayCommand(() => PlayRecording(true), () => _recording is not null);
+        DeleteRecordingCommand = new RelayCommand(DeleteRecording, () => _recording is not null);
+        _player.Finished += () => _ui.BeginInvoke(new Action(OnPlaybackFinished));
         ChooseEngineCommand = new RelayCommand(
             p =>
             {
@@ -95,6 +104,12 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     public RelayCommand TestCommand { get; }
 
     public RelayCommand ChooseEngineCommand { get; }
+
+    public RelayCommand PlayBeforeCommand { get; }
+
+    public RelayCommand PlayAfterCommand { get; }
+
+    public RelayCommand DeleteRecordingCommand { get; }
 
     public bool HasMicrophones => Microphones.Count > 0;
 
@@ -204,6 +219,20 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         private set => Set(ref _engineText, value);
     }
 
+    /// <summary>True when the voice of the last test is kept in memory.</summary>
+    public bool HasRecording => _recording is not null;
+
+    /// <summary>A plain paragraph about the kept recording.</summary>
+    public string RecordingText
+    {
+        get => _recordingText;
+        private set => Set(ref _recordingText, value);
+    }
+
+    public string PlayBeforeText => _playing == "Before" ? "Stop" : "Play before cleaning";
+
+    public string PlayAfterText => _playing == "After" ? "Stop" : "Play after cleaning";
+
     /// <summary>Lists the microphones that are connected now. Called when the page is shown.</summary>
     public void Refresh()
     {
@@ -238,7 +267,11 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     /// <summary>Stops a running test. Safe to call at any time.</summary>
     public void StopTest() => EndTest(true);
 
-    public void Dispose() => EndTest(false);
+    public void Dispose()
+    {
+        EndTest(false);
+        _player.Dispose();
+    }
 
     private void Select(MicrophoneChoice? choice)
     {
@@ -315,6 +348,7 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
             NoiseRemoval = _noiseRemoval,
             Strength = (float)(_noiseStrength / 100.0),
             Engine = _engine,
+            RecordVoice = true,
         };
 
         var watch = System.Diagnostics.Stopwatch.StartNew();
@@ -328,6 +362,8 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         }
 
         session.Stopped += OnSessionStopped;
+        StopPlayback();
+        ClearRecording();
         _session = session;
         _elapsedMs = 0;
         _peak = 0f;
@@ -431,8 +467,97 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
             Status = "Test stopped.";
         }
 
+        KeepRecording(session);
+
         Log.Info("Microphone test finished.");
         RaiseTestState();
+    }
+
+    private void KeepRecording(MicrophoneSession? session)
+    {
+        var recording = session?.Recording;
+        if (recording is null || recording.Duration < TimeSpan.FromMilliseconds(500))
+        {
+            return;
+        }
+
+        _recording = recording;
+        RecordingText = MicrophoneRecording.Describe(_selected?.Name, recording.Duration.TotalSeconds, recording.CleaningWasOn);
+        RaiseRecordingState();
+    }
+
+    private void ClearRecording()
+    {
+        if (_recording is null)
+        {
+            return;
+        }
+
+        _recording = null;
+        RecordingText = string.Empty;
+        RaiseRecordingState();
+    }
+
+    private void PlayRecording(bool cleaned)
+    {
+        var recording = _recording;
+        if (recording is null)
+        {
+            return;
+        }
+
+        var which = cleaned ? "After" : "Before";
+        if (_playing == which)
+        {
+            StopPlayback();
+            return;
+        }
+
+        StopPlayback();
+        var samples = cleaned ? recording.CleanedSamples() : recording.OriginalSamples();
+        var error = _player.Play(samples, recording.SampleRate);
+        if (error is not null)
+        {
+            Status = error;
+            return;
+        }
+
+        _playing = which;
+        RaiseRecordingState();
+    }
+
+    private void StopPlayback()
+    {
+        _player.Stop();
+        if (_playing is not null)
+        {
+            _playing = null;
+            RaiseRecordingState();
+        }
+    }
+
+    private void OnPlaybackFinished()
+    {
+        if (_playing is not null)
+        {
+            _playing = null;
+            RaiseRecordingState();
+        }
+    }
+
+    private void DeleteRecording()
+    {
+        StopPlayback();
+        ClearRecording();
+        Status = "The recording was deleted.";
+    }
+
+    private void RaiseRecordingState()
+    {
+        Raise(nameof(HasRecording));
+        Raise(nameof(PlayBeforeText));
+        Raise(nameof(PlayAfterText));
+        CommandManager.InvalidateRequerySuggested();
     }
 
     private void UpdateEngineText()
