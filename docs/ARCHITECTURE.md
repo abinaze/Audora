@@ -66,7 +66,7 @@ library that comes with the app. It works on 48 kHz sound in frames of 10 ms, on
   switches itself off and the sound passes through. By default it works only while a call app is in front: a call gate
   reads the app in front every 2 seconds, needs two checks in a row to agree, and runs only while Audora is on.
 - **Microphone.** The Microphone page opens one microphone only while you press Test, cleans its sound in memory and
-  shows the level before and after. Nothing is saved, played or sent.
+  shows the level before and after. The voice of the last test is kept in memory only, so it can be played back before and after cleaning, and is deleted when it is replaced, deleted or Audora closes. Nothing is written to disk or sent.
 
 It is not noise cancelling like noise-cancelling headphones. See [Noise removal](NOISE.md).
 

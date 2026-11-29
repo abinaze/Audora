@@ -20,7 +20,7 @@ enhancements and the Bluetooth profile.
 - Tones are made on your PC. No internet is needed.
 - A Stop button ends any test at once. Tests start quiet and never jump to a loud level.
 - Tests use shared mode only, never exclusive mode.
-- The microphone test never records or saves audio.
+- The microphone test never saves audio to disk. It keeps the voice of the last test in memory only, for playback, until you delete it or close Audora.
 - Results are real measurements, not a guessed health score.
 - Windows audio keeps working when the Audora engine is OFF.
 - A scan never changes a setting.

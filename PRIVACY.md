@@ -40,7 +40,7 @@ When you switch noise removal on for a device, the sound for that device is clea
 Nothing is recorded to disk or sent anywhere. It does not use the internet.
 
 The Microphone page listens to a microphone only while you press Test, for up to 15 seconds. It measures how loud
-the sound is and shows it. Nothing is recorded, saved, played or sent.
+the sound is and shows it. It also keeps your voice from the last test in memory, before and after cleaning, so you can play it back. It stays in memory only: it is deleted when you press Delete, start another test or close Audora. It is never written to disk or sent anywhere.
 
 Noise removal on a device works only while a call app is in front, unless you switch Only during calls off. To tell,
 Audora reads the name and window title of the app in front of you, on your computer, as Smart mode does. Nothing is

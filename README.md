@@ -82,7 +82,7 @@ per-device delay lines them up. More detail in [docs/ARCHITECTURE.md](docs/ARCHI
 
 ## Privacy
 
-No account, no telemetry, no cloud, no ads. Audio is never recorded or sent anywhere.
+No account, no telemetry, no cloud, no ads. Audio is never saved to disk or sent anywhere.
 Read the short [privacy note](PRIVACY.md).
 
 ## Contributing

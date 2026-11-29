@@ -17,7 +17,7 @@
     <StackPanel MaxWidth="820" HorizontalAlignment="Left">
       <TextBlock Text="Microphone" FontSize="22" FontWeight="SemiBold"/>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"
-                 Text="Try noise removal on a microphone. Nothing listens until you press Test, a test stops by itself after 15 seconds, and the sound is only measured. It is never saved, played or sent."/>
+                 Text="Try noise removal on a microphone. Nothing listens until you press Test, and a test stops by itself after 15 seconds. You can play back your voice from the last test, before and after cleaning. It stays in memory only and is never saved to disk or sent."/>
 
       <TextBlock Text="Microphone" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
       <ItemsControl ItemsSource="{Binding Microphones}" ItemTemplate="{StaticResource MicrophoneChoiceTemplate}">
@@ -109,6 +109,25 @@
             <TextBlock Grid.Column="2" Text="{Binding OutputText}" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Foreground="{DynamicResource MutedBrush}"/>
           </Grid>
+        </StackPanel>
+      </Border>
+
+      <Border Style="{StaticResource Card}" Margin="0,0,0,14" Visibility="{Binding HasRecording, Converter={StaticResource BoolToVis}}">
+        <StackPanel>
+          <TextBlock Text="Your last test" FontSize="14" FontWeight="SemiBold"/>
+          <TextBlock Text="{Binding RecordingText}" Margin="0,6,0,12" FontSize="12" TextWrapping="Wrap"
+                     Foreground="{DynamicResource MutedBrush}"/>
+          <StackPanel Orientation="Horizontal">
+            <Button Content="{Binding PlayBeforeText}" Command="{Binding PlayBeforeCommand}"
+                    Style="{StaticResource AudoraButton}" MinWidth="170"
+                    ToolTip="Plays your voice as the microphone heard it, before noise removal."/>
+            <Button Content="{Binding PlayAfterText}" Command="{Binding PlayAfterCommand}"
+                    Style="{StaticResource AudoraButton}" MinWidth="170" Margin="10,0,0,0"
+                    ToolTip="Plays your voice after noise removal."/>
+            <Button Content="Delete" Command="{Binding DeleteRecordingCommand}"
+                    Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
+                    ToolTip="Deletes the recording from memory."/>
+          </StackPanel>
         </StackPanel>
       </Border>
 

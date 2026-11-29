@@ -54,7 +54,7 @@ works: it keeps speech and removes the rest, and music is not speech. Keep it **
 
 The Microphone page tries noise removal on a microphone. Pick one, switch noise removal on and press Test. It
 listens for 15 seconds, shows the level before and after cleaning, and says how much quieter the sound became.
-Nothing listens until you press Test. The sound is only measured. It is never saved, played or sent.
+Nothing listens until you press Test. Your voice from the last test is kept in memory, so you can play it back before and after cleaning and hear what noise removal did. Press Delete to remove it. A new test replaces it, and closing Audora deletes it. It is never written to disk or sent.
 
 In our tests with a USB microphone, speech passed through within about 0.2 dB, while hiss and some sudden
 non-speech sounds dropped by 13 to 37 dB. Background talk or music may show little change, because the model
