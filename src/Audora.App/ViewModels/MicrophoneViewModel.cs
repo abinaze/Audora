@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Diagnostics;
 using System.Windows.Input;
 using System.Windows.Threading;
 using Audora.App.Infrastructure;
@@ -53,6 +54,7 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     private MicrophoneRecording? _recording;
     private string _recordingText = string.Empty;
     private string? _playing;
+    private string _unavailableText = string.Empty;
     private bool _applying;
     private bool _testing;
     private int _elapsedMs;
@@ -86,6 +88,8 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         PlayAfterCommand = new RelayCommand(() => PlayRecording(true), () => _recording is not null);
         DeleteRecordingCommand = new RelayCommand(DeleteRecording, () => _recording is not null);
         _player.Finished += () => _ui.BeginInvoke(new Action(OnPlaybackFinished));
+        RefreshCommand = new RelayCommand(Refresh);
+        OpenSoundSettingsCommand = new RelayCommand(OpenSoundSettings);
         ChooseEngineCommand = new RelayCommand(
             p =>
             {
@@ -110,6 +114,10 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     public RelayCommand PlayAfterCommand { get; }
 
     public RelayCommand DeleteRecordingCommand { get; }
+
+    public RelayCommand RefreshCommand { get; }
+
+    public RelayCommand OpenSoundSettingsCommand { get; }
 
     public bool HasMicrophones => Microphones.Count > 0;
 
@@ -233,6 +241,21 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
 
     public string PlayAfterText => _playing == "After" ? "Stop" : "Play after cleaning";
 
+    /// <summary>Microphones Windows knows but cannot use now, and why. Audora does not change these.</summary>
+    public string UnavailableText
+    {
+        get => _unavailableText;
+        private set
+        {
+            if (Set(ref _unavailableText, value))
+            {
+                Raise(nameof(HasUnavailable));
+            }
+        }
+    }
+
+    public bool HasUnavailable => _unavailableText.Length > 0;
+
     /// <summary>Lists the microphones that are connected now. Called when the page is shown.</summary>
     public void Refresh()
     {
@@ -242,9 +265,12 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         }
 
         List<AudioDeviceInfo> active;
+        var unavailable = new List<AudioDeviceInfo>();
         try
         {
-            active = _devices.GetCaptureDevices().Where(d => d.Status == DeviceStatus.Active).ToList();
+            var all = _devices.GetCaptureDevices();
+            active = all.Where(d => d.Status == DeviceStatus.Active).ToList();
+            unavailable = all.Where(d => d.Status is DeviceStatus.Disabled or DeviceStatus.Unplugged).ToList();
         }
         catch (Exception ex)
         {
@@ -257,6 +283,8 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         {
             Microphones.Add(new MicrophoneChoice(info.Id, info.Name, info.IsDefault));
         }
+
+        UnavailableText = MicrophoneList.DescribeUnavailable(unavailable);
 
         var keep = _selected is null ? null : Microphones.FirstOrDefault(m => m.Id == _selected.Id);
         Select(keep ?? Microphones.FirstOrDefault(m => m.IsDefault) ?? Microphones.FirstOrDefault());
@@ -558,6 +586,18 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         Raise(nameof(PlayBeforeText));
         Raise(nameof(PlayAfterText));
         CommandManager.InvalidateRequerySuggested();
+    }
+
+    private void OpenSoundSettings()
+    {
+        try
+        {
+            Process.Start(new ProcessStartInfo("ms-settings:sound") { UseShellExecute = true });
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Could not open Windows sound settings", ex);
+        }
     }
 
     private void UpdateEngineText()

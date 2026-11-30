@@ -31,6 +31,7 @@ All notable changes are listed here. The format follows
 - The installer and the portable zip include the Studio files in a `studio` folder, with their notice and licence texts. They are checked against pinned SHA256 checksums, and the build stops if one does not match
 - Audora now runs on .NET 10, the long-term release that Microsoft still supports. .NET 8 reached the end of its support on 10 November 2026
 - Test recording on the Microphone page: the voice of the last test is kept in memory so you can play it back before and after cleaning, and delete it. A new test replaces it, closing Audora deletes it, and nothing is written to disk or sent
+- The Microphone page updates its list by itself when you plug a microphone in or out, has a Refresh button and a shortcut to Windows sound settings, and says why a microphone is missing (turned off in Windows, or nothing plugged in)
 
 ### Changed
 - Clearer, shorter wording across the app

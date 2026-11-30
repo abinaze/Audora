@@ -369,6 +369,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (!_disposed)
         {
+            if (_tab == 5)
+            {
+                _ui.BeginInvoke(() => _microphone?.Refresh());
+            }
+
             _ = RefreshAsync();
         }
     }
