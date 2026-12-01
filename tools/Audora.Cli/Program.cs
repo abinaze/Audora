@@ -46,6 +46,9 @@ internal static class Program
             case "lab":
                 return LabCommand.Run(devices, args.Skip(1).Where(a => !a.StartsWith("--")).ToArray());
 
+            case "clean":
+                return CleanCommand.Run(args.Skip(1).ToArray());
+
             case "dump":
                 foreach (var line in devices.DumpProperties())
                 {
@@ -54,7 +57,7 @@ internal static class Program
                 return 0;
 
             default:
-                Console.WriteLine("Usage: Audora.Cli [list|watch|dump|mirror|probe|setdefault|run|scan|tone|calibrate|mic|lab] [--all]");
+                Console.WriteLine("Usage: Audora.Cli [list|watch|dump|mirror|probe|setdefault|run|scan|tone|calibrate|mic|lab|clean] [--all]");
                 return 1;
         }
     }
