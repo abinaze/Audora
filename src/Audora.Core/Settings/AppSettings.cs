@@ -34,6 +34,12 @@ public sealed class AppSettings
     /// <summary>Turn the Audora engine on by itself when the app starts. Off by default, so nothing starts touching audio on its own.</summary>
     public bool StartEngineOn { get; set; }
 
+    /// <summary>Send the cleaned microphone to other apps through a virtual cable while Audora is on.</summary>
+    public bool MicrophoneBridge { get; set; }
+
+    /// <summary>The microphone that the bridge listens to. Null until the person picks one.</summary>
+    public string? BridgeMicrophoneId { get; set; }
+
     /// <summary>How Windows audio looked the last time Audora was turned on, so it can be put back.</summary>
     public SavedRestorePoint? RestorePoint { get; set; }
 }
