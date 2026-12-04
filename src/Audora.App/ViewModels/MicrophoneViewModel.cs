@@ -510,7 +510,11 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         {
             var inputRms = (float)Math.Sqrt(_inputSquares / _levelTicks);
             var outputRms = (float)Math.Sqrt(_outputSquares / _levelTicks);
-            var level = MicrophoneCheck.Describe(MicrophoneCheck.Judge(_peak));
+            var verdict = MicrophoneCheck.Judge(_peak);
+            bool? mutedInWindows = verdict == MicrophoneVerdict.Silent && _selected is not null
+                ? EndpointVolume.GetMuted(_selected.Id)
+                : null;
+            var level = MicrophoneLevelText.Describe(verdict, mutedInWindows);
             Status = _noiseRemoval
                 ? level + " " + MicrophoneMeter.ChangeText(inputRms, outputRms)
                 : level + " Switch noise removal on to see how much it removes.";
