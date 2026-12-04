@@ -78,6 +78,7 @@ public sealed class SettingsStore
             device.Id ??= string.Empty;
             device.Name ??= string.Empty;
             device.Type ??= "Unknown";
+            device.NoiseEngine = NoiseModes.EngineForOutput(device.NoiseEngine);
             if (device.OwnSound is not null)
             {
                 device.OwnSound = Fix(device.OwnSound);

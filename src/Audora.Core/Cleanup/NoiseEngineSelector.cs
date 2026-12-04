@@ -71,6 +71,9 @@ public sealed class NoiseEngineSelector
             requestedEngine, null, () => new RnNoiseDenoiser(), "The Studio files are not installed, so Standard noise removal is used.");
     }
 
+    /// <summary>The selector for one playback device. It works exactly like the one for a microphone.</summary>
+    public static NoiseEngineSelector For(string requestedEngine, string appFolder) => ForMicrophone(requestedEngine, appFolder);
+
     public IFrameDenoiser Create()
     {
         lock (_gate)

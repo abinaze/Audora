@@ -16,10 +16,11 @@ public sealed partial class OutputChannel : IDisposable
     private readonly DelaySampleProvider _delay;
     private readonly EqualizerSampleProvider _eq;
     private readonly VoiceCleanupSampleProvider _noise;
+    private readonly NoiseEngineSelector? _engineSelector;
     private readonly WasapiOut _out;
     private bool _disposed;
 
-    internal OutputChannel(MMDevice device, string name, WaveFormat sourceFormat, bool resampleForNoiseRemoval = false)
+    internal OutputChannel(MMDevice device, string name, WaveFormat sourceFormat, bool resampleForNoiseRemoval = false, NoiseEngineSelector? noiseEngine = null)
     {
         _device = device;
         DeviceId = device.ID;
@@ -33,7 +34,10 @@ public sealed partial class OutputChannel : IDisposable
             ReadFully = true
         };
 
-        _noise = new VoiceCleanupSampleProvider(_buffer.ToSampleProvider(), resampleForNoiseRemoval);
+        _engineSelector = noiseEngine;
+        _noise = noiseEngine is null
+            ? new VoiceCleanupSampleProvider(_buffer.ToSampleProvider(), resampleForNoiseRemoval)
+            : new VoiceCleanupSampleProvider(_buffer.ToSampleProvider(), noiseEngine.Create, resampleForNoiseRemoval);
         _eq = new EqualizerSampleProvider(_noise);
         _gain = new GainBalanceSampleProvider(_eq);
         _delay = new DelaySampleProvider(_gain);

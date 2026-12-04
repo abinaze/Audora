@@ -20,6 +20,12 @@ public sealed partial class OutputChannel
     /// <summary>Why noise removal is not available on this device right now, or null.</summary>
     public string? NoiseRemovalMessage => _noise.UnavailableReason;
 
+    /// <summary>The noise removal engine in use, or the one that will be tried first.</summary>
+    public string NoiseEngine => _engineSelector?.ActiveEngine ?? Cleanup.NoiseEngines.Standard;
+
+    /// <summary>A plain sentence when Studio was wanted but Standard is used instead. Null otherwise.</summary>
+    public string? NoiseEngineNote => _engineSelector?.FallbackReason;
+
     /// <summary>Turns noise removal on or off. Strength 0 keeps the original sound, 1 plays only the cleaned sound.</summary>
     public void ApplyNoiseRemoval(bool enabled, float strength)
     {

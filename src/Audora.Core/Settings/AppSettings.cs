@@ -100,6 +100,9 @@ public sealed class SavedDevice
     /// <summary>Noise removal works only while a call app is in front, so music is never touched. On unless switched off.</summary>
     public bool NoiseOnlyInCalls { get; set; } = true;
 
+    /// <summary>"Standard" (RNNoise) or "Studio" (DeepFilterNet3) for the sound this device plays.</summary>
+    public string NoiseEngine { get; set; } = "Standard";
+
     /// <summary>Set when this device has its own sound instead of the shared one.</summary>
     public SavedSound? OwnSound { get; set; }
 }
