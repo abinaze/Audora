@@ -63,6 +63,14 @@ treats them like speech.
 If the meter stays empty, the microphone may be muted in Windows or blocked in Settings, Privacy and security,
 Microphone. Audora does not change either.
 
-## Planned
+## Cleaned microphone for other apps
 
-Sending the cleaned voice to other apps needs a virtual cable that you install yourself. It is planned and is not built yet.
+The Microphone page can send your cleaned voice to other apps, such as Teams, Zoom or a screen recorder. It needs a virtual cable that you install yourself. Audora finds the cable, but never installs it and does not change your Windows default microphone.
+
+1. Install the free VB-CABLE from vb-audio.com/Cable and restart Windows.
+2. On the Microphone page, pick your real microphone and switch on Cleaned microphone for other apps. Audora must be on.
+3. In your call or recording app, choose the cable's microphone (named CABLE Output) as the microphone.
+
+While it is on, the voice is always cleaned, with the engine and strength saved for that microphone. Turn off noise suppression inside the call app, and Voice Focus or Audio enhancements for that microphone in Windows, so the voice is not cleaned twice. The cleaned voice arrives a little later than the original, probably about 0.1 to 0.2 seconds with Studio. That is an estimate and has not been measured yet.
+
+Full control mode uses the same cable for system sound. One cable cannot do both jobs, so Audora waits and says so. A second cable, such as VB-CABLE A+B from VB-Audio, lets both run.

@@ -24,6 +24,7 @@ All notable changes are listed here. The format follows
 - A DeepFilterNet3 engine that can load its native library and model from a folder named in AUDORA_DFN_DIR. It is used only by the lab benchmark for now, and the app does not use it or ship it yet
 - A Microphone page: pick a microphone, switch noise removal on and press Test to see the level before and after cleaning. Nothing listens until you press Test, and no sound is saved, played or sent. The choices are remembered per microphone
 - The Microphone page now says when Windows has the microphone muted, instead of listing guesses, when a test hears only silence
+- Cleaned microphone for other apps: while Audora is on, the voice from your microphone is cleaned (Studio or Standard) and sent into a virtual cable such as VB-CABLE, so call and recording apps can use the cable's microphone. It is off until you switch it on
 - Noise removal for the sound a device plays: off by default, set per device, with a Strength slider. It is for calls and talk, not music. See docs/NOISE.md
 - Noise removal on a device now works only while a call app is in front, so music is never touched. The device card says Waiting or Cleaning now. A new Only during calls switch turns this off. It is on by default, also for devices saved before
 - Fixed noise removal below 100% strength: the original and the cleaned sound were 10 ms out of step, which coloured the sound. They now line up. The real delay of a cleaned device is 20 ms, not 10 ms
