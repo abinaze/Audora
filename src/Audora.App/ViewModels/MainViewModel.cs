@@ -74,6 +74,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             Raise(nameof(ThemeButtonText));
         });
         GetCableCommand = new RelayCommand(() => OpenLink(CablePage));
+        Bridge.GetCableCommand = GetCableCommand;
         TurnOnFullControlCommand = new RelayCommand(TurnOnFullControl);
         TurnOffFullControlCommand = new RelayCommand(TurnOffFullControl);
 
@@ -248,6 +249,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         try { _watcher.Dispose(); } catch (Exception ex) { Log.Error("Releasing the volume watcher failed", ex); }
         _health?.Dispose();
         _microphone?.Dispose();
+        Bridge?.Dispose();
         StopLevelLog();
         _devices.DevicesChanged -= OnDevicesChanged;
         _controller.Message -= OnMessage;
@@ -369,6 +371,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         if (!_disposed)
         {
+            Bridge.OnDevicesChanged();
             if (_tab == 5)
             {
                 _ui.BeginInvoke(() => _microphone?.Refresh());

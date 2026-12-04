@@ -108,6 +108,7 @@ public sealed partial class MainViewModel
 
             _engineOn = true;
             Log.Info("Audora is on.");
+            Bridge.SetEngine(true);
             StartLevelLog();
             RaiseEngine();
             Status = "Audora is on.";
@@ -139,6 +140,7 @@ public sealed partial class MainViewModel
 
         _engineOn = false;
         Log.Info("Audora is off.");
+        Bridge.SetEngine(false);
         StopLevelLog();
         _watchedDefault = null;
         RaiseEngine();

@@ -69,7 +69,7 @@ public sealed class MicrophoneBridge : IDisposable
         }
     }
 
-    /// <summary>How much of the cleaned voice is used, from 0 to 1. Read when the bridge starts.</summary>
+    /// <summary>How much of the cleaned voice is used, from 0 to 1. A change takes effect at once.</summary>
     public float Strength
     {
         get
@@ -85,6 +85,10 @@ public sealed class MicrophoneBridge : IDisposable
             lock (_gate)
             {
                 _strength = float.IsFinite(value) ? Math.Clamp(value, 0f, 1f) : 1f;
+                if (_cleaner is not null)
+                {
+                    _cleaner.Strength = _strength;
+                }
             }
         }
     }

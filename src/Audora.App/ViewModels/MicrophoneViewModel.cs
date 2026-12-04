@@ -68,11 +68,23 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     private string _outputText = string.Empty;
     private string _status = "Pick a microphone and press Test.";
 
-    public MicrophoneViewModel(DeviceEnumerator devices, Dispatcher ui, List<SavedMicrophone> saved)
+    public MicrophoneViewModel(DeviceEnumerator devices, Dispatcher ui, List<SavedMicrophone> saved, MicrophoneBridgeViewModel? bridge = null)
     {
         _devices = devices;
         _ui = ui;
         _saved = saved;
+        Bridge = bridge;
+        if (bridge is not null)
+        {
+            bridge.SelectedMicrophone = SelectedForBridge;
+            bridge.PropertyChanged += (_, e) =>
+            {
+                if (e.PropertyName == nameof(MicrophoneBridgeViewModel.Enabled))
+                {
+                    Raise(nameof(ShowNoiseOptions));
+                }
+            };
+        }
         _timer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(TickMilliseconds) };
         _timer.Tick += (_, _) => OnTick();
 
@@ -102,6 +114,12 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     }
 
     public ObservableCollection<MicrophoneChoice> Microphones { get; } = new();
+
+    /// <summary>The card that sends the cleaned microphone to other apps.</summary>
+    public MicrophoneBridgeViewModel? Bridge { get; }
+
+    /// <summary>The Strength and Engine rows matter when noise removal is on for the test, or when the bridge is on.</summary>
+    public bool ShowNoiseOptions => _noiseRemoval || (Bridge?.Enabled ?? false);
 
     public RelayCommand ChooseCommand { get; }
 
@@ -170,6 +188,7 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
             if (Set(ref _noiseRemoval, value) && !_applying)
             {
                 Remember();
+                Raise(nameof(ShowNoiseOptions));
                 if (_session is not null)
                 {
                     _session.NoiseRemoval = value;
@@ -269,8 +288,8 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         try
         {
             var all = _devices.GetCaptureDevices();
-            active = all.Where(d => d.Status == DeviceStatus.Active).ToList();
-            unavailable = all.Where(d => d.Status is DeviceStatus.Disabled or DeviceStatus.Unplugged).ToList();
+            active = all.Where(d => d.Status == DeviceStatus.Active && !VirtualCable.IsCableMicrophone(d.Name)).ToList();
+            unavailable = all.Where(d => (d.Status is DeviceStatus.Disabled or DeviceStatus.Unplugged) && !VirtualCable.IsCableMicrophone(d.Name)).ToList();
         }
         catch (Exception ex)
         {
@@ -290,6 +309,7 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         Select(keep ?? Microphones.FirstOrDefault(m => m.IsDefault) ?? Microphones.FirstOrDefault());
         Raise(nameof(HasMicrophones));
         Raise(nameof(HasNoMicrophones));
+        Bridge?.Shown();
     }
 
     /// <summary>Stops a running test. Safe to call at any time.</summary>
@@ -328,8 +348,12 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         Raise(nameof(CanChangeEngine));
         UpdateEngineText();
         Raise(nameof(HasSelection));
+        Raise(nameof(ShowNoiseOptions));
+        Bridge?.SelectionChanged();
         CommandManager.InvalidateRequerySuggested();
     }
+
+    private (string Id, string Name)? SelectedForBridge() => _selected is null ? null : (_selected.Id, _selected.Name);
 
     private void Remember()
     {
@@ -350,6 +374,7 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         record.NoiseRemoval = _noiseRemoval;
         record.NoiseStrength = _noiseStrength;
         record.NoiseEngine = _engine;
+        Bridge?.SettingsChanged(_selected.Id);
     }
 
     private void ToggleTest()
