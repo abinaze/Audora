@@ -26,6 +26,20 @@ public static class DefaultDeviceSwitcher
         }
     }
 
+    /// <summary>Sets one role (0 Console, 1 Multimedia, 2 Communications) of a default device. Works for microphones too.</summary>
+    public static void SetDefaultRole(string deviceId, int role)
+    {
+        var config = (IPolicyConfig)new PolicyConfigClient();
+        try
+        {
+            Marshal.ThrowExceptionForHR(config.SetDefaultEndpoint(deviceId, role));
+        }
+        finally
+        {
+            Marshal.ReleaseComObject(config);
+        }
+    }
+
     [ComImport, Guid("870AF99C-171D-4F9E-AF0D-E63DF40C2BC9")]
     private class PolicyConfigClient
     {
