@@ -40,6 +40,9 @@ public sealed class AppSettings
     /// <summary>The microphone that the bridge listens to. Null until the person picks one.</summary>
     public string? BridgeMicrophoneId { get; set; }
 
+    /// <summary>While the bridge runs, make the cable's microphone the Windows default microphone and put the old one back after. Only used when the bridge itself is switched on.</summary>
+    public bool BridgeSetsDefault { get; set; } = true;
+
     /// <summary>How Windows audio looked the last time Audora was turned on, so it can be put back.</summary>
     public SavedRestorePoint? RestorePoint { get; set; }
 }

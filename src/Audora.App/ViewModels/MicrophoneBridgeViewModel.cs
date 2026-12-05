@@ -16,7 +16,7 @@ namespace Audora.App.ViewModels;
 /// </summary>
 public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
 {
-    private readonly record struct Want(bool Enabled, bool EngineOn, string? MicId, string? MicName, string Engine, float Strength);
+    private readonly record struct Want(bool Enabled, bool EngineOn, string? MicId, string? MicName, string Engine, float Strength, bool SetsDefault);
 
     private readonly record struct State(
         bool CableFound,
@@ -25,7 +25,9 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
         string? Microphone,
         string? Engine,
         string? CableMicrophone,
-        string? Error);
+        string? Error,
+        bool HoldsDefault = false,
+        string? DefaultError = null);
 
     private readonly DeviceEnumerator _devices;
     private readonly Dispatcher _ui;
@@ -43,23 +45,29 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
     private string? _bridgeCable;
     private string? _stopReason;
     private State _last;
+    private readonly DefaultInputGuard _input = new(new WindowsDefaultInput());
+    private string? _defaultError;
 
     // Only the window thread touches these.
     private bool _enabled;
     private bool _engineOn;
     private bool _shown;
+    private bool _setsDefault;
+    private string _defaultText = "When this runs, Audora makes the cable's microphone your Windows default microphone, so every app uses it. It puts your own microphone back when this stops.";
     private bool _known;
     private string? _micId;
     private string? _micName;
     private State _state;
     private string _text = "Looking for a virtual cable.";
 
-    public MicrophoneBridgeViewModel(DeviceEnumerator devices, Dispatcher ui, List<SavedMicrophone> saved, bool enabled, string? microphoneId)
+    public MicrophoneBridgeViewModel(DeviceEnumerator devices, Dispatcher ui, List<SavedMicrophone> saved, bool enabled, string? microphoneId, bool setsDefault = true)
     {
         _devices = devices;
         _ui = ui;
         _saved = saved;
         _enabled = enabled;
+        _setsDefault = setsDefault;
+        Enqueue(RecoverDefaults);
         _micId = string.IsNullOrWhiteSpace(microphoneId) ? null : microphoneId;
         _micName = _micId is null
             ? null
@@ -119,6 +127,33 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
     {
         get => _text;
         private set => Set(ref _text, value);
+    }
+
+    /// <summary>Make the cable's microphone the Windows default microphone while the bridge runs, and put the old one back after.</summary>
+    public bool SetsDefault
+    {
+        get => _setsDefault;
+        set
+        {
+            if (value == _setsDefault)
+            {
+                return;
+            }
+
+            _setsDefault = value;
+            Raise();
+            Log.Info(value
+                ? "The cleaned microphone will become the Windows default microphone while it runs."
+                : "The cleaned microphone will no longer change the Windows default microphone.");
+            RebuildDefault();
+            Evaluate();
+        }
+    }
+
+    public string DefaultText
+    {
+        get => _defaultText;
+        private set => Set(ref _defaultText, value);
     }
 
     /// <summary>True when no virtual cable was found, so the download button is shown.</summary>
@@ -266,8 +301,18 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
         var strength = record is null ? 1f : (float)Math.Clamp(record.NoiseStrength / 100.0, 0.0, 1.0);
         lock (_gate)
         {
-            _want = new Want(_enabled, _engineOn, _micId, _micName, engine, strength);
+            _want = new Want(_enabled, _engineOn, _micId, _micName, engine, strength, _setsDefault);
         }
+    }
+
+    private void RebuildDefault()
+    {
+        DefaultText = _state.DefaultError
+            ?? (_state.HoldsDefault
+                ? "Windows now uses the cable's microphone as your default microphone. Audora puts your own microphone back when this stops."
+                : _setsDefault
+                    ? "When this runs, Audora makes the cable's microphone your Windows default microphone, so every app uses it. It puts your own microphone back when this stops."
+                    : "Your Windows default microphone is not changed. Choose the cable's microphone in each app.");
     }
 
     private void Apply(State state)
@@ -303,6 +348,7 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
                 _state.Error)
             : "Looking for a virtual cable.";
         Raise(nameof(CableMissing));
+        RebuildDefault();
     }
 
     // ---------- background worker ----------
@@ -417,6 +463,8 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
 
         error ??= run ? _stopReason : null;
 
+        SyncDefault(want, cable, run && microphone is not null && _bridge is { IsRunning: true });
+
         var bridge = _bridge;
         var running = bridge is { IsRunning: true };
         var state = new State(
@@ -426,9 +474,49 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
             microphone?.Name,
             running ? bridge?.ActiveEngine : null,
             cable?.CaptureName,
-            error);
+            error,
+            _input.IsHolding,
+            _defaultError);
         _last = state;
         Publish(state);
+    }
+
+    // Runs on the worker. The default microphone is held only while the bridge really runs and the switch is on.
+    private void SyncDefault(Want want, CablePair? cable, bool running)
+    {
+        if (running && want.SetsDefault && cable is not null)
+        {
+            var held = _input.IsHolding;
+            _defaultError = _input.TakeOver(cable.CaptureId, want.MicId);
+            if (!held && _input.IsHolding)
+            {
+                Log.Info($"The Windows default microphone is now {cable.CaptureName}. Audora puts the old one back when this stops.");
+            }
+
+            if (_defaultError is not null)
+            {
+                Log.Info(_defaultError);
+            }
+
+            return;
+        }
+
+        _defaultError = null;
+        var message = _input.GiveBack();
+        if (message is not null)
+        {
+            Log.Info(message);
+        }
+    }
+
+    // Runs once at start. If an earlier run ended without giving the microphone back, it goes back now.
+    private void RecoverDefaults()
+    {
+        var message = _input.GiveBack();
+        if (message is not null)
+        {
+            Log.Info("Audora found a default microphone left over from an earlier run. " + message);
+        }
     }
 
     private string? EnsureRunning(Want want, string microphoneName, CablePair cable)
@@ -443,7 +531,7 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
             return null;
         }
 
-        StopBridge();
+        StopBridge(false);
         var bridge = new MicrophoneBridge(want.MicId!, cable.RenderId)
         {
             Engine = want.Engine,
@@ -486,13 +574,26 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
             StopBridge();
             _stopReason = reason;
             Log.Info("The microphone bridge stopped by itself: " + reason);
-            var state = _last with { Running = false, Engine = null, Error = reason };
+            var state = _last with { Running = false, Engine = null, Error = reason, HoldsDefault = _input.IsHolding };
             _last = state;
             Publish(state);
         });
     }
 
-    private void StopBridge()
+    private void StopBridge(bool giveBack = true)
+    {
+        StopBridgeCore();
+        if (giveBack)
+        {
+            var message = _input.GiveBack();
+            if (message is not null)
+            {
+                Log.Info(message);
+            }
+        }
+    }
+
+    private void StopBridgeCore()
     {
         var bridge = _bridge;
         _bridge = null;

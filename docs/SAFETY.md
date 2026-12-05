@@ -16,6 +16,7 @@ It plays your sound on the devices you switched on. It changes Windows audio onl
 | Move the master volume or press Mute | The volume or mute of your default output |
 | Mute all / Unmute all | The mute of the default output |
 | Make Windows default, or Full control | The default output (not the calls device) |
+| Switch on Cleaned microphone for other apps, with Make it my Windows default microphone on | The default microphone (all three Windows roles). Your own microphone is written down first and put back when it stops |
 | Connect or Disconnect a Bluetooth device | That device's audio connection |
 | Start with Windows | One entry in your own Windows startup list |
 | Fix: Unmute (Health page, after you approve it) | The Windows mute of that one device |

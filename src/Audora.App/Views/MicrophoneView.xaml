@@ -160,6 +160,20 @@
           <TextBlock Text="{Binding Text}" Margin="0,12,0,0" FontSize="13" TextWrapping="Wrap"/>
           <TextBlock Text="{Binding MicrophoneText}" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap"
                      Foreground="{DynamicResource MutedBrush}"/>
+          <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+              <TextBlock Text="Make it my Windows default microphone" FontSize="13" FontWeight="SemiBold"/>
+              <TextBlock Text="{Binding DefaultText}" Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap"
+                         Foreground="{DynamicResource MutedBrush}"/>
+            </StackPanel>
+            <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
+                          IsChecked="{Binding SetsDefault, Mode=TwoWay}"
+                          AutomationProperties.Name="Make the cleaned microphone my Windows default microphone"/>
+          </Grid>
           <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
             <Button Content="Use the selected microphone" Style="{StaticResource AudoraButton}"
                     Command="{Binding UseSelectedCommand}"

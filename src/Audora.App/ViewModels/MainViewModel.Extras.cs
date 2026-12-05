@@ -69,7 +69,7 @@ public sealed partial class MainViewModel
         _minimizeToTray = _settings.MinimizeToTray;
         _trayHintShown = _settings.TrayHintShown;
         _startEngineOn = _settings.StartEngineOn;
-        Bridge = new MicrophoneBridgeViewModel(_devices, _ui, _settings.Microphones, _settings.MicrophoneBridge, _settings.BridgeMicrophoneId);
+        Bridge = new MicrophoneBridgeViewModel(_devices, _ui, _settings.Microphones, _settings.MicrophoneBridge, _settings.BridgeMicrophoneId, _settings.BridgeSetsDefault);
         ThemeService.Apply(_isDark);
 
         Sound.Import(_settings);
@@ -120,6 +120,7 @@ public sealed partial class MainViewModel
             StartEngineOn = _startEngineOn,
             MicrophoneBridge = Bridge.Enabled,
             BridgeMicrophoneId = Bridge.MicrophoneId,
+            BridgeSetsDefault = Bridge.SetsDefault,
             RestorePoint = _settings.RestorePoint,
         };
 

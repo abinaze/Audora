@@ -65,11 +65,13 @@ Microphone. Audora does not change either.
 
 ## Cleaned microphone for other apps
 
-The Microphone page can send your cleaned voice to other apps, such as Teams, Zoom or a screen recorder. It needs a virtual cable that you install yourself. Audora finds the cable, but never installs it and does not change your Windows default microphone.
+The Microphone page can send your cleaned voice to other apps, such as Teams, Zoom or a screen recorder. It needs a virtual cable that you install yourself. Audora finds the cable but never installs it.
 
 1. Install the free VB-CABLE from vb-audio.com/Cable and restart Windows.
 2. On the Microphone page, pick your real microphone and switch on Cleaned microphone for other apps. Audora must be on.
 3. In your call or recording app, choose the cable's microphone (named CABLE Output) as the microphone.
+
+By default Audora also makes the cable microphone your Windows default microphone while this runs, for all three Windows roles, so apps that use the default microphone get the cleaned voice without any setting. Your own microphone is written down first and put back when the bridge stops, when Audora turns off or closes, or at the next start if Audora was closed by force. If you pick a different default microphone yourself in the meantime, Audora leaves your choice alone. Turn off Make it my Windows default microphone to choose the cable microphone in each app instead.
 
 While it is on, the voice is always cleaned, with the engine and strength saved for that microphone. Turn off noise suppression inside the call app, and Voice Focus or Audio enhancements for that microphone in Windows, so the voice is not cleaned twice. The cleaned voice arrives a little later than the original, probably about 0.1 to 0.2 seconds with Studio. That is an estimate and has not been measured yet.
 
