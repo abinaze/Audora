@@ -76,3 +76,14 @@ By default Audora also makes the cable microphone your Windows default microphon
 While it is on, the voice is always cleaned, with the engine and strength saved for that microphone. Turn off noise suppression inside the call app, and Voice Focus or Audio enhancements for that microphone in Windows, so the voice is not cleaned twice. The cleaned voice arrives a little later than the original, probably about 0.1 to 0.2 seconds with Studio. That is an estimate and has not been measured yet.
 
 Full control mode uses the same cable for system sound. One cable cannot do both jobs, so Audora waits and says so. A second cable, such as VB-CABLE A+B from VB-Audio, lets both run.
+
+## Cleaning what you hear
+
+Each playback device that Audora copies sound to has its own Noise removal choice: Off, During calls or Always.
+
+- During calls cleans only while a call app is in front, so music is never touched.
+- Always cleans everything the device plays, music included. Songs and videos can sound dull or thin.
+
+Each device can also use the Standard engine (light on the processor, adds 20 ms) or the Studio engine (the cleanest). For stereo sound, Studio uses about 40% of one processor core per device and adds 40 ms, so use it only on the devices that need it. If the Studio files are missing or fail, Audora uses Standard and says so in the log. Strength sets how much of the cleaned sound is mixed in.
+
+The Windows default device plays directly, so Audora cannot clean it. Full control mode can.

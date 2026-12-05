@@ -68,6 +68,13 @@ public sealed partial class DeviceViewModel
         }
 
         _callActive = active;
+        if (NeedsCallDetection)
+        {
+            Log.Info(active
+                ? $"A call app is in front: noise removal is cleaning the sound on {Name}."
+                : $"No call app is in front: noise removal waits on {Name}.");
+        }
+
         Raise(nameof(NoiseStateText));
         if (NeedsCallDetection)
         {
@@ -91,7 +98,7 @@ public sealed partial class DeviceViewModel
         ?? "For calls and talk. By default it works only while a call app is in front, so music is never touched. It adds about 20 ms.";
 
     /// <summary>Shows and applies what was saved on disk.</summary>
-    public void RestoreNoise(bool enabled, double strength, bool onlyInCalls = true)
+    public void RestoreNoise(bool enabled, double strength, bool onlyInCalls = true, string? engine = null)
     {
         _applying = true;
         try
@@ -106,6 +113,7 @@ public sealed partial class DeviceViewModel
         }
 
         Raise(nameof(NoiseStateText));
+        RestoreNoiseEngine(engine);
         PushNoise();
     }
 
