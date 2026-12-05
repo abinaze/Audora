@@ -27,6 +27,10 @@ dotnet publish src/Audora.App -c Release -r win-x64 --self-contained true \
 [ -f "$PUBLISH/Audora.exe" ] || { echo "Audora.exe was not produced."; exit 1; }
 [ -f "$PUBLISH/rnnoise.dll" ] || { echo "rnnoise.dll was not published."; exit 1; }
 
+# The microphone guard is the same program under another name, so closing Audora.exe by name does not stop it.
+cp "$PUBLISH/Audora.exe" "$PUBLISH/AudoraGuard.exe"
+[ -f "$PUBLISH/AudoraGuard.exe" ] || { echo "AudoraGuard.exe was not created."; exit 1; }
+
 # The Studio noise removal files (DeepFilterNet3), checked against third-party/studio.sha256.
 echo "==> Studio files (DeepFilterNet3)"
 bash scripts/studio.sh "$PUBLISH/studio"

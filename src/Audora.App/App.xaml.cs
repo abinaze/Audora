@@ -22,6 +22,14 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        // The microphone guard is this same program started with --guard. It has no window and leaves by itself.
+        if (e.Args.Contains("--guard", StringComparer.OrdinalIgnoreCase))
+        {
+            GuardMode.Run(e.Args);
+            Shutdown();
+            return;
+        }
+
         // Two copies would both listen to the same audio and fight over the devices.
         _singleInstance = new Mutex(true, @"Local\Audora.SingleInstance", out var isFirst);
         if (!isFirst)

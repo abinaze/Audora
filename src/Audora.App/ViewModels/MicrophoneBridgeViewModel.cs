@@ -491,6 +491,11 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
             if (!held && _input.IsHolding)
             {
                 Log.Info($"The Windows default microphone is now {cable.CaptureName}. Audora puts the old one back when this stops.");
+                var guardNote = GuardLauncher.Start();
+                if (guardNote is not null)
+                {
+                    Log.Info(guardNote);
+                }
             }
 
             if (_defaultError is not null)
