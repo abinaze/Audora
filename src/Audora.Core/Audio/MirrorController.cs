@@ -64,6 +64,11 @@ public sealed partial class MirrorController : IDisposable
     {
         lock (_gate)
         {
+            if (VirtualCable.IsCablePlayback(NameOf(deviceId)))
+            {
+                return;
+            }
+
             _selected.Add(deviceId);
             _blockedUntil.Remove(deviceId);
             _failureCounts.Remove(deviceId);
@@ -408,7 +413,7 @@ public sealed partial class MirrorController : IDisposable
         }
 
         var forceRestart = _restartNeeded || _engine is null;
-        var wanted = _selected.Where(id => !_blockedUntil.ContainsKey(id)).ToList();
+        var wanted = _selected.Where(id => !_blockedUntil.ContainsKey(id) && !VirtualCable.IsCablePlayback(NameOf(id))).ToList();
         var plan = MirrorPlanner.Plan(
             devices,
             wanted,

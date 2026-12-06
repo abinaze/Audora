@@ -77,15 +77,15 @@ public sealed partial class DeviceViewModel : ObservableObject
 
     public bool IsDefault => _isDefault;
 
-    public bool CanSelect => !_isDefault;
+    public bool CanSelect => !_isDefault && !IsVirtualCable;
 
     public bool CanMakeDefault => !_isDefault;
 
-    public bool ShowMirrorControls => !_isDefault;
+    public bool ShowMirrorControls => !_isDefault && !IsVirtualCable;
 
-    public bool ShowDefaultNote => _isDefault;
+    public bool ShowDefaultNote => _isDefault || IsVirtualCable;
 
-    public string SwitchLabel => _isDefault ? "Always on" : _isSelected ? "Playing here" : "Off";
+    public string SwitchLabel => _isDefault ? "Always on" : IsVirtualCable ? "Not for sound" : _isSelected ? "Playing here" : "Off";
 
     public string StateText
     {

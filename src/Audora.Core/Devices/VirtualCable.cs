@@ -60,6 +60,14 @@ public static class VirtualCable
         return pairs.FirstOrDefault(p => !string.Equals(p.RenderId, avoidRenderId, StringComparison.OrdinalIgnoreCase));
     }
 
+    private static readonly Regex PlaybackPattern = new(
+        @"^(?:\d+-\s*)?(?:CABLE(?:-[A-D])?|Hi-Fi Cable)\s+(?:Input|In\s+16ch)\b",
+        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+
+    /// <summary>True for the playback side of a virtual cable, such as CABLE Input or CABLE In 16ch. It is never a place to play sound.</summary>
+    public static bool IsCablePlayback(string? name) =>
+        !string.IsNullOrWhiteSpace(name) && PlaybackPattern.IsMatch(name.Trim());
+
     private static Match? MatchName(string? name) => string.IsNullOrWhiteSpace(name) ? null : Pattern.Match(name.Trim());
 
     private static int Rank(string pair)

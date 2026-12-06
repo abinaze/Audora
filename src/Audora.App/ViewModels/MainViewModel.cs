@@ -348,7 +348,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     {
         var target = _previousDefaultId is not null && _byId.ContainsKey(_previousDefaultId)
             ? _previousDefaultId
-            : Devices.FirstOrDefault(d => !d.IsVirtualInput && !d.IsDefault)?.Id;
+            : Devices.FirstOrDefault(d => !d.IsVirtualCable && !d.IsDefault)?.Id;
 
         if (target is null)
         {

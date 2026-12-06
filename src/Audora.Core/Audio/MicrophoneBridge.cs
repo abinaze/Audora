@@ -239,7 +239,7 @@ public sealed class MicrophoneBridge : IDisposable
     private static string Describe(Exception ex)
     {
         var text = string.IsNullOrWhiteSpace(ex.Message) ? ex.GetType().Name : ex.Message.Trim();
-        return "Windows could not start the bridge: " + text;
+        return BridgeText.Failure(ex, text);
     }
 
     private void OnData(object? sender, WaveInEventArgs e)

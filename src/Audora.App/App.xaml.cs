@@ -10,6 +10,7 @@ public partial class App : Application
 
     private static Mutex? _singleInstance;
     private static EventWaitHandle? _showSignal;
+    private static bool _isGuard;
 
     /// <summary>True once the user chose Quit (or Windows is closing), so closing really closes.</summary>
     public static bool IsQuitting { get; private set; }
@@ -25,6 +26,7 @@ public partial class App : Application
         // The microphone guard is this same program started with --guard. It has no window and leaves by itself.
         if (e.Args.Contains("--guard", StringComparer.OrdinalIgnoreCase))
         {
+            _isGuard = true;
             GuardMode.Run(e.Args);
             Shutdown();
             return;
@@ -66,7 +68,10 @@ public partial class App : Application
 
     protected override void OnExit(ExitEventArgs e)
     {
-        Log.Info("Audora closed");
+        if (!_isGuard)
+        {
+            Log.Info("Audora closed");
+        }
         try { _singleInstance?.ReleaseMutex(); } catch { }
         _singleInstance?.Dispose();
         base.OnExit(e);
