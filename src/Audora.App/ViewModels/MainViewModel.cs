@@ -510,7 +510,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         }
 
         // The sound tab can edit every device Audora plays on itself (everything except the default).
-        Sound.SetDevices(visible.Where(d => !d.IsDefault).Select(d => (d.Id, d.Name)).ToList());
+        Sound.SetDevices(visible.Where(d => !d.IsDefault && !VirtualCable.IsCablePlayback(d.Name)).Select(d => (d.Id, d.Name)).ToList());
 
         var waiting = state.Where(s => !seen.Contains(s.DeviceId)).Select(s => s.Name).ToList();
         var playing = Devices.Count(d => d.IsSelected);

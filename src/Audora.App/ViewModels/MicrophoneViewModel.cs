@@ -127,6 +127,13 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
 
     public RelayCommand ChooseEngineCommand { get; }
 
+    /// <summary>The two engines as buttons. The chosen one is highlighted.</summary>
+    public ObservableCollection<ChoiceChip> EngineChoices { get; } = new()
+    {
+        new ChoiceChip(NoiseEngines.Studio, "Studio", "DeepFilterNet3. Cleanest in our tests. Uses more of the processor.") { IsActive = true },
+        new ChoiceChip(NoiseEngines.Standard, "Standard", "RNNoise. Light on the processor."),
+    };
+
     public RelayCommand PlayBeforeCommand { get; }
 
     public RelayCommand PlayAfterCommand { get; }
@@ -633,6 +640,10 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     {
         var note = _session?.EngineNote ?? NoiseEngineSelector.ForMicrophone(_engine, AppContext.BaseDirectory).FallbackReason;
         EngineText = NoiseEngines.Describe(_engine, note);
+        foreach (var chip in EngineChoices)
+        {
+            chip.IsActive = string.Equals(chip.Key as string, _engine, StringComparison.OrdinalIgnoreCase);
+        }
     }
 
     private void RaiseTestState()

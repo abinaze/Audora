@@ -70,6 +70,17 @@
                     Padding="12,6" FontSize="12" Command="{Binding MakeDefaultCommand}"/>
           </Grid>
 
+          <Button Content="Turn on Full control" HorizontalAlignment="Left" Margin="0,14,0,0" Style="{StaticResource AudoraButton}"
+                  Padding="12,6" FontSize="12"
+                  Visibility="{Binding ShowTurnOnFullControl, Converter={StaticResource BoolToVis}}"
+                  Command="{Binding DataContext.TurnOnFullControlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                  ToolTip="Makes this cable your Windows default, so Audora plays every device itself and all have full control."/>
+          <Button Content="Turn off Full control" HorizontalAlignment="Left" Margin="0,14,0,0" Style="{StaticResource AudoraButton}"
+                  Padding="12,6" FontSize="12"
+                  Visibility="{Binding ShowTurnOffFullControl, Converter={StaticResource BoolToVis}}"
+                  Command="{Binding DataContext.TurnOffFullControlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                  ToolTip="Gives the Windows default back to the device you used before."/>
+
           <StackPanel Margin="0,14,0,0" Visibility="{Binding IsExpanded, Converter={StaticResource BoolToVis}}">
             <Grid>
               <Grid.ColumnDefinitions>
