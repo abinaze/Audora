@@ -16,7 +16,7 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel MaxWidth="820" HorizontalAlignment="Left">
       <TextBlock Text="Microphone" FontSize="22" FontWeight="SemiBold"/>
-      <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"
+      <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                  Text="Try noise removal on a microphone. A test listens for up to 15 seconds and stops by itself. The cleaned microphone for other apps listens only while it is switched on and Audora is on. You can play back your voice from the last test, before and after cleaning. It stays in memory only and is never saved to disk or sent."/>
 
       <TextBlock Text="Microphone" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
@@ -99,7 +99,7 @@
             <Button Content="{Binding TestButtonText}" Command="{Binding TestCommand}"
                     Style="{StaticResource AudoraButton}" MinWidth="150" HorizontalAlignment="Left"/>
           </StackPanel>
-          <TextBlock Text="{Binding Status}" Margin="0,12,0,14" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding Status}" Margin="0,12,0,14" FontSize="14" TextWrapping="Wrap"/>
 
           <Grid Margin="0,0,0,10">
             <Grid.ColumnDefinitions>
@@ -109,7 +109,7 @@
             </Grid.ColumnDefinitions>
             <TextBlock Text="Before cleaning" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
             <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Height="10" BorderThickness="0"
-                         Value="{Binding InputBar, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}"
+                         Value="{Binding InputBar, Mode=OneWay}" Foreground="{DynamicResource AccentTextBrush}"
                          Background="{DynamicResource SurfaceAltBrush}" AutomationProperties.Name="Level before cleaning"/>
             <TextBlock Grid.Column="2" Text="{Binding InputText}" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Foreground="{DynamicResource MutedBrush}"/>
@@ -122,7 +122,7 @@
             </Grid.ColumnDefinitions>
             <TextBlock Text="After cleaning" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
             <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Height="10" BorderThickness="0"
-                         Value="{Binding OutputBar, Mode=OneWay}" Foreground="{DynamicResource AccentBrush}"
+                         Value="{Binding OutputBar, Mode=OneWay}" Foreground="{DynamicResource AccentTextBrush}"
                          Background="{DynamicResource SurfaceAltBrush}" AutomationProperties.Name="Level after cleaning"/>
             <TextBlock Grid.Column="2" Text="{Binding OutputText}" HorizontalAlignment="Right" VerticalAlignment="Center"
                        Foreground="{DynamicResource MutedBrush}"/>
@@ -165,7 +165,7 @@
                           IsChecked="{Binding Enabled, Mode=TwoWay}"
                           AutomationProperties.Name="Cleaned microphone for other apps"/>
           </Grid>
-          <TextBlock Text="{Binding Text}" Margin="0,12,0,0" FontSize="13" TextWrapping="Wrap"/>
+          <TextBlock Text="{Binding Text}" Margin="0,12,0,0" FontSize="14" TextWrapping="Wrap"/>
           <TextBlock Text="{Binding MicrophoneText}" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap"
                      Foreground="{DynamicResource MutedBrush}"/>
           <Grid Margin="0,14,0,0">
@@ -174,7 +174,7 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="Make it my Windows default microphone" FontSize="13" FontWeight="SemiBold"/>
+              <TextBlock Text="Make it my Windows default microphone" FontSize="14" FontWeight="SemiBold"/>
               <TextBlock Text="{Binding DefaultText}" Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap"
                          Foreground="{DynamicResource MutedBrush}"/>
             </StackPanel>

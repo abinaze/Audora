@@ -21,7 +21,7 @@
 
     <!-- One answer in the list -->
     <DataTemplate x:Key="ResultTemplate">
-      <TextBlock Text="{Binding}" FontSize="13" TextWrapping="Wrap" Margin="0,0,0,6"/>
+      <TextBlock Text="{Binding}" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,6"/>
     </DataTemplate>
 
     <!-- One line of the scan result -->
@@ -32,7 +32,7 @@
           <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
 
-        <TextBlock Text="{Binding LevelText}" FontSize="11" FontWeight="SemiBold" Margin="0,3,0,0">
+        <TextBlock Text="{Binding LevelText}" FontSize="12" FontWeight="SemiBold" Margin="0,3,0,0">
           <TextBlock.Style>
             <Style TargetType="TextBlock">
               <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
@@ -41,7 +41,7 @@
                   <Setter Property="Foreground" Value="{DynamicResource OkBrush}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding LevelText}" Value="WARNING">
-                  <Setter Property="Foreground" Value="#E8A317"/>
+                  <Setter Property="Foreground" Value="{DynamicResource WarnBrush}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding LevelText}" Value="PROBLEM">
                   <Setter Property="Foreground" Value="{DynamicResource DangerBrush}"/>
@@ -53,10 +53,10 @@
 
         <StackPanel Grid.Column="1">
           <TextBlock Text="{Binding Title}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
-          <TextBlock Text="{Binding Detail}" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0"
+          <TextBlock Text="{Binding Detail}" FontSize="12" TextWrapping="Wrap" Margin="0,2,0,0"
                      Foreground="{DynamicResource MutedBrush}"
                      Visibility="{Binding HasDetail, Converter={StaticResource BoolToVis}}"/>
-          <TextBlock Text="{Binding Area}" FontSize="11" Margin="0,2,0,0" Foreground="{DynamicResource MutedBrush}"/>
+          <TextBlock Text="{Binding Area}" FontSize="12" Margin="0,2,0,0" Foreground="{DynamicResource MutedBrush}"/>
           <Button Content="{Binding RepairLabel}" Style="{StaticResource AudoraButton}"
                   HorizontalAlignment="Left" Margin="0,8,0,0" MinWidth="90"
                   Command="{Binding DataContext.AskRepairCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
@@ -81,13 +81,13 @@
 
       <!-- Scan -->
       <StackPanel Visibility="{Binding IsScanPage, Converter={StaticResource BoolToVis}}">
-        <TextBlock Margin="0,0,0,14" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"
+        <TextBlock Margin="0,0,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                    Text="Checks Windows audio services, outputs, microphones, drivers and key settings. The scan is read-only and works while Audora is off."/>
 
         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
           <Button Content="{Binding ButtonText}" Command="{Binding ScanCommand}"
                   Style="{StaticResource AudoraButton}" MinWidth="120" HorizontalAlignment="Left"/>
-          <TextBlock Text="{Binding Summary}" VerticalAlignment="Center" Margin="16,0,0,0" FontSize="13"
+          <TextBlock Text="{Binding Summary}" VerticalAlignment="Center" Margin="16,0,0,0" FontSize="14"
                      Foreground="{DynamicResource MutedBrush}"/>
         </StackPanel>
 
@@ -95,7 +95,7 @@
                 Visibility="{Binding HasPending, Converter={StaticResource BoolToVis}}">
           <StackPanel>
             <TextBlock Text="{Binding PendingTitle}" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
-            <TextBlock Text="{Binding PendingText}" FontSize="12.5" TextWrapping="Wrap" Margin="0,4,0,0"
+            <TextBlock Text="{Binding PendingText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
                        Foreground="{DynamicResource MutedBrush}"/>
             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
               <Button Content="Unmute" Command="{Binding ConfirmRepairCommand}" Style="{StaticResource AudoraButton}"
@@ -108,7 +108,7 @@
 
         <StackPanel Orientation="Horizontal" Margin="0,0,0,14"
                     Visibility="{Binding HasRepairMessage, Converter={StaticResource BoolToVis}}">
-          <TextBlock Text="{Binding RepairMessage}" FontSize="13" TextWrapping="Wrap" MaxWidth="600" VerticalAlignment="Center"/>
+          <TextBlock Text="{Binding RepairMessage}" FontSize="14" TextWrapping="Wrap" MaxWidth="600" VerticalAlignment="Center"/>
           <Button Content="Undo" Command="{Binding UndoRepairCommand}" Style="{StaticResource AudoraButton}"
                   MinWidth="80" Margin="12,0,0,0"
                   Visibility="{Binding CanUndo, Converter={StaticResource BoolToVis}}"/>
@@ -126,7 +126,7 @@
       <!-- Sound Check -->
       <StackPanel Visibility="{Binding IsSoundCheckPage, Converter={StaticResource BoolToVis}}">
         <StackPanel DataContext="{Binding SoundCheck}">
-          <TextBlock Margin="0,0,0,14" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"
+          <TextBlock Margin="0,0,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                      Text="Play a short, quiet test tone and listen. Tones are generated locally, fade in, and stop on their own; Stop ends one immediately. Audora never changes your volume."/>
 
           <TextBlock Text="Output device" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
@@ -138,13 +138,13 @@
             </ItemsControl.ItemsPanel>
           </ItemsControl>
 
-          <TextBlock Text="{Binding VolumeText}" FontSize="12.5" Margin="0,2,0,6">
+          <TextBlock Text="{Binding VolumeText}" FontSize="12" Margin="0,2,0,6">
             <TextBlock.Style>
               <Style TargetType="TextBlock">
                 <Setter Property="Foreground" Value="{DynamicResource MutedBrush}"/>
                 <Style.Triggers>
                   <DataTrigger Binding="{Binding VolumeWarning}" Value="True">
-                    <Setter Property="Foreground" Value="#E8A317"/>
+                    <Setter Property="Foreground" Value="{DynamicResource WarnBrush}"/>
                   </DataTrigger>
                 </Style.Triggers>
               </Style>
@@ -164,7 +164,7 @@
                     Style="{StaticResource AudoraButton}" MinWidth="80"/>
           </StackPanel>
 
-          <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="13" Margin="0,0,0,8"/>
+          <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="14" Margin="0,0,0,8"/>
           <Button Content="Play anyway" Command="{Binding PlayAnywayCommand}"
                   Style="{StaticResource AudoraButton}" HorizontalAlignment="Left" Margin="0,0,0,12"
                   Visibility="{Binding CanPlayAnyway, Converter={StaticResource BoolToVis}}"/>

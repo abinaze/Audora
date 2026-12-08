@@ -8,9 +8,10 @@
         <!-- Index 0 is swapped for Light.xaml when the theme changes. Keep it first. -->
         <ResourceDictionary Source="Themes/Dark.xaml"/>
         <ResourceDictionary Source="Themes/Brand.xaml"/>
-        <ResourceDictionary Source="Themes/Controls.xaml"/>
-        <ResourceDictionary Source="Themes/Controls2.xaml"/>
-        <ResourceDictionary Source="Themes/Controls3.xaml"/>
+        <ResourceDictionary Source="Themes/Tokens.xaml"/>
+        <ResourceDictionary Source="Themes/Surfaces.xaml"/>
+        <ResourceDictionary Source="Themes/Buttons.xaml"/>
+        <ResourceDictionary Source="Themes/Inputs.xaml"/>
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>

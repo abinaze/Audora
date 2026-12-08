@@ -35,7 +35,7 @@
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel>
       <TextBlock Text="Sound" FontSize="22" FontWeight="SemiBold"/>
-      <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource MutedBrush}"
+      <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                  Text="Choose a profile, or let Smart choose for you. Changes apply to the devices Audora plays on. The Windows default device plays directly and cannot be processed; turn on Full control in Settings to change that."/>
 
       <TextBlock Text="Edit sound for" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
@@ -118,7 +118,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="Voice clarity"/>
-              <TextBlock Text="Clearer speech and dialogue" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Clearer speech and dialogue" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
             </StackPanel>
             <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
                     Value="{Binding VoiceClarity, Mode=TwoWay}" AutomationProperties.Name="Voice clarity"/>
@@ -134,7 +134,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="Volume stabilizer"/>
-              <TextBlock Text="Evens out loud and quiet parts" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Evens out loud and quiet parts" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
             </StackPanel>
             <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
                     Value="{Binding Stabilizer, Mode=TwoWay}" AutomationProperties.Name="Volume stabilizer"/>
@@ -150,7 +150,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="Surround (3D)"/>
-              <TextBlock Text="Wider, more spread out, best on headphones" FontSize="11" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Wider, more spread out, best on headphones" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
             </StackPanel>
             <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
                     Value="{Binding Virtualizer, Mode=TwoWay}" AutomationProperties.Name="Surround"/>
@@ -210,7 +210,7 @@
               </ItemsControl.ItemsPanel>
             </ItemsControl>
             <TextBlock Text="Frequency in Hz. Drag a band up to boost or down to cut (plus or minus 12 dB)."
-                       FontSize="11" HorizontalAlignment="Center" Margin="0,8,0,0" Foreground="{DynamicResource MutedBrush}"/>
+                       FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0" Foreground="{DynamicResource MutedBrush}"/>
           </StackPanel>
         </Grid>
       </Border>
