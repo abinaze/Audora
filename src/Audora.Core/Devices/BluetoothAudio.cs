@@ -44,8 +44,9 @@ public static class BluetoothAudio
                 return false; // keep looking
             });
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("BluetoothAudio.cs:47", caught);
             // no Bluetooth adapter, or Bluetooth is not available
         }
 
@@ -106,8 +107,9 @@ public static class BluetoothAudio
                 return true; // done
             });
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("BluetoothAudio.cs:109", caught);
             return BluetoothResult.Failed;
         }
 

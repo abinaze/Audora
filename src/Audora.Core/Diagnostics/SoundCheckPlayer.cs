@@ -29,8 +29,9 @@ public sealed class SoundCheckPlayer : IDisposable
             var endpoint = device.AudioEndpointVolume;
             return new DeviceVolumeState(endpoint.MasterVolumeLevelScalar, endpoint.Mute);
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("SoundCheckPlayer.cs:32", caught);
             return null;
         }
     }
@@ -98,8 +99,9 @@ public sealed class SoundCheckPlayer : IDisposable
 
             return result;
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("SoundCheckPlayer.cs:101", caught);
             return null; // the device may have just been released
         }
     }
@@ -124,8 +126,9 @@ public sealed class SoundCheckPlayer : IDisposable
             {
                 output.Stop();
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("SoundCheckPlayer.cs:127", caught);
                 // already stopped or the device is gone
             }
 

@@ -262,8 +262,9 @@ public sealed partial class MirrorController : IDisposable
         {
             Message?.Invoke(this, text);
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("MirrorController.cs:265", caught);
             // a misbehaving subscriber must never take down the audio pipeline
         }
     }
@@ -397,8 +398,9 @@ public sealed partial class MirrorController : IDisposable
                 {
                     _engine.RemoveOutput(dead.DeviceId);
                 }
-                catch
+                catch (Exception caught)
                 {
+                    AudoraDiagnostics.Report("MirrorController.cs:400", caught);
                     // the device is already gone; nothing more to release
                 }
 

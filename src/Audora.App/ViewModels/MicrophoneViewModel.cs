@@ -57,6 +57,8 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     private string _unavailableText = string.Empty;
     private bool _applying;
     private bool _testing;
+    private bool _starting;
+    private bool _cancelStart;
     private int _elapsedMs;
     private float _peak;
     private double _inputSquares;
@@ -320,11 +322,16 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     }
 
     /// <summary>Stops a running test. Safe to call at any time.</summary>
-    public void StopTest() => EndTest(true);
+    public void StopTest()
+    {
+        _cancelStart = _starting;
+        EndTest(true);
+    }
 
     public void Dispose()
     {
         EndTest(false);
+        _cancelStart = _starting;
         _player.Dispose();
     }
 
@@ -396,14 +403,18 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         }
     }
 
-    private void StartTest()
+    private async void StartTest()
     {
-        if (_selected is null)
+        var selected = _selected;
+        if (selected is null || _starting)
         {
             return;
         }
 
-        var session = new MicrophoneSession(_selected.Id)
+        _starting = true;
+        _cancelStart = false;
+        Status = "Starting the microphone.";
+        var session = new MicrophoneSession(selected.Id)
         {
             NoiseRemoval = _noiseRemoval,
             Strength = (float)(_noiseStrength / 100.0),
@@ -411,13 +422,28 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
             RecordVoice = true,
         };
 
+        // Studio loads its model while it starts, so the start runs off the window thread.
         var watch = System.Diagnostics.Stopwatch.StartNew();
-        var error = session.Start();
+        string? error;
+        try
+        {
+            error = await Task.Run(session.Start);
+        }
+        catch (Exception ex)
+        {
+            error = "The microphone could not start: " + ex.Message.Trim();
+        }
+
         watch.Stop();
-        if (error is not null)
+        _starting = false;
+        if (error is not null || _cancelStart)
         {
             session.Dispose();
-            Status = error;
+            if (error is not null)
+            {
+                Status = error;
+            }
+
             return;
         }
 
@@ -433,7 +459,7 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         _testing = true;
         Status = NoiseRemovalNote(session) ?? $"Listening for {TestSeconds} seconds. Speak, or make the noise you want to remove.";
         _timer.Start();
-        Log.Info($"Microphone test started on {_selected.Name} with the {session.ActiveEngine} engine, ready in {watch.ElapsedMilliseconds} ms.");
+        Log.Info($"Microphone test started on {selected.Name} with the {session.ActiveEngine} engine, ready in {watch.ElapsedMilliseconds} ms.");
         if (session.EngineNote is not null)
         {
             Log.Info(session.EngineNote);

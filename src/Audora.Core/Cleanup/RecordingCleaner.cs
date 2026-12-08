@@ -59,8 +59,9 @@ public static class RecordingCleaner
                 {
                     File.Delete(outputPath);
                 }
-                catch
+                catch (Exception caught)
                 {
+                    AudoraDiagnostics.Report("RecordingCleaner.cs:62", caught);
                     // leave it if it cannot be removed
                 }
             }

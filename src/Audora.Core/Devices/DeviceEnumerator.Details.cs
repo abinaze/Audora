@@ -48,8 +48,9 @@ public sealed partial class DeviceEnumerator
             var props = device.Properties;
             return props.Contains(key) ? props[key].Value : null;
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DeviceEnumerator.Details.cs:51", caught);
             return null; // some properties cannot be read; that is fine
         }
     }
@@ -60,8 +61,9 @@ public sealed partial class DeviceEnumerator
         {
             return value is null ? null : Convert.ToInt32(value);
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DeviceEnumerator.Details.cs:63", caught);
             return null;
         }
     }

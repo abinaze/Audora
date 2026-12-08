@@ -60,8 +60,9 @@ public sealed class DefaultVolumeWatcher : IDisposable
                 DeviceId = deviceId;
                 current = new VolumeState(_endpoint.MasterVolumeLevelScalar, _endpoint.Mute);
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("DefaultVolumeWatcher.cs:63", caught);
                 Detach();
             }
         }
@@ -83,8 +84,9 @@ public sealed class DefaultVolumeWatcher : IDisposable
                     _endpoint.MasterVolumeLevelScalar = Math.Clamp(volume, 0f, 1f);
                 }
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("DefaultVolumeWatcher.cs:86", caught);
                 // device went away
             }
         }
@@ -102,8 +104,9 @@ public sealed class DefaultVolumeWatcher : IDisposable
                     _mutedByUs = muted;
                 }
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("DefaultVolumeWatcher.cs:105", caught);
                 // device went away
             }
         }
@@ -137,8 +140,9 @@ public sealed class DefaultVolumeWatcher : IDisposable
             {
                 _endpoint.Mute = false;
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("DefaultVolumeWatcher.cs:140", caught);
                 // the device may already be gone
             }
         }
@@ -170,8 +174,9 @@ public sealed class DefaultVolumeWatcher : IDisposable
         {
             Changed?.Invoke(this, state);
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DefaultVolumeWatcher.cs:173", caught);
             // a misbehaving listener must not break volume handling
         }
     }

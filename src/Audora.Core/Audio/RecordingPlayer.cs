@@ -87,8 +87,9 @@ public sealed class RecordingPlayer : IDisposable
                 {
                     output.Dispose();
                 }
-                catch
+                catch (Exception caught)
                 {
+                    AudoraDiagnostics.Report("RecordingPlayer.cs:90", caught);
                     // already gone
                 }
             }
@@ -97,8 +98,9 @@ public sealed class RecordingPlayer : IDisposable
             {
                 device?.Dispose();
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("RecordingPlayer.cs:100", caught);
                 // already gone
             }
 
@@ -126,8 +128,9 @@ public sealed class RecordingPlayer : IDisposable
             {
                 output.Stop();
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("RecordingPlayer.cs:129", caught);
                 // already stopped or the device is gone
             }
 
@@ -135,8 +138,9 @@ public sealed class RecordingPlayer : IDisposable
             {
                 output.Dispose();
             }
-            catch
+            catch (Exception caught)
             {
+                AudoraDiagnostics.Report("RecordingPlayer.cs:138", caught);
                 // already gone
             }
         }

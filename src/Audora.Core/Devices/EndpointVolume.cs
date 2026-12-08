@@ -23,8 +23,9 @@ public static class EndpointVolume
             using var device = enumerator.GetDevice(deviceId);
             return action(device.AudioEndpointVolume);
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("EndpointVolume.cs:26", caught);
             return null; // device gone or not controllable
         }
     }

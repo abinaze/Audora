@@ -285,8 +285,9 @@ public sealed class VoiceCleaner : IDisposable
         {
             disposable.Dispose();
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("VoiceCleaner.cs:288", caught);
         }
     }
 }

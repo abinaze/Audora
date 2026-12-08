@@ -52,8 +52,9 @@ public sealed partial class DeviceEnumerator
             using var device = _enumerator.GetDefaultAudioEndpoint(DataFlow.Capture, Role.Multimedia);
             return device.ID;
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DeviceEnumerator.Capture.cs:55", caught);
             return null; // no active input device
         }
     }

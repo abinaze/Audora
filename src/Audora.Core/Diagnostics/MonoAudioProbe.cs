@@ -17,8 +17,9 @@ public static class MonoAudioProbe
             var value = key?.GetValue(ValueName);
             return value is int number && number != 0;
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("MonoAudioProbe.cs:20", caught);
             return null;
         }
     }

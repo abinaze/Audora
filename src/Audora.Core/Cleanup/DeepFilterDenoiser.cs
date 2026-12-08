@@ -142,7 +142,15 @@ public sealed class DeepFilterDenoiser : IFrameDenoiser
         }
     }
 
+    ~DeepFilterDenoiser() => Release();
+
     public void Dispose()
+    {
+        Release();
+        GC.SuppressFinalize(this);
+    }
+
+    private void Release()
     {
         if (_disposed)
         {

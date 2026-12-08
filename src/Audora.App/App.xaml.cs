@@ -56,6 +56,7 @@ public partial class App : Application
         };
         SessionEnding += (_, _) => IsQuitting = true;
 
+        Audora.Core.AudoraDiagnostics.Sink = Log.Info;
         Log.Info("Audora started");
         StartupRegistration.RemoveStaleDevelopmentEntry();
         base.OnStartup(e);

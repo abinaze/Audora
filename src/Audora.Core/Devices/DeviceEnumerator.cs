@@ -126,8 +126,9 @@ public sealed partial class DeviceEnumerator : IDisposable
             using var device = _enumerator.GetDefaultAudioEndpoint(DataFlow.Render, Role.Multimedia);
             return device.ID;
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DeviceEnumerator.cs:129", caught);
             return null; // no active output device
         }
     }
@@ -149,8 +150,9 @@ public sealed partial class DeviceEnumerator : IDisposable
                 return Convert.ToInt32(props[key].Value);
             }
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DeviceEnumerator.cs:152", caught);
             // fall through: unknown form factor
         }
 
@@ -178,14 +180,16 @@ public sealed partial class DeviceEnumerator : IDisposable
                         strings.AddRange(many);
                     }
                 }
-                catch
+                catch (Exception caught)
                 {
+                    AudoraDiagnostics.Report("DeviceEnumerator.cs:181", caught);
                     // skip unreadable property
                 }
             }
         }
-        catch
+        catch (Exception caught)
         {
+            AudoraDiagnostics.Report("DeviceEnumerator.cs:187", caught);
             // no property store
         }
 
