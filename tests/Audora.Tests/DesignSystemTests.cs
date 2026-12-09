@@ -36,16 +36,52 @@ public class DesignSystemTests
             .ToDictionary(e => (string)e.Attribute(Xaml + "Key")!, e => (string)e.Attribute("Color")!);
     }
 
+    private static List<string> AllKeys(string theme)
+    {
+        var document = XDocument.Load(Path.Combine(AppFolder(), "Themes", theme + ".xaml"));
+        return document.Root!.Elements().Select(e => (string)e.Attribute(Xaml + "Key")!).OrderBy(k => k, StringComparer.Ordinal).ToList();
+    }
+
+    private static (int A, int R, int G, int B) Parse(string hex)
+    {
+        var text = hex.TrimStart('#');
+        if (text.Length == 6)
+        {
+            text = "FF" + text;
+        }
+
+        var value = Convert.ToUInt32(text, 16);
+        return ((int)((value >> 24) & 255), (int)((value >> 16) & 255), (int)((value >> 8) & 255), (int)(value & 255));
+    }
+
+    // Lays a see-through colour over a solid one and returns the colour you would see.
+    private static string Over(string top, string below)
+    {
+        var t = Parse(top);
+        var b = Parse(below);
+        var k = t.A / 255.0;
+        static int Mix(int x, int y, double k) => (int)Math.Round(x * k + y * (1 - k), MidpointRounding.ToEven);
+        return $"#{Mix(t.R, b.R, k):X2}{Mix(t.G, b.G, k):X2}{Mix(t.B, b.B, k):X2}";
+    }
+
+    private static string Blend(string top, string below, double weight)
+    {
+        var t = Parse(top);
+        var b = Parse(below);
+        static int Mix(int x, int y, double k) => (int)Math.Round(x * k + y * (1 - k), MidpointRounding.ToEven);
+        return $"#{Mix(t.R, b.R, weight):X2}{Mix(t.G, b.G, weight):X2}{Mix(t.B, b.B, weight):X2}";
+    }
+
     private static double Luminance(string hex)
     {
-        var value = Convert.ToInt32(hex.TrimStart('#'), 16);
-        static double Channel(int c)
+        var c = Parse(hex);
+        static double Channel(int v)
         {
-            var s = c / 255.0;
+            var s = v / 255.0;
             return s <= 0.03928 ? s / 12.92 : Math.Pow((s + 0.055) / 1.055, 2.4);
         }
 
-        return 0.2126 * Channel((value >> 16) & 255) + 0.7152 * Channel((value >> 8) & 255) + 0.0722 * Channel(value & 255);
+        return 0.2126 * Channel(c.R) + 0.7152 * Channel(c.G) + 0.0722 * Channel(c.B);
     }
 
     private static double Contrast(string first, string second)
@@ -55,10 +91,26 @@ public class DesignSystemTests
         return (Math.Max(a, b) + 0.05) / (Math.Min(a, b) + 0.05);
     }
 
-    private static void AssertContrast(Dictionary<string, string> palette, string theme, string front, string back, double needed)
+    /// <summary>
+    /// The glass is see-through, so every check is made over two backdrops: the plain window colour and the window colour
+    /// with the accent glow at its strongest (the glow brushes in the theme files never go above these weights).
+    /// </summary>
+    private static List<(string Backdrop, string Glass, string RaisedGlass)> Backdrops(Dictionary<string, string> palette, string theme)
     {
-        var ratio = Contrast(palette[front], palette[back]);
-        Assert.True(ratio >= needed, $"{theme}: {front} on {back} is {ratio:0.00}, it needs {needed}.");
+        var strongestGlow = theme == "Dark" ? 0.30 : 0.15;
+        var list = new List<(string, string, string)>();
+        foreach (var backdrop in new[] { palette["BgBrush"], Blend(palette["AccentBrush"], palette["BgBrush"], strongestGlow) })
+        {
+            list.Add((backdrop, Over(palette["SurfaceBrush"], backdrop), Over(palette["SurfaceAltBrush"], backdrop)));
+        }
+
+        return list;
+    }
+
+    private static void AssertContrast(string theme, string what, string front, string back, double needed)
+    {
+        var ratio = Contrast(front, back);
+        Assert.True(ratio >= needed, $"{theme}: {what} is {ratio:0.00}, it needs {needed}.");
     }
 
     [Theory]
@@ -69,10 +121,27 @@ public class DesignSystemTests
         var palette = Palette(theme);
         foreach (var front in new[] { "TextBrush", "MutedBrush", "OkBrush", "DangerBrush", "WarnBrush", "AccentTextBrush" })
         {
-            foreach (var back in new[] { "BgBrush", "SurfaceBrush", "SurfaceAltBrush" })
+            foreach (var (backdrop, glass, raised) in Backdrops(palette, theme))
             {
-                AssertContrast(palette, theme, front, back, 4.5);
+                foreach (var back in new[] { backdrop, glass, raised })
+                {
+                    AssertContrast(theme, $"{front} on {back}", palette[front], back, 4.5);
+                }
             }
+        }
+    }
+
+    [Theory]
+    [InlineData("Dark")]
+    [InlineData("Light")]
+    public void TheChosenPageInTheSidebarCanBeRead(string theme)
+    {
+        var palette = Palette(theme);
+        foreach (var (_, glass, _) in Backdrops(palette, theme))
+        {
+            var tinted = Over(palette["AccentSoftBrush"], glass);
+            AssertContrast(theme, $"AccentTextBrush on {tinted}", palette["AccentTextBrush"], tinted, 4.5);
+            AssertContrast(theme, $"TextBrush on {tinted}", palette["TextBrush"], tinted, 4.5);
         }
     }
 
@@ -82,34 +151,48 @@ public class DesignSystemTests
     public void TextOnFilledButtonsCanBeRead(string theme)
     {
         var palette = Palette(theme);
-        AssertContrast(palette, theme, "OnFillBrush", "AccentBrush", 4.5);
-        AssertContrast(palette, theme, "OnFillBrush", "DangerFillBrush", 4.5);
+        AssertContrast(theme, "OnFillBrush on AccentBrush", palette["OnFillBrush"], palette["AccentBrush"], 4.5);
+        AssertContrast(theme, "OnFillBrush on DangerFillBrush", palette["OnFillBrush"], palette["DangerFillBrush"], 4.5);
+    }
+
+    [Fact]
+    public void TextOnThePrimaryButtonCanBeReadAtBothEndsOfItsGradient()
+    {
+        var document = XDocument.Load(Path.Combine(AppFolder(), "Themes", "Brand.xaml"));
+        var gradient = document.Root!.Elements().Single(e => (string?)e.Attribute(Xaml + "Key") == "PrimaryGradientBrush");
+        foreach (var stop in gradient.Elements())
+        {
+            AssertContrast("Brand", $"white on {(string)stop.Attribute("Color")!}", "#FFFFFF", (string)stop.Attribute("Color")!, 4.5);
+        }
     }
 
     [Theory]
     [InlineData("Dark")]
     [InlineData("Light")]
-    public void SlidersAndFocusRingsStandOutFromTheSurface(string theme)
+    public void SlidersAndFocusRingsStandOutFromTheGlass(string theme)
     {
         var palette = Palette(theme);
-        AssertContrast(palette, theme, "TrackBrush", "SurfaceBrush", 3.0);
-        AssertContrast(palette, theme, "TrackBrush", "BgBrush", 3.0);
-        foreach (var back in new[] { "BgBrush", "SurfaceBrush", "SurfaceAltBrush" })
+        foreach (var (backdrop, glass, raised) in Backdrops(palette, theme))
         {
-            AssertContrast(palette, theme, "FocusRingBrush", back, 3.0);
+            AssertContrast(theme, $"TrackBrush on {glass}", palette["TrackBrush"], glass, 3.0);
+            AssertContrast(theme, $"TrackBrush on {backdrop}", palette["TrackBrush"], backdrop, 3.0);
+            foreach (var back in new[] { backdrop, glass, raised })
+            {
+                AssertContrast(theme, $"FocusRingBrush on {back}", palette["FocusRingBrush"], back, 3.0);
+            }
         }
     }
 
     [Fact]
     public void BothThemesDefineTheSameColours()
     {
-        Assert.Equal(Palette("Dark").Keys.OrderBy(k => k), Palette("Light").Keys.OrderBy(k => k));
+        Assert.Equal(AllKeys("Dark"), AllKeys("Light"));
     }
 
     [Fact]
     public void TextUsesOnlyTheFiveTextSizes()
     {
-        var allowed = new HashSet<string> { "12", "14", "16", "20", "22" };
+        var allowed = new HashSet<string> { "12", "14", "16", "20", "28" };
         var found = new List<string>();
         foreach (var path in AllXaml())
         {
@@ -122,7 +205,7 @@ public class DesignSystemTests
             }
         }
 
-        Assert.True(found.Count == 0, "Text sizes outside 12, 14, 16, 20 and 22: " + string.Join(", ", found));
+        Assert.True(found.Count == 0, "Text sizes outside 12, 14, 16, 20 and 28: " + string.Join(", ", found));
     }
 
     [Fact]
@@ -140,7 +223,7 @@ public class DesignSystemTests
             }
         }
 
-        var literals = found.Where(f => !new[] { " 3", " 10", " 12", " 14", " 16" }.Any(end => f.EndsWith(end, StringComparison.Ordinal))).ToList();
+        var literals = found.Where(f => !new[] { " 3", " 12", " 16", " 24", " 100" }.Any(end => f.EndsWith(end, StringComparison.Ordinal))).ToList();
         Assert.True(literals.Count == 0, "Corner radii outside the set: " + string.Join(", ", literals));
     }
 

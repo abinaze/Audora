@@ -34,7 +34,7 @@
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel>
-      <TextBlock Text="Sound" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock Text="Sound" FontSize="28" FontWeight="SemiBold"/>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                  Text="Choose a profile, or let Smart choose for you. Changes apply to the devices Audora plays on. The Windows default device plays directly and cannot be processed; turn on Full control in Settings to change that."/>
 
@@ -68,7 +68,7 @@
           <ColumnDefinition Width="Auto"/>
           <ColumnDefinition Width="Auto"/>
         </Grid.ColumnDefinitions>
-        <TextBox Style="{StaticResource SearchBox}" Tag="Name this sound, then press Save"
+        <TextBox Style="{StaticResource TextField}" Tag="Name this sound, then press Save"
                  Text="{Binding NewPresetName, UpdateSourceTrigger=PropertyChanged}"
                  AutomationProperties.Name="Preset name"/>
         <Button Grid.Column="1" Content="Save as my preset" Style="{StaticResource AudoraButton}" Margin="10,0,0,0"

@@ -3,8 +3,14 @@
 
   <!-- Shape tokens. Every rounded corner in Audora uses one of these five. -->
   <CornerRadius x:Key="RadiusTrack">3</CornerRadius>
-  <CornerRadius x:Key="RadiusControl">10</CornerRadius>
-  <CornerRadius x:Key="RadiusTile">12</CornerRadius>
-  <CornerRadius x:Key="RadiusCard">14</CornerRadius>
-  <CornerRadius x:Key="RadiusPill">16</CornerRadius>
+  <CornerRadius x:Key="RadiusControl">12</CornerRadius>
+  <CornerRadius x:Key="RadiusTile">16</CornerRadius>
+  <CornerRadius x:Key="RadiusCard">24</CornerRadius>
+  <CornerRadius x:Key="RadiusPill">100</CornerRadius>
+
+  <!-- The soft shadow under a slider knob or a switch knob -->
+  <DropShadowEffect x:Key="KnobShadow" BlurRadius="8" ShadowDepth="1.5" Direction="270" Opacity="0.35" Color="Black"/>
+
+  <!-- Buttons shrink a little while they are pressed -->
+  <ScaleTransform x:Key="PressedScale" ScaleX="0.97" ScaleY="0.97"/>
 </ResourceDictionary>

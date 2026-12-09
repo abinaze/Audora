@@ -9,6 +9,7 @@
         <ResourceDictionary Source="Themes/Dark.xaml"/>
         <ResourceDictionary Source="Themes/Brand.xaml"/>
         <ResourceDictionary Source="Themes/Tokens.xaml"/>
+        <ResourceDictionary Source="Themes/Typography.xaml"/>
         <ResourceDictionary Source="Themes/Surfaces.xaml"/>
         <ResourceDictionary Source="Themes/Buttons.xaml"/>
         <ResourceDictionary Source="Themes/Inputs.xaml"/>

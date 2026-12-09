@@ -12,4 +12,8 @@
   <SolidColorBrush x:Key="LogoDeepBrush" Color="#351B9F"/>
   <SolidColorBrush x:Key="LogoBlueBrush" Color="#1676FC"/>
   <SolidColorBrush x:Key="LogoPurpleBrush" Color="#7E33F5"/>
+  <LinearGradientBrush x:Key="PrimaryGradientBrush" StartPoint="0,0" EndPoint="1,1">
+    <GradientStop Color="#7E33F5" Offset="0"/>
+    <GradientStop Color="#4A55F0" Offset="1"/>
+  </LinearGradientBrush>
 </ResourceDictionary>

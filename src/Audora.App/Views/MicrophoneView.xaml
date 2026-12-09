@@ -15,7 +15,7 @@
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel MaxWidth="820" HorizontalAlignment="Left">
-      <TextBlock Text="Microphone" FontSize="22" FontWeight="SemiBold"/>
+      <TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                  Text="Try noise removal on a microphone. A test listens for up to 15 seconds and stops by itself. The cleaned microphone for other apps listens only while it is switched on and Audora is on. You can play back your voice from the last test, before and after cleaning. It stays in memory only and is never saved to disk or sent."/>
 
