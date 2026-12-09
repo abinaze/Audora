@@ -265,17 +265,16 @@
       <!-- Sidebar: a floating glass panel -->
       <Border Style="{StaticResource Card}" Padding="14,22,14,14" Margin="0,0,16,0">
         <DockPanel>
-          <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="8,0,0,26">
-            <Viewbox Width="36" Height="31">
+          <StackPanel DockPanel.Dock="Top" Margin="8,0,0,26">
+            <Viewbox Width="44" Height="38" HorizontalAlignment="Left">
               <Canvas Width="746" Height="642">
                 <Path Data="{StaticResource MarkDark}" Fill="{StaticResource LogoDeepBrush}"/>
                 <Path Data="{StaticResource MarkBlue}" Fill="{StaticResource LogoBlueBrush}"/>
                 <Path Data="{StaticResource MarkPurple}" Fill="{StaticResource LogoPurpleBrush}"/>
               </Canvas>
             </Viewbox>
-            <Viewbox Height="15" Margin="12,0,0,0" VerticalAlignment="Center">
-              <Path Data="{StaticResource Wordmark}" Fill="{DynamicResource TextBrush}"/>
-            </Viewbox>
+            <Path Data="{StaticResource Wordmark}" Stretch="Uniform" Width="132" HorizontalAlignment="Left" Margin="0,12,0,0"
+                  Fill="{DynamicResource TextBrush}"/>
           </StackPanel>
           <StackPanel DockPanel.Dock="Top">
           <RadioButton Content="Devices" GroupName="nav" Style="{StaticResource NavButton}"
@@ -348,7 +347,7 @@
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
               <ToggleButton Style="{StaticResource AudoraSwitch}" IsChecked="{Binding EngineOn, Mode=TwoWay}"
                             VerticalAlignment="Center" AutomationProperties.Name="Turn Audora on or off"/>
-              <StackPanel Margin="16,0,0,0" VerticalAlignment="Center" Width="190">
+              <StackPanel Margin="16,0,0,0" VerticalAlignment="Center" Width="250">
                 <TextBlock Text="{Binding EngineText}" Style="{StaticResource LeadText}"/>
                 <TextBlock Text="{Binding EngineHint}" Style="{StaticResource CaptionText}" TextTrimming="CharacterEllipsis" MaxHeight="34"/>
               </StackPanel>
@@ -411,7 +410,7 @@
                 <TextBox Style="{StaticResource SearchBox}" Tag="Search devices"
                          Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Search devices"/>
                 <Border Grid.Column="1" Margin="14,0,0,0" Padding="4" Background="{DynamicResource SurfaceBrush}"
-                        BorderBrush="{DynamicResource GlassEdgeBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusPill}">
+                        BorderBrush="{DynamicResource GlassEdgeBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusTile}">
                   <StackPanel Orientation="Horizontal">
                     <Button Content="Play on all" Style="{StaticResource GhostButton}" Command="{Binding SelectAllCommand}"/>
                     <Button Content="Stop all" Style="{StaticResource GhostButton}" Command="{Binding DeselectAllCommand}"/>

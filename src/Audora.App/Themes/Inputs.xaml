@@ -149,9 +149,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="TextBox">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1" CornerRadius="{StaticResource RadiusPill}">
+                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}">
               <Grid>
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
@@ -189,9 +189,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="TextBox">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1" CornerRadius="{StaticResource RadiusPill}">
+                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}">
               <Grid>
                 <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
                 <TextBlock x:Name="Hint" Text="{TemplateBinding Tag}" Margin="{TemplateBinding Padding}"

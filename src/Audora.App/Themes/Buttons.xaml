@@ -12,9 +12,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource PrimaryGradientBrush}" BorderBrush="Transparent"
-                    BorderThickness="0" CornerRadius="{StaticResource RadiusPill}" Padding="{TemplateBinding Padding}">
+                    BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
           </Grid>
@@ -47,9 +47,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1" CornerRadius="{StaticResource RadiusPill}" Padding="{TemplateBinding Padding}">
+                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
           </Grid>
@@ -82,9 +82,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="Transparent" BorderBrush="Transparent"
-                    BorderThickness="0" CornerRadius="{StaticResource RadiusPill}" Padding="{TemplateBinding Padding}">
+                    BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
           </Grid>
@@ -117,9 +117,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource DangerFillBrush}" BorderBrush="Transparent"
-                    BorderThickness="0" CornerRadius="{StaticResource RadiusPill}" Padding="{TemplateBinding Padding}">
+                    BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
           </Grid>
@@ -150,9 +150,9 @@
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
-                    BorderThickness="1" CornerRadius="{StaticResource RadiusPill}" Padding="16,8">
+                    BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="16,8">
               <ContentPresenter x:Name="Content" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
           </Grid>
@@ -189,8 +189,8 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
-            <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" CornerRadius="{StaticResource RadiusPill}" Padding="16,8" Background="{DynamicResource SurfaceBrush}"
+            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
+            <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" CornerRadius="{StaticResource RadiusControl}" Padding="16,8" Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
               <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
             </Border>
