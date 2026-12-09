@@ -56,7 +56,7 @@ Use the styles `TitleText`, `LeadText`, `SubtitleText` and `CaptionText` from `T
 
 ## Shape
 
-Five corner radii in `Themes/Tokens.xaml`: **3** tracks, **12** fields, **16** tiles, **24** cards, **100** pills.
+Seven corner radii in `Themes/Tokens.xaml`: **3** tracks, **12** fields, **16** tiles, **24** cards, **100** round ends, **8** switches and **5** switch knobs.
 Buttons, chips, switches and the search box are pills.
 
 ## Controls

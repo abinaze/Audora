@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-  <!-- Shape tokens. Every rounded corner in Audora uses one of these five. -->
+  <!-- Shape tokens. Every rounded corner in Audora uses one of these. -->
   <CornerRadius x:Key="RadiusTrack">3</CornerRadius>
   <CornerRadius x:Key="RadiusControl">12</CornerRadius>
   <CornerRadius x:Key="RadiusTile">16</CornerRadius>
@@ -13,4 +13,8 @@
 
   <!-- Buttons shrink a little while they are pressed -->
   <ScaleTransform x:Key="PressedScale" ScaleX="0.97" ScaleY="0.97"/>
+
+  <!-- The switch is a rounded square, not a capsule -->
+  <CornerRadius x:Key="RadiusSwitch">8</CornerRadius>
+  <CornerRadius x:Key="RadiusKnob">5</CornerRadius>
 </ResourceDictionary>
