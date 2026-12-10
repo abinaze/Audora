@@ -7,9 +7,11 @@ namespace Audora.App;
 public partial class App : Application
 {
     private const string ShowSignalName = @"Local\Audora.Show";
+    private const string QuitSignalName = @"Local\Audora.Quit";
 
     private static Mutex? _singleInstance;
     private static EventWaitHandle? _showSignal;
+    private static EventWaitHandle? _quitSignal;
     private static bool _isGuard;
 
     /// <summary>True once the user chose Quit (or Windows is closing), so closing really closes.</summary>
@@ -65,6 +67,7 @@ public partial class App : Application
         MainWindow = window;
         window.ShowAtStart(e.Args.Contains("--minimized", StringComparer.OrdinalIgnoreCase));
         ListenForShowSignal(window);
+        ListenForQuitSignal();
     }
 
     protected override void OnExit(ExitEventArgs e)
@@ -105,6 +108,24 @@ public partial class App : Application
                 }
 
                 Dispatcher.BeginInvoke(window.ShowFromTray);
+            }
+        })
+        {
+            IsBackground = true
+        };
+        thread.Start();
+    }
+
+    // The installer asks a running copy to quit the normal way, so the Windows sound and microphone are given back.
+    private void ListenForQuitSignal()
+    {
+        var signal = new EventWaitHandle(false, EventResetMode.AutoReset, QuitSignalName);
+        _quitSignal = signal;
+        var thread = new Thread(() =>
+        {
+            if (signal.WaitOne())
+            {
+                Dispatcher.BeginInvoke(new Action(Quit));
             }
         })
         {
