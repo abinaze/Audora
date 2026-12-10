@@ -290,4 +290,33 @@ public class DesignSystemTests
 
         Assert.True(numbered.Count == 0, "Numbered style files: " + string.Join(", ", numbered));
     }
+
+    [Fact]
+    public void ScreenTextIsShort()
+    {
+        var tooLong = new List<string>();
+        foreach (var path in AllXaml())
+        {
+            if (path.Contains(Path.DirectorySeparatorChar + "Themes" + Path.DirectorySeparatorChar))
+            {
+                continue;
+            }
+
+            var lines = File.ReadAllLines(path);
+            for (var i = 0; i < lines.Length; i++)
+            {
+                foreach (Match match in Regex.Matches(lines[i], "\\b(Text|Content|ToolTip|Tag)=\"([^\"{][^\"]*)\""))
+                {
+                    var words = match.Groups[2].Value.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+                    var limit = match.Groups[1].Value switch { "ToolTip" => 30, "Tag" => 45, _ => 20 };
+                    if (words > limit)
+                    {
+                        tooLong.Add($"{Path.GetFileName(path)}:{i + 1} has {words} words (limit {limit})");
+                    }
+                }
+            }
+        }
+
+        Assert.True(tooLong.Count == 0, "Text that is too long: " + string.Join("; ", tooLong));
+    }
 }

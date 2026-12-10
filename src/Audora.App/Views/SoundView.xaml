@@ -34,9 +34,9 @@
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel>
-      <TextBlock Text="Sound" FontSize="28" FontWeight="SemiBold"/>
+      <StackPanel Orientation="Horizontal"><TextBlock Text="Sound" FontSize="28" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="The Windows default device cannot be changed unless Full control is on in Settings."/></StackPanel>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                 Text="Pick a profile, or let Smart choose. Changes apply to the devices Audora plays on. The Windows default device cannot be changed unless Full control is on in Settings."/>
+                 Text="Pick a profile, or let Smart choose. Changes apply to the devices Audora plays on."/>
 
       <TextBlock Text="Edit sound for" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
       <ItemsControl ItemsSource="{Binding Targets}" ItemTemplate="{StaticResource TargetTemplate}">
@@ -209,7 +209,7 @@
                 </ItemsPanelTemplate>
               </ItemsControl.ItemsPanel>
             </ItemsControl>
-            <TextBlock Text="Frequency in Hz. Drag a band up to boost or down to cut (plus or minus 12 dB)."
+            <TextBlock Text="Frequency in Hz. Drag a band up to boost or down to cut, up to 12 dB."
                        FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0" Foreground="{DynamicResource MutedBrush}"/>
           </StackPanel>
         </Grid>

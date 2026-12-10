@@ -30,6 +30,19 @@ Round shapes, large titles, one main action per screen. The light theme is the s
 | Full control | advanced processing |
 | Virtual cable | driver, loopback |
 
+## Writing the words
+
+Based on the Windows app writing guide and Nielsen Norman Group research on how people read screens.
+
+1. **Say the least that works.** People scan. A label is one to three words. A hint under it is one short sentence.
+2. **One short line on screen, the detail one hover away.** Put extra detail behind the small i button. Never hide the only copy of something important.
+3. **Sentence case everywhere.** Capitalise the first word and names, nothing else. Buttons start with a verb: Turn on, Save, Restore.
+4. **Full stop only on full sentences.** No full stop on labels, buttons or titles.
+5. **Say it the way you would say it out loud.** Simple words, and no repeating the heading in the sentence under it.
+6. **Say what failed and what to do next.** Never send people to a log.
+
+Limits, checked by tests: a hint or label at most 20 words, a tooltip at most 30, an i button at most 45.
+
 ## Colour
 
 Colours live in `Themes/Dark.xaml` and `Themes/Light.xaml`, both with the same names, and in `Themes/Brand.xaml` for the logo and gradients.

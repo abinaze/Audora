@@ -105,7 +105,7 @@
                          HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
             </Grid>
             <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                       Text="Delay lines this device up with a slower one. Bluetooth is usually slowest, so leave it at zero and delay the others. Equalizer settings are on the Sound page."/>
+                       Text="Match this device to a slower one. Leave Bluetooth at zero and delay the others."/>
             <Grid Margin="0,16,0,0">
               <StackPanel>
                 <TextBlock Text="Noise removal for what you hear" FontWeight="SemiBold"/>
@@ -212,7 +212,7 @@
                        Foreground="{DynamicResource MutedBrush}"/>
           </Grid>
           <TextBlock Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                     Text="Group volume applies to the devices Audora plays on. The Windows default device follows the master volume."/>
+                     Text="Group volume applies to playing devices. The Windows default follows the master volume."/>
 
           <ItemsControl ItemsSource="{Binding Members}" Margin="0,16,0,0">
             <ItemsControl.ItemTemplate>
@@ -445,9 +445,9 @@
                       <ColumnDefinition Width="Auto"/>
                     </Grid.ColumnDefinitions>
                     <StackPanel VerticalAlignment="Center">
-                      <TextBlock Text="Bluetooth devices" FontSize="16" FontWeight="SemiBold"/>
+                      <StackPanel Orientation="Horizontal"><TextBlock Text="Bluetooth devices" FontSize="16" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,0,0,0" VerticalAlignment="Center" Tag="Most PCs can play on two to four Bluetooth devices at once."/></StackPanel>
                       <TextBlock Margin="0,4,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                                 Text="Connect paired Bluetooth speakers and headphones here. Most PCs support two to four at once. Pair new devices in Windows first."/>
+                                 Text="Connect paired Bluetooth speakers and headphones. Pair new ones in Windows first."/>
                     </StackPanel>
                     <StackPanel Grid.Column="1" Orientation="Horizontal" Margin="12,0,0,0">
                       <Button Content="Connect all" Style="{StaticResource AudoraButton}" Command="{Binding ConnectAllBluetoothCommand}"/>
@@ -488,7 +488,7 @@
               <StackPanel Margin="0,8,0,16" Visibility="{Binding HasKnownDevices, Converter={StaticResource BoolToVis}}">
                 <TextBlock Text="Saved devices (not connected now)" FontSize="16" FontWeight="SemiBold"/>
                 <TextBlock Margin="0,4,0,10" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                           Text="Devices used before keep their volume and sound settings and return automatically when reconnected."/>
+                           Text="Saved devices keep their settings and return when they reconnect."/>
                 <ItemsControl ItemsSource="{Binding KnownDevices}">
                   <ItemsControl.ItemTemplate>
                     <DataTemplate>
@@ -525,9 +525,9 @@
         <Grid Visibility="{Binding IsGroupsTab, Converter={StaticResource BoolToVis}}">
           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel>
-              <TextBlock Text="Groups" FontSize="28" FontWeight="SemiBold"/>
+              <StackPanel Orientation="Horizontal"><TextBlock Text="Groups" FontSize="28" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="A group starts in one click and has its own volume. Choose devices on the Devices page first, then save them here."/></StackPanel>
               <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                         Text="Save the devices you play on together, such as Living room or Headphones only. A group starts in one click and has its own volume. Choose devices on the Devices page first, then save them here."/>
+                         Text="Save the devices you play on together, such as Living room or Headphones only."/>
 
               <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                 <Grid>
@@ -623,7 +623,7 @@
                     <StackPanel VerticalAlignment="Center">
                       <TextBlock Text="Start Audora with Windows"/>
                       <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                                 Text="Starts in the tray when you sign in. Adds one entry to your Windows startup list."/>
+                                 Text="Starts in the tray at sign-in. Adds one Windows startup entry."/>
                     </StackPanel>
                     <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
                                   IsChecked="{Binding StartWithWindows, Mode=TwoWay}" AutomationProperties.Name="Start with Windows"/>
@@ -633,9 +633,9 @@
 
               <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                 <StackPanel>
-                  <TextBlock Text="Audora and Windows audio" FontSize="16" FontWeight="SemiBold"/>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="Audora and Windows audio" FontSize="16" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,0,0,0" VerticalAlignment="Center" Tag="While Audora is on, it changes Windows audio only when you ask: master volume, Mute all, Make Windows default or Full control."/></StackPanel>
                   <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                             Text="While Audora is off it does not touch your audio, and Windows works as usual. While it is on, Audora changes Windows audio only when you ask: master volume, Mute all, Make Windows default or Full control."/>
+                             Text="While off, Audora leaves your audio and Windows alone."/>
 
                   <Grid Margin="0,14,0,0">
                     <Grid.ColumnDefinitions>
@@ -645,7 +645,7 @@
                     <StackPanel VerticalAlignment="Center">
                       <TextBlock Text="Turn Audora on when it starts"/>
                       <TextBlock FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                                 Text="Off by default, so Audora does not touch audio after sign-in unless you choose."/>
+                                 Text="Off by default, so your audio stays untouched after sign-in."/>
                     </StackPanel>
                     <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
                                   IsChecked="{Binding StartEngineOn, Mode=TwoWay}" AutomationProperties.Name="Turn Audora on when it starts"/>
@@ -657,16 +657,16 @@
                   <Button Content="Restore Windows audio" Style="{StaticResource AudoraButton}" HorizontalAlignment="Left"
                           Margin="0,14,0,0" Command="{Binding RestoreWindowsAudioCommand}"/>
                   <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                             Text="Turns Audora off and restores the default output, volume and mute from the last time Audora was turned on."/>
+                             Text="Turns Audora off and restores the default output, volume and mute from before."/>
                   <TextBlock Text="{Binding EngineMessage}" Margin="0,8,0,0" FontSize="12" FontWeight="SemiBold" TextWrapping="Wrap"/>
                 </StackPanel>
               </Border>
 
               <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                 <StackPanel>
-                  <TextBlock Text="Full control" FontSize="16" FontWeight="SemiBold"/>
+                  <StackPanel Orientation="Horizontal"><TextBlock Text="Full control" FontSize="16" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,0,0,0" VerticalAlignment="Center" Tag="Windows plays the default device directly. Full control routes everything through a free virtual cable, so every device gets the equalizer, boost, balance and delay. VB-CABLE has its own license and needs administrator rights."/></StackPanel>
                   <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                             Text="Windows plays the default device directly, so Audora cannot shape its sound. Full control sends everything through a free virtual cable, so the equalizer, boost, balance and delay reach every device."/>
+                             Text="Play every device through Audora, including the Windows default."/>
                   <TextBlock Text="{Binding FullControlStatus}" Margin="0,10,0,0" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
                   <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                     <Button Content="Get the free virtual cable" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
@@ -681,7 +681,7 @@
                   </StackPanel>
                   <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
                              Visibility="{Binding CableMissing, Converter={StaticResource BoolToVis}}"
-                             Text="The virtual cable (VB-CABLE by VB-Audio) is separate software under its own license. Audora does not include it. Installation needs administrator rights and a restart."/>
+                             Text="The virtual cable (VB-CABLE) is separate software. Audora does not include it."/>
                 </StackPanel>
               </Border>
 
@@ -704,7 +704,7 @@
               <StackPanel>
                 <TextBlock Text="Audora is off" Style="{StaticResource TitleText}" HorizontalAlignment="Center"/>
                 <TextBlock Margin="0,12,0,24" Style="{StaticResource SubtitleText}" TextAlignment="Center"
-                           Text="Windows audio is unchanged. Turn Audora on to play on several devices, with sound profiles and groups. Your settings and groups are kept."/>
+                           Text="Windows audio is unchanged. Turn Audora on to play on several devices."/>
                 <Button Content="Turn Audora on" Style="{StaticResource PrimaryButton}" HorizontalAlignment="Center"
                         Padding="28,12" Command="{Binding TurnOnEngineCommand}"/>
               </StackPanel>

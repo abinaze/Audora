@@ -15,9 +15,9 @@
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel MaxWidth="1040" HorizontalAlignment="Left">
-      <TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/>
+      <StackPanel Orientation="Horizontal"><TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="A test lasts up to 15 seconds. Your voice stays in memory only and is never saved or sent."/></StackPanel>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                 Text="Try noise removal on your microphone. A test lasts up to 15 seconds. You can play back the last test, before and after cleaning. Your voice stays in memory only and is never saved or sent."/>
+                 Text="Try noise removal, then play back the test before and after cleaning."/>
 
       <TextBlock Text="Microphone" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
       <ItemsControl ItemsSource="{Binding Microphones}" ItemTemplate="{StaticResource MicrophoneChoiceTemplate}">
@@ -51,7 +51,7 @@
             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
               <TextBlock Text="Noise removal" FontWeight="SemiBold"/>
               <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                         Text="Removes steady background noise such as fans and hum from your voice. It is off until you switch it on. It treats music as noise, so use it for talking."/>
+                         Text="Removes fans and hum from your voice. It dulls music, so use it for talking."/>
             </StackPanel>
             <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
                           IsChecked="{Binding NoiseRemoval, Mode=TwoWay}" IsEnabled="{Binding HasSelection}"
@@ -157,9 +157,9 @@
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="Cleaned microphone for other apps" FontWeight="SemiBold"/>
+              <StackPanel Orientation="Horizontal"><TextBlock Text="Cleaned microphone for other apps" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,0,0,0" VerticalAlignment="Center" Tag="Also turn off Voice Focus in Windows. If callers hear nothing, check that the microphone is not muted in Windows."/></StackPanel>
               <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                         Text="While Audora is on, your cleaned voice goes into a virtual cable. In your call or recording app, choose the cable's microphone. It uses this microphone's saved cleaner and strength."/>
+                         Text="Sends your cleaned voice to a virtual cable. Pick the cable's microphone in your app."/>
             </StackPanel>
             <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
                           IsChecked="{Binding Enabled, Mode=TwoWay}"
@@ -193,12 +193,12 @@
                     ToolTip="Opens the VB-Audio page where the free VB-CABLE is downloaded."/>
           </StackPanel>
           <TextBlock Margin="0,12,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                     Text="Tip: turn off noise suppression in your call app and Voice Focus in Windows, so your voice is not cleaned twice. If callers hear nothing, check that the microphone is not muted in Windows."/>
+                     Text="Tip: turn off noise suppression in your call app, so your voice is not cleaned twice."/>
         </StackPanel>
       </Border>
 
       <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,24"
-                 Text="If the microphone shows only silence, it may be muted in Windows or blocked in Settings, Privacy and security, Microphone. Audora does not change those."/>
+                 Text="Only silence? The microphone may be muted in Windows or blocked in Privacy settings."/>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

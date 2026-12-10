@@ -90,6 +90,13 @@
     <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}"/>
     <Setter Property="BorderThickness" Value="1"/>
     <Setter Property="Padding" Value="12,8"/>
+    <Setter Property="ContentTemplate">
+      <Setter.Value>
+        <DataTemplate>
+          <TextBlock Text="{Binding}" TextWrapping="Wrap" MaxWidth="340"/>
+        </DataTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
 
   <!-- Sidebar item: icon and label side by side. The page you are on is tinted with the accent. -->
