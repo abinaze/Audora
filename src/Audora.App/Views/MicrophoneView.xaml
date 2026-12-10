@@ -17,7 +17,7 @@
     <StackPanel MaxWidth="820" HorizontalAlignment="Left">
       <TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                 Text="Try noise removal on a microphone. A test listens for up to 15 seconds and stops by itself. The cleaned microphone for other apps listens only while it is switched on and Audora is on. You can play back your voice from the last test, before and after cleaning. It stays in memory only and is never saved to disk or sent."/>
+                 Text="Try noise removal on your microphone. A test lasts up to 15 seconds. You can play back the last test, before and after cleaning. Your voice stays in memory only and is never saved or sent."/>
 
       <TextBlock Text="Microphone" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
       <ItemsControl ItemsSource="{Binding Microphones}" ItemTemplate="{StaticResource MicrophoneChoiceTemplate}">
@@ -159,7 +159,7 @@
             <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
               <TextBlock Text="Cleaned microphone for other apps" FontWeight="SemiBold"/>
               <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                         Text="While Audora is on, your voice is cleaned and sent into a virtual cable. In your call or recording app, choose the cable's microphone. It uses the engine and strength saved for this microphone."/>
+                         Text="While Audora is on, your cleaned voice goes into a virtual cable. In your call or recording app, choose the cable's microphone. It uses this microphone's saved cleaner and strength."/>
             </StackPanel>
             <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
                           IsChecked="{Binding Enabled, Mode=TwoWay}"
@@ -193,7 +193,7 @@
                     ToolTip="Opens the VB-Audio page where the free VB-CABLE is downloaded."/>
           </StackPanel>
           <TextBlock Margin="0,12,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                     Text="Tips: turn off noise suppression inside your call app, and turn off Voice Focus or Audio enhancements for this microphone in Windows, so your voice is not cleaned twice. If callers hear nothing, check that the microphone is not muted in Windows."/>
+                     Text="Tip: turn off noise suppression in your call app and Voice Focus in Windows, so your voice is not cleaned twice. If callers hear nothing, check that the microphone is not muted in Windows."/>
         </StackPanel>
       </Border>
 

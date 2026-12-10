@@ -105,7 +105,7 @@
                          HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
             </Grid>
             <TextBlock Margin="0,10,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                       Text="Delay aligns this device with a slower one. Bluetooth is usually the slowest: leave it at zero and delay the others. Equalizer settings are on the Sound tab."/>
+                       Text="Delay lines this device up with a slower one. Bluetooth is usually slowest, so leave it at zero and delay the others. Equalizer settings are on the Sound page."/>
             <Grid Margin="0,16,0,0">
               <StackPanel>
                 <TextBlock Text="Noise removal for what you hear" FontWeight="SemiBold"/>
@@ -527,7 +527,7 @@
             <StackPanel>
               <TextBlock Text="Groups" FontSize="28" FontWeight="SemiBold"/>
               <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                         Text="Save the devices you play on together as a group, for example Living room or Headphones only. A group plays in one click and has its own volume. Select the devices on the Devices tab first, then save them here."/>
+                         Text="Save the devices you play on together, such as Living room or Headphones only. A group starts in one click and has its own volume. Choose devices on the Devices page first, then save them here."/>
 
               <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                 <Grid>
@@ -635,7 +635,7 @@
                 <StackPanel>
                   <TextBlock Text="Audora engine and Windows audio" FontSize="16" FontWeight="SemiBold"/>
                   <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                             Text="When Audora is off it does not capture, copy or change any audio, and Windows behaves as usual. When it is on, it changes Windows audio only on your request: master volume, Mute all, Make Windows default and Full control."/>
+                             Text="While Audora is off it does not touch your audio, and Windows works as usual. While it is on, Audora changes Windows audio only when you ask: master volume, Mute all, Make Windows default or Full control."/>
 
                   <Grid Margin="0,14,0,0">
                     <Grid.ColumnDefinitions>
@@ -666,7 +666,7 @@
                 <StackPanel>
                   <TextBlock Text="Full control" FontSize="16" FontWeight="SemiBold"/>
                   <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                             Text="Windows plays the default device directly, so Audora cannot process its sound. With a free virtual audio cable, Audora plays every device itself, so the equalizer, boost, balance and delay apply to all of them and Bluetooth can be aligned."/>
+                             Text="Windows plays the default device directly, so Audora cannot shape its sound. Full control sends everything through a free virtual cable, so the equalizer, boost, balance and delay reach every device."/>
                   <TextBlock Text="{Binding FullControlStatus}" Margin="0,10,0,0" FontSize="14" FontWeight="SemiBold" TextWrapping="Wrap"/>
                   <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                     <Button Content="Get the free virtual cable" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"

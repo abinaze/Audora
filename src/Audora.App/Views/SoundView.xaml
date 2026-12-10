@@ -36,7 +36,7 @@
     <StackPanel>
       <TextBlock Text="Sound" FontSize="28" FontWeight="SemiBold"/>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                 Text="Choose a profile, or let Smart choose for you. Changes apply to the devices Audora plays on. The Windows default device plays directly and cannot be processed; turn on Full control in Settings to change that."/>
+                 Text="Pick a profile, or let Smart choose. Changes apply to the devices Audora plays on. The Windows default device cannot be changed unless Full control is on in Settings."/>
 
       <TextBlock Text="Edit sound for" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
       <ItemsControl ItemsSource="{Binding Targets}" ItemTemplate="{StaticResource TargetTemplate}">
