@@ -13,7 +13,7 @@ public static partial class ScanEvaluator
 
         findings.Add(monoAudioOn.Value
             ? new ScanFinding(ScanLevel.Warning, SettingsArea, "Windows Mono audio is on",
-                "Windows mixes left and right into one channel on every device. If this was not intentional, turn it off in Settings, Accessibility, Audio. Audora does not change it.", RepairOpenMonoSettings)
+                "Windows mixes left and right into one channel on every device. If unintended, turn it off in Settings, Accessibility, Audio. Audora does not change it.", RepairOpenMonoSettings)
             : new ScanFinding(ScanLevel.Ok, SettingsArea, "Windows Mono audio is off", string.Empty));
     }
 }

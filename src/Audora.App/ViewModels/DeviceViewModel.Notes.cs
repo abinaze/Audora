@@ -17,8 +17,8 @@ public sealed partial class DeviceViewModel
     public bool ShowTurnOffFullControl => IsVirtualInput && _isDefault;
 
     public string DefaultNote => IsVirtualCable && !_isDefault
-        ? "This is a virtual cable. Audora uses it for Full control and for the cleaned microphone, so it is not a place to play sound."
+        ? "This is a virtual cable. Audora uses it for Full control and the cleaned microphone, so it does not play sound."
         : IsVirtualInput
-            ? "This is the virtual cable Audora listens to. It makes no sound itself; Audora plays everything on your other devices, so each has full control."
-            : "This is the Windows default device, so it plays directly and its volume is the master volume. To apply the equalizer, boost and delay to it, turn on Full control in Settings.";
+            ? "This is the virtual cable Audora listens to. It makes no sound itself, so each other device has full control."
+            : "This is the Windows default. It plays directly, with the master volume. Turn on Full control in Settings to shape its sound.";
 }

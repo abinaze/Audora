@@ -171,7 +171,7 @@ public sealed class DefaultInputGuard
 
         if (failed)
         {
-            return "Windows would not put the default microphone back. Choose it in Windows Sound settings. Audora tries again the next time it starts.";
+            return "Windows would not put your microphone back. Choose it in Windows Sound settings. Audora tries again at the next start.";
         }
 
         Delete();

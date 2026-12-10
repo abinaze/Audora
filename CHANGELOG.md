@@ -35,6 +35,7 @@ All notable changes are listed here. The format follows
 - Buttons, chips and text fields are rounded rectangles instead of long ovals, and the sidebar shows the whole Audora wordmark
 - Shorter, plainer wording on the Microphone, Sound and Groups pages and in Settings, and "page" instead of "tab"
 - Every screen now shows one short line of text, with the detail behind a small i button, and a test keeps the text short
+- Messages the app builds in code, such as Sound Check and cable notes, are shorter, and a test keeps them short
 - Noise removal for what you hear now has three plain choices on each device, Off, During calls and Always, and each device can use the Studio engine. The log says when a call app comes in front or leaves
 - Noise removal for the sound a device plays: off by default, set per device, with a Strength slider. It is for calls and talk, not music. See docs/NOISE.md
 - Noise removal on a device now works only while a call app is in front, so music is never touched. The device card says Waiting or Cleaning now. A new Only during calls switch turns this off. It is on by default, also for devices saved before

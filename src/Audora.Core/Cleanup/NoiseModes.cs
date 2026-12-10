@@ -49,6 +49,6 @@ public static class NoiseModes
 
     public static string EngineHint(string engine) =>
         EngineForOutput(engine) == NoiseEngines.Studio
-            ? "Studio (DeepFilterNet3): the cleanest. For stereo sound it uses about 40% of one processor core for this device and adds 40 ms."
+            ? "Studio (DeepFilterNet3): the cleanest. About 40% of one processor core per stereo device, and adds 40 ms."
             : "Standard (RNNoise): light on the processor, adds 20 ms.";
 }

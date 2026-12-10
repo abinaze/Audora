@@ -319,4 +319,40 @@ public class DesignSystemTests
 
         Assert.True(tooLong.Count == 0, "Text that is too long: " + string.Join("; ", tooLong));
     }
+
+    [Fact]
+    public void MessagesBuiltInCodeAreShort()
+    {
+        var root = Path.GetFullPath(Path.Combine(AppFolder(), "..", ".."));
+        var tooLong = new List<string>();
+        foreach (var path in Directory.GetFiles(Path.Combine(root, "src"), "*.cs", SearchOption.AllDirectories))
+        {
+            if (path.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar)
+                || path.Contains(Path.DirectorySeparatorChar + "bin" + Path.DirectorySeparatorChar))
+            {
+                continue;
+            }
+
+            var lines = File.ReadAllLines(path);
+            for (var i = 0; i < lines.Length; i++)
+            {
+                if (lines[i].TrimStart().StartsWith("//", StringComparison.Ordinal))
+                {
+                    continue;
+                }
+
+                foreach (Match match in Regex.Matches(lines[i], "\"((?:[^\"\\\\]|\\\\.)*)\""))
+                {
+                    var plain = Regex.Replace(match.Groups[1].Value, "\\{[^}]*\\}", "X");
+                    var words = plain.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+                    if (words > 30)
+                    {
+                        tooLong.Add($"{Path.GetFileName(path)}:{i + 1} has {words} words");
+                    }
+                }
+            }
+        }
+
+        Assert.True(tooLong.Count == 0, "Messages that are too long (limit 30 words): " + string.Join("; ", tooLong));
+    }
 }

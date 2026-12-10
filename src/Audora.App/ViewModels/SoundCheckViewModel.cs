@@ -301,12 +301,12 @@ public sealed partial class SoundCheckViewModel : ObservableObject, IDisposable
                 return;
 
             case GuardDecision.TooLoud:
-                Message = $"Windows volume is {percent:0}%, above the 80% limit. Lower it first (for the default device, use the master volume slider). Audora never changes your volume.";
+                Message = $"Windows volume is {percent:0}%, above the 80% limit. Lower it first. Audora never changes your volume.";
                 Log.Info($"Sound Check refused: the Windows volume of {device.Name} is {percent:0}%, above the 80% limit.");
                 return;
 
             case GuardDecision.Loud:
-                Message = $"Windows volume is {percent:0}%. A test tone may be loud. Lower it to 50% or less (for the default device, use the master volume slider), or choose Play anyway. Audora never changes your volume.";
+                Message = $"Windows volume is {percent:0}%, so the tone may be loud. Lower it to 50% or less, or choose Play anyway. Audora never changes your volume.";
                 Log.Info($"Sound Check refused: the Windows volume of {device.Name} is {percent:0}%.");
                 SetRefused(key);
                 return;

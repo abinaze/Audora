@@ -53,7 +53,7 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
     private bool _engineOn;
     private bool _shown;
     private bool _setsDefault;
-    private string _defaultText = "When this runs, Audora makes the cable's microphone your Windows default microphone, so every app uses it. It puts your own microphone back when this stops.";
+    private string _defaultText = "Audora makes the cable's microphone your Windows default so every app uses it. Your own microphone returns when this stops.";
     private bool _known;
     private string? _micId;
     private string? _micName;
@@ -311,7 +311,7 @@ public sealed class MicrophoneBridgeViewModel : ObservableObject, IDisposable
             ?? (_state.HoldsDefault
                 ? "Windows now uses the cable's microphone as your default microphone. Audora puts your own microphone back when this stops."
                 : _setsDefault
-                    ? "When this runs, Audora makes the cable's microphone your Windows default microphone, so every app uses it. It puts your own microphone back when this stops."
+                    ? "Audora makes the cable's microphone your Windows default so every app uses it. Your own microphone returns when this stops."
                     : "Your Windows default microphone is not changed. Choose the cable's microphone in each app.");
     }
 

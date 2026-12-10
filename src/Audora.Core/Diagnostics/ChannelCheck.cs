@@ -73,11 +73,11 @@ public static class ChannelCheck
     public static string Describe(ChannelVerdict verdict) => verdict switch
     {
         ChannelVerdict.Matches =>
-            "Matches the test. If the sound still seems wrong, the cause lies after Windows: the driver, the Bluetooth link or the headphones.",
+            "Matches the test. If it still sounds wrong, the cause is after Windows: the driver, the Bluetooth link or the headphones.",
         ChannelVerdict.MonoMix =>
-            "Both sides measured the same, so left and right are being mixed into mono. The Windows Mono audio setting, a driver or a sound enhancement can cause this. Check Settings, Accessibility, Audio, and the device's Audio enhancements. Audora does not change these.",
+            "Left and right came out the same, so they are mixed into mono. Check Windows Mono audio and Audio enhancements. Audora changes neither.",
         ChannelVerdict.LeaksToOtherSide =>
-            "Sound also appeared on the other side, so left and right are being mixed before the device: an app, a Windows setting, or Audora's sound profile. Other audio on this device, including copies made by Audora, also counts.",
+            "Sound also came out on the other side, so something mixes left and right before the device: an app, a Windows setting or a sound profile.",
         ChannelVerdict.ExpectedSideSilent =>
             "No sound was measured on the expected side.",
         ChannelVerdict.Unbalanced =>

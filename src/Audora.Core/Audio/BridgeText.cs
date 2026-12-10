@@ -7,7 +7,7 @@ public static class BridgeText
         "No virtual cable was found. Install the free VB-CABLE from vb-audio.com/Cable, then restart Windows.";
 
     public const string CableBusy =
-        "Full control already uses your only cable. Turn Full control off, or add a second cable, to send the cleaned microphone to other apps.";
+        "Full control uses your only cable. Turn it off, or add a second cable, to send the cleaned microphone to other apps.";
 
     /// <summary>The sentence shown when Windows refuses to start the bridge, with the common causes in plain words.</summary>
     public static string Failure(Exception exception, string text)
@@ -15,7 +15,7 @@ public static class BridgeText
         ArgumentNullException.ThrowIfNull(exception);
         return exception.HResult switch
         {
-            unchecked((int)0x8889000A) => "The cable is busy. Another app, or another device of the same cable such as CABLE In 16ch, is using it. Close it and try again.",
+            unchecked((int)0x8889000A) => "The cable is busy: another app or device, such as CABLE In 16ch, is using it. Close it and try again.",
             unchecked((int)0x88890004) => "The microphone or the cable was unplugged or changed. The bridge starts again when it is back.",
             _ => "Windows could not start the bridge: " + text,
         };
