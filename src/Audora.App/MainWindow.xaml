@@ -572,7 +572,7 @@
         <!-- Settings -->
         <Grid Visibility="{Binding IsSettingsTab, Converter={StaticResource BoolToVis}}">
           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-            <StackPanel MaxWidth="720" HorizontalAlignment="Left">
+            <StackPanel MaxWidth="900" HorizontalAlignment="Left">
               <TextBlock Text="Settings" FontSize="28" FontWeight="SemiBold" Margin="0,0,0,16"/>
 
               <Border Style="{StaticResource Card}" Margin="0,0,0,14">

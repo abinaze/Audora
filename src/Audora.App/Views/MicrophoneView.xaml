@@ -14,7 +14,7 @@
   </UserControl.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+    <StackPanel MaxWidth="1040" HorizontalAlignment="Left">
       <TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                  Text="Try noise removal on your microphone. A test lasts up to 15 seconds. You can play back the last test, before and after cleaning. Your voice stays in memory only and is never saved or sent."/>

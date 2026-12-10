@@ -68,7 +68,7 @@
   </UserControl.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel MaxWidth="820" HorizontalAlignment="Left">
+    <StackPanel MaxWidth="1040" HorizontalAlignment="Left">
       <TextBlock Text="Health" FontSize="28" FontWeight="SemiBold"/>
 
       <ItemsControl ItemsSource="{Binding Pages}" ItemTemplate="{StaticResource PageChipTemplate}" Margin="0,10,0,6">
