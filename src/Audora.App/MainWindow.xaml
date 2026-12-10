@@ -633,7 +633,7 @@
 
               <Border Style="{StaticResource Card}" Margin="0,0,0,14">
                 <StackPanel>
-                  <TextBlock Text="Audora engine and Windows audio" FontSize="16" FontWeight="SemiBold"/>
+                  <TextBlock Text="Audora and Windows audio" FontSize="16" FontWeight="SemiBold"/>
                   <TextBlock Margin="0,8,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
                              Text="While Audora is off it does not touch your audio, and Windows works as usual. While it is on, Audora changes Windows audio only when you ask: master volume, Mute all, Make Windows default or Full control."/>
 

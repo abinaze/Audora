@@ -150,7 +150,7 @@
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
               <TextBlock Text="Surround (3D)"/>
-              <TextBlock Text="Wider, more spread out, best on headphones" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Wider, more spread out, best on headphones" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"/>
             </StackPanel>
             <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
                     Value="{Binding Virtualizer, Mode=TwoWay}" AutomationProperties.Name="Surround"/>

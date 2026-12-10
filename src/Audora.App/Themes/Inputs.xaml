@@ -132,8 +132,20 @@
               <Setter TargetName="Knob" Property="Background" Value="{DynamicResource OnFillBrush}"/>
               <Setter TargetName="Knob" Property="Width" Value="20"/>
               <Setter TargetName="Knob" Property="Height" Value="20"/>
-              <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
-              <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0"/>
+              <Trigger.EnterActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <ThicknessAnimation Storyboard.TargetName="Knob" Storyboard.TargetProperty="Margin" To="26,0,0,0" Duration="0:0:0.16"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.EnterActions>
+              <Trigger.ExitActions>
+                <BeginStoryboard>
+                  <Storyboard>
+                    <ThicknessAnimation Storyboard.TargetName="Knob" Storyboard.TargetProperty="Margin" To="6,0,0,0" Duration="0:0:0.16"/>
+                  </Storyboard>
+                </BeginStoryboard>
+              </Trigger.ExitActions>
             </Trigger>
             <Trigger Property="IsKeyboardFocused" Value="True">
               <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
