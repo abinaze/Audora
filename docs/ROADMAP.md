@@ -21,6 +21,10 @@ What Audora does, what is next, and what we decided not to do. Ideas come from s
 - Noise removal for the sound a device plays (for calls and talk, off by default, set per device)
 - A Microphone page to test noise removal on a microphone with a live level meter
 - A calls-only mode for noise removal on playback, so music is never touched
+- Two voice cleaners, Standard (RNNoise) and Studio (DeepFilterNet3), chosen per device and microphone
+- A cleaned microphone for other apps through a virtual cable, with a Windows default microphone takeover that is always given back (a guard program does it within a second if Audora is closed by force)
+- A glass look in the style of iPadOS, short text with a small i button for detail, and tests that keep colours and text in the design system
+- A safer installer that asks Audora to quit before an upgrade, and a website in the same look
 
 ## Next
 
@@ -29,9 +33,12 @@ What Audora does, what is next, and what we decided not to do. Ideas come from s
 - Volume check for other drivers: if a device is found whose loopback follows the Windows volume, detect it per device (the calibrate command already measures it)
 
 - First public release, a winget package and a code-signed installer
-- A clean microphone for other apps through a virtual cable you install
-- A second noise removal engine (DeepFilterNet), if its licence and model files allow it. In the lab it scored about twice the clarity gain of RNNoise and kept clean speech much better
 - Per-app volume (like EarTrumpet)
+- Measure the delay of the cleaned microphone, and keep its clock in step on very long calls
+- Echo cancellation for calls on laptop speakers
+- Clean a recording as a page in the app, with the cleaned sound put back into a video
+- A hearing profile for each ear, as a comfort setting and not a medical test
+- Real window blur on Windows 11, and branded installer pictures
 
 ## Later, if there is demand
 

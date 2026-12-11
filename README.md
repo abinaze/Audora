@@ -29,7 +29,7 @@ never changes the others.
 ## Status
 
 **Early development.** The app already works on real hardware.
-The installer, the portable download and the website are ready; the first release is being prepared.
+The installer, the portable download and the website are ready. The first release waits until the app, the website and these documents have been tested on more PCs.
 
 ## What works today
 
@@ -37,7 +37,7 @@ The installer, the portable download and the website are ready; the first releas
 - Play on as many devices as you like, switch them on and off at any time
 - Master volume that follows the Windows volume bar and also controls your other devices
 - Per device: volume up to 200%, mute, left/right balance and delay
-- Sound tab: 10-band equalizer, presets, bass, treble and stereo width, for all devices
+- Sound page: 10-band equalizer, presets, bass, treble and stereo width, for all devices
   together or for each device on its own, with an Original setting that changes nothing
 - Keeps playing when a device disconnects, and brings it back when it returns
 - Dark and light themes
@@ -51,14 +51,18 @@ The installer, the portable download and the website are ready; the first releas
 - Fix buttons on the Health page can unmute a muted device or open the Mono audio setting. They always ask first and can be undone
 - An on/off switch for Audora itself: while off it does nothing to your audio. A Restore Windows audio button puts the default output, volume and mute back. See [docs/SAFETY.md](docs/SAFETY.md)
 - Noise removal for voices, per device, off by default and only while a call app is in front, plus a Microphone page to try it on a microphone. It is not headphone noise cancelling and it is not for music. See [docs/NOISE.md](docs/NOISE.md)
+- Two voice cleaners, Standard and Studio, for each device and microphone, with Off, During calls or Always for what you hear
+- A cleaned microphone for other apps (Early): your voice is cleaned and sent into a free virtual cable (VB-CABLE, installed separately). Audora can make it your Windows default microphone while it runs, and always puts your own microphone back, even after a crash
+- A glass look in dark and light, with large titles, round switches and sliders, and a small i button for detail
+- A safer installer: it asks a running Audora to quit the normal way before an upgrade, and uninstall keeps your settings unless you agree
 - Optional **Full control** mode (with a free virtual audio cable) so the equalizer and
   delay also work on the device that Windows uses by default
 
 ## Download
 
 Installer and portable versions for Windows 10 and 11 (64-bit) are published on the
-[Releases page](https://github.com/abinaze/Audora/releases/latest). The first release is being prepared;
-until then you can run Audora from source (below). Install steps are in [docs/INSTALL.md](docs/INSTALL.md).
+[Releases page](https://github.com/abinaze/Audora/releases/latest) once the first release is out.
+Until then you can run Audora from source (below). Install steps are in [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Try it
 
@@ -83,7 +87,7 @@ per-device delay lines them up. More detail in [docs/ARCHITECTURE.md](docs/ARCHI
 ## Privacy
 
 No account, no telemetry, no cloud, no ads. Audio is never saved to disk or sent anywhere.
-Read the short [privacy note](PRIVACY.md).
+The app never uses the internet. The website only asks GitHub for the latest version. Read the short [privacy note](PRIVACY.md).
 
 ## Contributing
 

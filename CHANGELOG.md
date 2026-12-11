@@ -38,6 +38,7 @@ All notable changes are listed here. The format follows
 - Messages the app builds in code, such as Sound Check and cable notes, are shorter, and a test keeps them short
 - A safer installer: it asks Audora to quit the normal way before an upgrade, the uninstall question keeps your settings by default, and it shows version details and needs Windows 10 or newer
 - A new website in the same glass look as the app, with short text, Ready and Early labels, and the voice cleaner and cleaned microphone explained
+- README, roadmap and the noise guide describe the voice cleaners, the cleaned microphone, the glass look and the installer
 - Noise removal for what you hear now has three plain choices on each device, Off, During calls and Always, and each device can use the Studio engine. The log says when a call app comes in front or leaves
 - Noise removal for the sound a device plays: off by default, set per device, with a Strength slider. It is for calls and talk, not music. See docs/NOISE.md
 - Noise removal on a device now works only while a call app is in front, so music is never touched. The device card says Waiting or Cleaning now. A new Only during calls switch turns this off. It is on by default, also for devices saved before

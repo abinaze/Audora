@@ -42,6 +42,10 @@ glance at another window does not change it.
 With noise removal on, music can sound dull, parts can cut out and the sound can get quieter. This is how RNNoise
 works: it keeps speech and removes the rest, and music is not speech. Keep it **off** for songs.
 
+## How well it works
+
+In the lab, on 60 speech clips with noise (Voice Bank and DEMAND), the gain in clarity was about +5.2 dB for Standard and about +9.3 dB for Studio, both at 85% strength. Studio adds 40 ms and Standard 20 ms. These numbers were measured before the RNNoise.NET 0.1.9 update. Results on your own microphone depend on the room and the microphone. The details are in [LAB.md](LAB.md).
+
 ## Good to know
 
 - A cleaned device plays about 20 ms later. Use the Delay setting to line it up with the others.
