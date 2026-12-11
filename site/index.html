@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Audora: play your Windows audio on many devices at once</title>
-  <meta name="description" content="Play your Windows audio on many speakers and headphones at once, each with its own volume. Free for personal use.">
-  <meta name="theme-color" content="#0B1528" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#F6F8FD" media="(prefers-color-scheme: light)">
+  <title>Audora: play Windows audio on many devices at once</title>
+  <meta name="description" content="Play Windows audio on many speakers and headphones at once, each with its own volume and sound. Free for personal use.">
+  <meta name="theme-color" content="#080D1E" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#EAEEFA" media="(prefers-color-scheme: light)">
   <meta name="color-scheme" content="dark light">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
@@ -16,16 +16,16 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Audora">
-  <meta property="og:title" content="Audora: play your Windows audio on many devices at once">
-  <meta property="og:description" content="Play your Windows audio on many speakers and headphones at once, each with its own volume. Free for personal use.">
+  <meta property="og:title" content="Audora: play Windows audio on many devices at once">
+  <meta property="og:description" content="Play Windows audio on many speakers and headphones at once, each with its own volume and sound. Free for personal use.">
   <meta property="og:url" content="{{SITE_URL}}/">
   <meta property="og:image" content="{{SITE_URL}}/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta property="og:image:alt" content="The Audora logo">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Audora: play your Windows audio on many devices at once">
-  <meta name="twitter:description" content="Play your Windows audio on many speakers and headphones at once, each with its own volume. Free for personal use.">
+  <meta name="twitter:title" content="Audora: play Windows audio on many devices at once">
+  <meta name="twitter:description" content="Play Windows audio on many speakers and headphones at once, each with its own volume and sound. Free for personal use.">
   <meta name="twitter:image" content="{{SITE_URL}}/social-preview.png">
 
   <script type="application/ld+json">
@@ -33,7 +33,7 @@
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
     "name": "Audora",
-    "description": "Play your Windows audio on many speakers and headphones at once, each with its own volume.",
+    "description": "Play Windows audio on many speakers and headphones at once, each with its own volume and sound.",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Windows 10, Windows 11",
     "url": "{{SITE_URL}}/",
@@ -68,6 +68,7 @@
       </a>
       <nav aria-label="Main">
         <a href="#features">Features</a>
+        <a href="#voice">Voice</a>
         <a href="#safety">Safety</a>
         <a href="#download">Download</a>
         <a href="#faq">Questions</a>
@@ -79,13 +80,12 @@
   <main id="main">
     <section class="hero wrap" id="top">
       <div class="hero-text">
-        <svg class="hero-mark" aria-hidden="true"><use href="#mark"/></svg>
         <p class="eyebrow">Free for Windows 10 and 11</p>
-        <h1>Play your audio on many devices at once.</h1>
-        <p class="lead">Connect speakers and headphones together. Each one gets its own volume.</p>
+        <h1>Every speaker. Every headphone. One sound.</h1>
+        <p class="lead">Play Windows audio on many devices at once, each with its own volume and sound.</p>
         <p class="actions">
           <a class="button primary" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Setup.exe" data-download="installer">Download for Windows</a>
-          <a class="textlink" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Portable.zip" data-download="portable">Portable version</a>
+          <a class="button" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Portable.zip" data-download="portable">Portable version</a>
         </p>
         <p class="meta"><span data-version>Free</span> · No account · No tracking</p>
       </div>
@@ -96,27 +96,35 @@
 
     <section class="wrap" id="features">
       <h2>What it does</h2>
+      <p class="note">Ready works well in our tests. Early works, but needs more testing on other PCs.</p>
       <div class="grid">
-        <div class="item"><h3>Many devices at once</h3><p>Bluetooth, USB, wired and HDMI together.</p></div>
-        <div class="item"><h3>A volume for each</h3><p>Up to 200%, plus mute, balance and delay.</p></div>
-        <div class="item"><h3>Sound profiles</h3><p>Music, Movie, Communication and Gaming. Or let Smart pick.</p></div>
-        <div class="item"><h3>Equalizer</h3><p>Ten bands and presets, for every device or one at a time. Save your own.</p></div>
-        <div class="item"><h3>Groups</h3><p>Save a set of devices and play it in one click.</p></div>
-        <div class="item"><h3>Bluetooth</h3><p>Connect your paired devices from the app.</p></div>
-        <div class="item"><h3>Health check</h3><p>Scan your Windows audio and play quiet test tones to hear each side.</p></div>
-        <div class="item"><h3>Noise removal for voices</h3><p>Cleans steady noise from voices on calls and talk. Off by default, set per device, and only while a call app is in front. Not for music.</p></div>
-        <div class="item"><h3>Microphone test</h3><p>Try noise removal on a microphone with a live level meter. It listens only while you press Test and saves nothing.</p></div>
-        <div class="item"><h3>Tray and startup</h3><p>Quick controls in the tray. Start with Windows if you want.</p></div>
-        <div class="item"><h3>Private</h3><p>No account. No tracking. Audora does not use the internet.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Many devices at once</h3><p>Bluetooth, USB, wired and HDMI together.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Their own sound</h3><p>Volume up to 200%, mute, balance, delay and a ten-band equalizer for each.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Groups and profiles</h3><p>Save a set of devices, or a sound, and use it in one click.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Health check</h3><p>Scan Windows audio and play quiet test tones to hear each side.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Voice cleaner</h3><p>Removes steady noise from voices. Off by default. Not for music.</p></div>
+        <div class="item"><span class="tag early">Early</span><h3>Cleaned microphone</h3><p>Sends your cleaned voice to calls and recorders through a free virtual cable.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Full control</h3><p>Shapes the Windows default device too. Needs a free virtual cable.</p></div>
+        <div class="item"><span class="tag ready">Ready</span><h3>Private</h3><p>No account, no tracking. The app never uses the internet.</p></div>
       </div>
+    </section>
+
+    <section class="wrap" id="voice">
+      <h2>A cleaner voice</h2>
+      <p class="note">Choose a voice cleaner for each device and microphone. It is made for talking, not for music.</p>
+      <div class="two">
+        <div class="box"><h3>Standard</h3><p>Light on your processor and adds 20 ms. A good start for calls.</p></div>
+        <div class="box"><h3>Studio</h3><p>The cleanest in our lab tests on 60 speech clips. Uses more of your processor and adds 40 ms.</p></div>
+      </div>
+      <p class="small">This is not noise cancelling for headphones. That needs microphones at your ear and a very fast chip. A PC cannot do it.</p>
     </section>
 
     <section class="wrap" id="safety">
       <h2>Windows stays in control</h2>
       <div class="grid">
-        <div class="item"><h3>Off by default</h3><p>Audora starts off. While it is off, it does nothing to your audio.</p></div>
-        <div class="item"><h3>Changes only when you ask</h3><p>Volume, mute and the default device change only when you press something. Fixes ask first and can be undone.</p></div>
-        <div class="item"><h3>One button to go back</h3><p>Restore Windows audio puts the default device, its volume and its mute back.</p></div>
+        <div class="item"><h3>Off by default</h3><p>Audora starts off and does nothing to your audio until you turn it on.</p></div>
+        <div class="item"><h3>Only when you ask</h3><p>Volume, mute and the default device change only when you press something. Fixes ask first.</p></div>
+        <div class="item"><h3>One button back</h3><p>Restore Windows audio puts your default device, volume and mute back.</p></div>
       </div>
       <p class="small">Read exactly what Audora can change in the <a href="https://github.com/abinaze/Audora/blob/main/docs/SAFETY.md">safety guide</a>.</p>
     </section>
@@ -135,7 +143,7 @@
       <div class="two">
         <div class="box">
           <h3>Installer</h3>
-          <p>The easy way. No administrator rights needed.</p>
+          <p>Installs for your account. No administrator rights needed unless you choose all users.</p>
           <a class="button primary" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Setup.exe" data-download="installer">Download the installer</a>
           <p class="size" data-size="installer"></p>
         </div>
@@ -153,18 +161,18 @@
 
     <section class="wrap" id="faq">
       <h2>Questions</h2>
-      <details><summary>Is it free?</summary><p>Yes, for personal and other noncommercial use. Selling it or using it in a paid product or service needs the author's permission.</p></details>
-      <details><summary>Does Audora send any data?</summary><p>No. There is no account, no tracking and no telemetry. Audora does not use the internet, and your audio is never saved to disk or sent anywhere.</p></details>
-      <details><summary>Does this website track me?</summary><p>No cookies and no analytics. The page only asks GitHub which version is the newest and how big the downloads are. The download buttons work without that.</p></details>
-      <details><summary>Will it change my Windows sound?</summary><p>Audora starts off, and while it is off it does nothing to your audio. When it is on, it changes the Windows volume, mute or default device only when you ask. Restore Windows audio puts them back.</p></details>
-      <details><summary>Is this like noise-cancelling headphones?</summary><p>No. Noise-cancelling headphones cancel the sound around you, using microphones at your ear and a very fast chip. A PC and ordinary headphones cannot do that, so Audora does not claim it. Audora's noise removal cleans steady noise from voices, for calls and talk. If your headphones have their own noise cancelling, use their button or app.</p></details>
-      <details><summary>Does noise removal work on music?</summary><p>No. It keeps voices and removes the rest, so music sounds dull. It is off by default, and it works only while a call app is in front unless you change that on the device card.</p></details>
+      <details><summary>Is it free?</summary><p>Yes, for personal and other noncommercial use. Selling it, or using it in a paid product or service, needs the author's permission.</p></details>
+      <details><summary>Does Audora send any data?</summary><p>No. There is no account, no tracking and no telemetry. The app does not use the internet, and your audio is never saved or sent.</p></details>
+      <details><summary>Does this website track me?</summary><p>No cookies and no analytics. The page only asks GitHub for the newest version and the download sizes. The buttons work without that.</p></details>
+      <details><summary>Will it change my Windows sound?</summary><p>Not while Audora is off. When it is on, it changes the Windows volume, mute or default device only when you ask. Restore Windows audio puts them back.</p></details>
+      <details><summary>Is this like noise-cancelling headphones?</summary><p>No. Noise-cancelling headphones cancel the sound around you with microphones at your ear and a very fast chip. A PC cannot do that, so Audora does not claim it. Audora cleans steady noise from voices. If your headphones have their own noise cancelling, use their button or app.</p></details>
+      <details><summary>Does the voice cleaner work on music?</summary><p>No. It keeps voices and removes the rest, so music sounds dull. It is off by default, and during calls only works while a call app is in front.</p></details>
+      <details><summary>How do I use the cleaned microphone in a call?</summary><p>Install the free virtual cable VB-CABLE, turn on the cleaned microphone in Audora, then pick the cable's microphone in your call app. Turn off the call app's own noise suppression so your voice is not cleaned twice. This feature is Early.</p></details>
       <details><summary>How many Bluetooth devices can play at once?</summary><p>That depends on your PC's Bluetooth adapter, usually two to four. Audora has no limit of its own.</p></details>
-      <details><summary>Why is one device a little behind the others?</summary><p>Windows plays the default device directly, and Audora copies the sound to the rest. Bluetooth is usually the most behind. Each device has its own delay setting to line them up.</p></details>
-      <details><summary>Why can't I change the sound of my default device?</summary><p>Windows plays that device directly. Turn on Full control in Settings, with a free virtual audio cable, and every device can be changed.</p></details>
-      <details><summary>Why does Windows warn me about the installer?</summary><p>The installer is not code-signed yet, so Windows SmartScreen may say "unknown publisher". Choose <b>More info</b>, then <b>Run anyway</b>. You can check the file with the SHA-256 line in the Download section.</p></details>
-      <details><summary>Which versions of Windows work?</summary><p>Windows 10 (1809 or newer) and Windows 11, 64-bit. There is nothing else to install.</p></details>
-      <details><summary>How do I uninstall it?</summary><p>Windows Settings, Apps, Audora, Uninstall. For the portable version, delete the folder.</p></details>
+      <details><summary>Why is one device a little behind?</summary><p>Windows plays the default device directly, and Audora copies the sound to the rest. Bluetooth is usually the most behind. Each device has its own delay setting to line them up.</p></details>
+      <details><summary>Why can't I change my default device's sound?</summary><p>Windows plays it directly. Turn on Full control in Settings, with a free virtual cable, and every device can be changed.</p></details>
+      <details><summary>Which versions of Windows work?</summary><p>Windows 10 (1809 or newer) and Windows 11, 64-bit.</p></details>
+      <details><summary>How do I uninstall it?</summary><p>Windows Settings, Apps, Audora, Uninstall. For the portable version, delete the folder. Uninstall asks before it deletes your settings.</p></details>
     </section>
   </main>
 
@@ -175,6 +183,7 @@
         <svg class="wordmark" role="img" aria-label="Audora"><use href="#wordmark"/></svg>
       </a>
       <p>Free for personal and noncommercial use · <a href="https://github.com/abinaze/Audora/blob/main/LICENSE">License</a> · <a href="https://github.com/abinaze/Audora/blob/main/THIRD-PARTY-NOTICES.md">Notices</a> · <a href="https://github.com/abinaze/Audora/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/abinaze/Audora/blob/main/SECURITY.md">Security</a> · <a href="https://github.com/abinaze/Audora/blob/main/docs/TROUBLESHOOTING.md">Help</a> · <a href="https://github.com/abinaze/Audora">GitHub</a></p>
+      <p>This website asks GitHub for the latest version. The Audora app never uses the internet.</p>
     </div>
   </footer>
 
