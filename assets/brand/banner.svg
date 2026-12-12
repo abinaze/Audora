@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" role="img" aria-label="Audora: one sound on every speaker and headphone">
+  <title>Audora</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E1736"/><stop offset="1" stop-color="#080D1E"/></linearGradient>
+    <radialGradient id="gp" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7E33F5" stop-opacity="0.5"/><stop offset="1" stop-color="#7E33F5" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gb" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#1676FC" stop-opacity="0.38"/><stop offset="1" stop-color="#1676FC" stop-opacity="0"/></radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E33F5"/><stop offset="1" stop-color="#1676FC"/></linearGradient>
+    <clipPath id="card"><rect width="1280" height="400" rx="32"/></clipPath>
+  </defs>
+  <style>
+    .b { fill: url(#bar); opacity: .55; transform-box: fill-box; transform-origin: 50% 100%; animation: eq 2s ease-in-out infinite; }
+    .glow { animation: drift 9s ease-in-out infinite alternate; }
+    .logo { animation: rise .9s ease-out both; }
+    @keyframes eq { 0%,100% { transform: scaleY(.28); } 50% { transform: scaleY(1); } }
+    @keyframes drift { from { transform: translate(0,0); } to { transform: translate(40px,22px); } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { .b, .glow, .logo { animation: none; } }
+  </style>
+  <g clip-path="url(#card)">
+    <rect width="1280" height="400" fill="url(#bg)"/>
+    <circle class="glow" cx="140" cy="40" r="360" fill="url(#gp)"/>
+    <circle class="glow" cx="1180" cy="400" r="400" fill="url(#gb)" style="animation-direction:alternate-reverse"/>
+    <rect class="b" x="430" y="306" width="12" height="46" rx="6" style="animation-duration:1.60s;animation-delay:0.00s"/>
+    <rect class="b" x="455" y="288" width="12" height="64" rx="6" style="animation-duration:1.96s;animation-delay:2.23s"/>
+    <rect class="b" x="480" y="254" width="12" height="98" rx="6" style="animation-duration:2.32s;animation-delay:2.06s"/>
+    <rect class="b" x="505" y="224" width="12" height="128" rx="6" style="animation-duration:1.78s;animation-delay:1.89s"/>
+    <rect class="b" x="530" y="265" width="12" height="87" rx="6" style="animation-duration:2.14s;animation-delay:1.72s"/>
+    <rect class="b" x="555" y="290" width="12" height="62" rx="6" style="animation-duration:1.60s;animation-delay:1.55s"/>
+    <rect class="b" x="580" y="299" width="12" height="53" rx="6" style="animation-duration:1.96s;animation-delay:1.38s"/>
+    <rect class="b" x="605" y="289" width="12" height="63" rx="6" style="animation-duration:2.32s;animation-delay:1.21s"/>
+    <rect class="b" x="630" y="255" width="12" height="97" rx="6" style="animation-duration:1.78s;animation-delay:1.04s"/>
+    <rect class="b" x="655" y="226" width="12" height="126" rx="6" style="animation-duration:2.14s;animation-delay:0.87s"/>
+    <rect class="b" x="680" y="265" width="12" height="87" rx="6" style="animation-duration:1.60s;animation-delay:0.70s"/>
+    <rect class="b" x="705" y="276" width="12" height="76" rx="6" style="animation-duration:1.96s;animation-delay:0.53s"/>
+    <rect class="b" x="730" y="310" width="12" height="42" rx="6" style="animation-duration:2.32s;animation-delay:0.36s"/>
+    <rect class="b" x="755" y="291" width="12" height="61" rx="6" style="animation-duration:1.78s;animation-delay:0.19s"/>
+    <rect class="b" x="780" y="264" width="12" height="88" rx="6" style="animation-duration:2.14s;animation-delay:0.02s"/>
+    <rect class="b" x="805" y="231" width="12" height="121" rx="6" style="animation-duration:1.60s;animation-delay:2.25s"/>
+    <rect class="b" x="830" y="253" width="12" height="99" rx="6" style="animation-duration:1.96s;animation-delay:2.08s"/>
+    <rect class="b" x="855" y="290" width="12" height="62" rx="6" style="animation-duration:2.32s;animation-delay:1.91s"/>
+    <rect class="b" x="880" y="309" width="12" height="43" rx="6" style="animation-duration:1.78s;animation-delay:1.74s"/>
+    <rect class="b" x="905" y="290" width="12" height="62" rx="6" style="animation-duration:2.14s;animation-delay:1.57s"/>
+    <rect class="b" x="930" y="249" width="12" height="103" rx="6" style="animation-duration:1.60s;animation-delay:1.40s"/>
+    <rect class="b" x="955" y="231" width="12" height="121" rx="6" style="animation-duration:1.96s;animation-delay:1.23s"/>
+    <rect class="b" x="980" y="265" width="12" height="87" rx="6" style="animation-duration:2.32s;animation-delay:1.06s"/>
+    <rect class="b" x="1005" y="274" width="12" height="78" rx="6" style="animation-duration:1.78s;animation-delay:0.89s"/>
+    <rect class="b" x="1030" y="313" width="12" height="39" rx="6" style="animation-duration:2.14s;animation-delay:0.72s"/>
+    <rect class="b" x="1055" y="285" width="12" height="67" rx="6" style="animation-duration:1.60s;animation-delay:0.55s"/>
+    <rect class="b" x="1080" y="246" width="12" height="106" rx="6" style="animation-duration:1.96s;animation-delay:0.38s"/>
+    <rect class="b" x="1105" y="224" width="12" height="128" rx="6" style="animation-duration:2.32s;animation-delay:0.21s"/>
+    <rect class="b" x="1130" y="248" width="12" height="104" rx="6" style="animation-duration:1.78s;animation-delay:0.04s"/>
+    <rect class="b" x="1155" y="291" width="12" height="61" rx="6" style="animation-duration:2.14s;animation-delay:2.27s"/>
+    <rect class="b" x="1180" y="298" width="12" height="54" rx="6" style="animation-duration:1.60s;animation-delay:2.10s"/>
+    <g class="logo">
+      <g transform="translate(96 60) scale(0.33)">
+        <path fill="#351B9F" d="M329.5 214L559.7 214L569.3 230.7L455.5 434.8Z"/>
+        <path fill="#1676FC" d="M571.9 235.4C570.8 233.3 567.8 233.3 566.7 235.4L456.3 433.3C455.8 434.2 455.8 435.3 456.3 436.2L548 598.8C563.1 625.5 591.4 642 622.1 642L692.8 642C742.4 642 773.4 588.5 748.9 545.5Z"/>
+        <path fill="#7E33F5" d="M279.2 46.4C319.9 -25.3 423.1 -25.4 464 46.2L564.3 222L454.3 222C423.7 222 395.5 238.5 380.4 265.1L257.1 482.7C249.5 496 259.1 512.5 274.4 512.6L375.2 512.8C382.9 512.8 387.7 521.1 383.9 527.7L343.5 599C328.4 625.6 300.1 642 269.5 642L87.3 642C22.1 642 -18.8 571.7 13.4 515.1Z"/>
+      </g>
+      <g transform="translate(96 296) scale(0.2)"><path fill="#FFFFFF" fill-rule="evenodd" d="M1114.5 99L1114.8 99.5L1128.2 99.5L1139.5 78L1141 76.5L1217.2 76.5L1218.5 77.8L1230 99.5L1243.5 99.5L1243.8 99L1187 1.8L1171.2 1.8ZM1179 10.2L1211.5 66L1211 66.8L1147.2 66.8L1146.8 66.2ZM902.8 2L903 99.5L914.2 99.5L914.8 99L914.5 61.2L915.2 60.5L977 60.5L990.8 61.5L995.8 62.8L999.8 65.8L1001.8 71L1002.2 99.2L1014.2 99.2L1014.2 79.8L1013.5 70.2L1011.5 64.2L1008.2 60.5L1005.8 58.8L1000.5 56.8L1001.2 55.8L1006.5 54.2L1010.5 51.2L1013.5 47L1015.5 40.8L1016.2 31.5L1015.5 17L1013.2 11.8L1010.5 8.8L1002.8 4.8L990 2.5L975.5 1.8ZM914.5 12.2L915.2 11.5L982.2 11.5L994.8 12.5L998.2 13.5L1002 16.2L1003.8 20.5L1004.2 35.2L1003.2 42.8L1001.8 45.5L997.2 48.8L986.2 50.5L915.2 50.8L914.5 50ZM451.2 2L451.2 99.2L535.5 99.2L543.5 98.2L553 95.5L559.8 91.5L563.5 87.2L567.2 78.2L568.5 70L568.5 31.2L567.2 23L565.5 17.8L563.5 14L560 10L555.2 6.8L550.5 4.8L543.2 3L535 2ZM463.2 12L464 11.5L536 11.8L543 12.5L550.2 15.5L553 18.2L554.8 21.2L556.8 34L556.8 67.2L555.8 76.5L553 83L550 86L546.8 87.8L537 89.5L463.5 89.5ZM227.5 2.2L228 72.2L229 79L230.8 84.8L233 89L237 93.5L241 96.2L246.2 98.5L261 101.2L306.2 101.5L318 100.5L326.5 98.5L333 95.5L336 93.2L339.5 89.2L342.2 83.8L343.5 79.5L345 66.2L345.2 2.2L344.8 1.8L333.5 1.8L333 2.2L333 67.8L332 78L330.8 82.2L327.5 86.8L322.8 89.8L315 91.2L306.5 91.8L259.8 91.5L250 89.8L246.2 87.8L243.5 85L241.8 81.8L240.5 77.2L239.5 66.5L239.5 2L228 1.8ZM0 99L0.2 99.5L13.5 99.5L26.2 76.5L103 76.5L115.8 99.5L129.2 99.2L77.5 9.8L72.2 1.8L57 1.8L56 2.5ZM64 10.8L65.5 11L96.8 65.5L96.5 66.8L32.5 66.5L32.5 65.5ZM676 12.8L672.8 20.8L671 33.8L670.8 53.8L671.5 73.2L672.8 80.5L676 88.5L680.2 93.5L684.2 96.2L693.2 99.5L704.5 101.2L763 101.2L771 100.2L778 98.5L782.8 96.5L787.5 93.2L791.2 88.8L794.5 81L796.2 70.2L796.2 31L795.2 23.2L793.2 16.2L788.2 8.8L783.5 5.2L778 2.8L762.8 0L704.8 0L696.5 1L686.5 4L680.2 7.8ZM686.5 16.8L689.2 13.8L696 10.8L710.8 9.5L763 9.8L771.5 10.8L777.8 13.5L780.8 16.5L782.8 20.5L784.5 33.2L784.5 68L783.5 78L780.8 84.8L777.8 87.8L774 89.8L766.5 91.2L757.5 91.8L703.8 91.5L696 90.5L689.2 87.5L686.8 84.8L684.8 80.8L683 67.5L683 33.5L684 23.2Z"/></g>
+      <text x="400" y="112" fill="#F5F7FF" font-family="Segoe UI Variable Display, Segoe UI, Helvetica, Arial, sans-serif" font-size="46" font-weight="600">One sound on every</text>
+      <text x="400" y="168" fill="#F5F7FF" font-family="Segoe UI Variable Display, Segoe UI, Helvetica, Arial, sans-serif" font-size="46" font-weight="600">speaker and headphone.</text>
+      <text x="400" y="214" fill="#B0BCD8" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22">Play Windows audio on many devices at once.</text>
+    </g>
+  </g>
+</svg>

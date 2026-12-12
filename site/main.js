@@ -32,3 +32,15 @@
     // offline or rate limited: the plain links still work
   }
 })();
+
+// Screenshot gallery: the arrow buttons slide it sideways. It also scrolls with a finger, the mouse or the arrow keys.
+(() => {
+  const gallery = document.querySelector("[data-gallery]");
+  if (!gallery) return;
+  const track = gallery.querySelector(".track");
+  gallery.querySelectorAll("[data-dir]").forEach((button) => {
+    button.addEventListener("click", () => {
+      track.scrollBy({ left: Number(button.dataset.dir) * track.clientWidth * 0.8, behavior: "smooth" });
+    });
+  });
+})();

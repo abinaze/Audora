@@ -10,7 +10,7 @@ start _site/index.html
 
 - `index.html` is a template. The build puts the logo shapes (read from `assets/brand`) and the
   first-screen picture into it.
-- Screenshots: save `devices.png`, `sound.png` and `groups.png` in `assets/screenshots/` and build again.
+- Screenshots: `assets/screenshots/` holds `devices.png`, `sound.png`, `groups.png`, `microphone.png`, `health.png` and `settings.png`. `devices.png` is the picture in the first screen, and all six slide sideways in "A look inside". Replace a file and build again.
   `devices.png` becomes the picture in the first screen; `sound.png` and `groups.png` together add a
   "A look inside" section. Without them the site shows a simple drawing.
 - The download buttons always point at the latest release (`Audora-Setup.exe` and `Audora-Portable.zip`).
