@@ -14,7 +14,7 @@
   </UserControl.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel MaxWidth="1040" HorizontalAlignment="Left">
+    <StackPanel MaxWidth="1100" HorizontalAlignment="Left">
       <StackPanel Orientation="Horizontal"><TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="A test lasts up to 15 seconds. Your voice stays in memory only and is never saved or sent."/></StackPanel>
       <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
                  Text="Try noise removal, then play back the test before and after cleaning."/>
@@ -41,6 +41,12 @@
                  Visibility="{Binding HasUnavailable, Converter={StaticResource BoolToVis}}"/>
       <TextBlock Text="{Binding SelectedText}" FontSize="12" Margin="0,8,0,14" Foreground="{DynamicResource MutedBrush}"/>
 
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel Margin="0,0,7,0">
       <Border Style="{StaticResource Card}" Margin="0,0,0,14">
         <StackPanel>
           <Grid>
@@ -149,6 +155,8 @@
         </StackPanel>
       </Border>
 
+        </StackPanel>
+        <StackPanel Grid.Column="1" Margin="7,0,0,0">
       <Border Style="{StaticResource Card}" Margin="0,0,0,14" DataContext="{Binding Bridge}">
         <StackPanel>
           <Grid>
@@ -199,6 +207,8 @@
 
       <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,24"
                  Text="Only silence? The microphone may be muted in Windows or blocked in Privacy settings."/>
+        </StackPanel>
+      </Grid>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

@@ -355,4 +355,17 @@ public class DesignSystemTests
 
         Assert.True(tooLong.Count == 0, "Messages that are too long (limit 30 words): " + string.Join("; ", tooLong));
     }
+
+    [Theory]
+    [InlineData("Dark")]
+    [InlineData("Light")]
+    public void TheTitleBarMatchesTheTopOfTheBackdrop(string theme)
+    {
+        var document = XDocument.Load(Path.Combine(AppFolder(), "Themes", theme + ".xaml"));
+        var caption = document.Root!.Elements().Single(e => (string?)e.Attribute(Xaml + "Key") == "CaptionBrush");
+        var backdrop = document.Root!.Elements().Single(e => (string?)e.Attribute(Xaml + "Key") == "BackdropBrush");
+        var top = backdrop.Elements().First(e => e.Name.LocalName == "GradientStop");
+
+        Assert.Equal((string)top.Attribute("Color")!, (string)caption.Attribute("Color")!, ignoreCase: true);
+    }
 }

@@ -35,7 +35,7 @@ public static class TitleBar
             }
 
             // Windows 11: also use the exact colours of the app.
-            var caption = ToColorRef("BgBrush");
+            var caption = ToColorRef("CaptionBrush");
             var text = ToColorRef("TextBrush");
             DwmSetWindowAttribute(handle, CaptionColor, ref caption, sizeof(int));
             DwmSetWindowAttribute(handle, BorderColor, ref caption, sizeof(int));

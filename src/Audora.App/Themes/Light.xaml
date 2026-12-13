@@ -18,6 +18,7 @@
   </LinearGradientBrush>
 
   <SolidColorBrush x:Key="BgBrush" Color="#EAEEFA"/>
+  <SolidColorBrush x:Key="CaptionBrush" Color="#F4F7FE"/>
   <SolidColorBrush x:Key="SurfaceBrush" Color="#B3FFFFFF"/>
   <SolidColorBrush x:Key="SurfaceAltBrush" Color="#E6FFFFFF"/>
   <SolidColorBrush x:Key="HoverBrush" Color="#FFFFFFFF"/>

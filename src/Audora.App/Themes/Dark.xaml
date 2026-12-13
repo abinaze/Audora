@@ -20,6 +20,7 @@
 
   <!-- Glass: white laid over the backdrop -->
   <SolidColorBrush x:Key="BgBrush" Color="#0A1022"/>
+  <SolidColorBrush x:Key="CaptionBrush" Color="#0E1736"/>
   <SolidColorBrush x:Key="SurfaceBrush" Color="#1AFFFFFF"/>
   <SolidColorBrush x:Key="SurfaceAltBrush" Color="#26FFFFFF"/>
   <SolidColorBrush x:Key="HoverBrush" Color="#33FFFFFF"/>
