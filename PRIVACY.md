@@ -1,59 +1,44 @@
 # Privacy
 
-Audora does not collect, store or send your personal data.
+> **At a glance.** Audora collects nothing, saves no audio and never uses the internet. Everything stays on your computer.
+
+## The short version
 
 - No accounts, no telemetry, no analytics, no ads.
-- Audio is read from your default output in memory, only to play it on your other devices.
-  It is never recorded to disk or sent over the network.
-- Audora does not use the internet.
-- Audora keeps a small log file on your computer (`%LOCALAPPDATA%\Audora\logs`) with device
-  names and error messages, to help fix problems. It is never sent anywhere, and you can
-  delete it at any time.
+- Audio is handled in memory only, to play it on your other devices. It is never recorded to disk or sent anywhere.
+- The app does not use the internet.
+- A small log file stays on your computer. It holds device names and error messages to help fix problems. You can delete it at any time.
 
-If this ever changes, this page will change first.
+If this ever changes, this page changes first.
 
-## Smart sound mode
+## What Audora reads, and why
 
-If you turn on the Smart profile, Audora reads the name and window title of the app in front of you,
-and whether a fullscreen game is running, to choose between Music, Movie, Communication and Gaming.
-This happens on your computer only. Nothing is stored or sent anywhere.
+| Feature | What it reads | Where it goes |
+| --- | --- | --- |
+| Playing on many devices | The sound of your default output, in memory | Your other devices only |
+| Device list | The names and state of your sound devices | Stays on your computer |
+| Bluetooth | The paired Bluetooth audio devices, from Windows | Stays on your computer |
+| Smart profile | The name and window title of the app in front, and whether a fullscreen game runs | Stays on your computer, not stored |
+| Voice cleaner "During calls" | The name and window title of the app in front, as Smart does | Stays on your computer, not stored |
+| Health scan | Audio services, outputs, microphones, driver status and sound format. Read-only | Stays on your computer |
+| Sound Check | Nothing is recorded. Tones are made on your computer. Your answers stay on screen | Not saved |
 
-## Bluetooth
+## The microphone
 
-Audora asks Windows for your paired Bluetooth audio devices so you can connect them. The list stays on your
-computer.
+- **Test.** The Microphone page listens only while you press **Test**, for up to 15 seconds. It shows how loud the sound is. It keeps your voice from the last test in memory, before and after cleaning, so you can play it back. It is deleted when you press **Delete**, start another test or close Audora. It is never written to disk or sent.
+- **Cleaned microphone for other apps.** If you turn it on, Audora listens to the microphone you chose for as long as Audora and the switch are on, not only during a test. It cleans your voice in memory and plays it into a virtual cable that you install yourself, so other apps can use the cable's microphone. Nothing is recorded or sent. Windows shows its microphone-in-use indicator. The switch is off until you turn it on.
+- **Default microphone.** If **Make it my Windows default microphone** is on, Audora makes the cable's microphone your Windows default while this runs, and puts your own back when it stops, when Audora closes, or at the next start after a forced close. While it holds the default, a small helper named `AudoraGuard.exe` runs and puts your microphone back within a second if Audora crashes.
 
-## Start with Windows
+## Files and settings
 
-If you turn this on, Audora adds one entry to the Windows startup list of your own user account
-(a registry value under HKEY_CURRENT_USER). Turning it off removes it. Nothing else is changed.
+- **Settings and log:** `%LOCALAPPDATA%\Audora`. Delete the folder, or answer **Yes** when uninstalling, to remove them.
+- **Start with Windows:** one entry in the startup list of your own account (a registry value under `HKEY_CURRENT_USER`). Turning it off removes it.
+- **Lab commands:** the command-line tool writes a file only when you run `lab record`, and only the file you name. It holds what your microphone heard. Delete it when you are done. See [Lab](docs/LAB.md).
 
-## Health scan
+## The website
 
-The Health page reads the state of the Windows audio services, the list of sound outputs and microphones,
-and each connected device's driver status and sound format. It only reads, it changes nothing, and the
-result stays on your computer.
+The website at abinaze.github.io/Audora has no cookies and no analytics. Its download buttons ask GitHub for the newest version and the file sizes. That request goes to GitHub, not to us. The buttons work without it.
 
-## Noise removal
+## Other software
 
-When you switch noise removal on for a device, the sound for that device is cleaned in memory on your computer.
-Nothing is recorded to disk or sent anywhere. It does not use the internet.
-
-The Microphone page listens to a microphone only while you press Test, for up to 15 seconds. It measures how loud
-the sound is and shows it. It also keeps your voice from the last test in memory, before and after cleaning, so you can play it back. It stays in memory only: it is deleted when you press Delete, start another test or close Audora. It is never written to disk or sent anywhere.
-
-If you switch on Cleaned microphone for other apps, Audora listens to the microphone you chose for as long as Audora is on and the switch is on, not only during a test. It cleans your voice in memory and plays it into a virtual cable that you install yourself, so other apps can use the cable's microphone. Nothing is recorded or sent anywhere. Windows shows its microphone-in-use indicator while this runs. The switch is off until you turn it on. If you also leave on Make it my Windows default microphone, Audora makes the cable microphone the Windows default microphone while this runs, and puts your own microphone back when this stops or Audora closes, or the next time Audora starts if it was closed by force. While Audora holds the default microphone, a small helper named AudoraGuard.exe runs and puts it back within a second if Audora is closed by force or crashes.
-
-Noise removal on a device works only while a call app is in front, unless you switch Only during calls off. To tell,
-Audora reads the name and window title of the app in front of you, on your computer, as Smart mode does. Nothing is
-stored or sent.
-
-## Lab commands
-
-The lab commands in the command-line tool write a file only when you run `lab record`, and only the file you name. It
-holds what your microphone heard and stays on your computer. Delete it when you are done. See [Lab commands](docs/LAB.md).
-
-## Sound Check
-
-Sound Check plays short test tones that are made on your computer. It does not record anything.
-The answers you give are shown on screen for the current session only and are not saved.
+The virtual cable (VB-CABLE) is separate software from VB-Audio, with its own license. Audora never installs it.

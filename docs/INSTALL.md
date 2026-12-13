@@ -1,24 +1,38 @@
 # Install Audora
 
-Audora runs on **Windows 10 (version 1809 or newer) and Windows 11, 64-bit**. You do not need to install
-anything else.
+> **At a glance.** Download the installer or the portable zip, run it, and turn Audora on. Windows 10 (1809 or newer) or Windows 11, 64-bit. Nothing else to install.
 
-## Installer (easiest)
+## Choose a version
 
-1. Download **Audora-Setup.exe** from the [Releases page](https://github.com/abinaze/Audora/releases/latest).
-2. Open it. If Windows SmartScreen says "Windows protected your PC", click **More info**, then **Run anyway**.
-   This happens because the installer is not code-signed yet.
-3. Follow the steps. You can choose a desktop shortcut and whether Audora starts with Windows.
-   No administrator rights are needed.
+| | Installer | Portable |
+| --- | --- | --- |
+| File | `Audora-Setup.exe` | `Audora-Portable.zip` |
+| Best for | Most people | A USB stick, or trying Audora first |
+| Administrator rights | Not needed, unless you install for all users | Not needed |
+| Start with Windows | Optional, in setup | Optional, in Settings |
+| Adds to Windows | A Start menu entry and an uninstaller | Nothing |
 
-## Portable
+Get both from the [Releases page](https://github.com/abinaze/Audora/releases/latest).
 
-1. Download **Audora-Portable.zip** and unzip it anywhere.
-2. Run **Audora.exe**. Nothing is installed and nothing is added to Windows.
+## Install
+
+1. Run `Audora-Setup.exe`.
+2. If Windows says "Windows protected your PC", choose **More info**, then **Run anyway**. The installer is not signed yet.
+3. Follow the steps. You can add a desktop shortcut and choose whether Audora starts with Windows.
+4. Open Audora. It starts **off**. Turn it on when you are ready.
+
+## Run the portable version
+
+1. Unzip `Audora-Portable.zip` anywhere.
+2. Run `Audora.exe`.
+
+## Update
+
+Run the new installer over the old one. It asks the running Audora to quit the normal way, so Windows sound and the microphone are handed back, and then installs. Your settings stay.
 
 ## Check your download (optional)
 
-Every release has a **SHA256SUMS.txt** file. In PowerShell:
+Every release has a `SHA256SUMS.txt` file. In PowerShell, run:
 
 ```powershell
 Get-FileHash .\Audora-Setup.exe -Algorithm SHA256
@@ -28,11 +42,19 @@ The result should match the line for that file.
 
 ## Uninstall
 
-- Installed version: Windows **Settings → Apps → Audora → Uninstall**. It asks whether to delete your settings too.
-- Portable version: close Audora (right-click its tray icon, **Quit**), then delete the folder.
+- **Installed:** Windows **Settings**, **Apps**, **Audora**, **Uninstall**. It asks whether to delete your settings too. The answer starts as **No**.
+- **Portable:** right-click the tray icon, choose **Quit**, then delete the folder.
 
-Your settings and log file are in `%LOCALAPPDATA%\Audora`.
+Your settings and log are in `%LOCALAPPDATA%\Audora`.
 
-## Run from source
+## Optional: a virtual cable
 
-See the [README](../README.md#try-it) if you would rather build it yourself.
+Two features need a free virtual audio cable: **Full control** and **Cleaned microphone**. Install **VB-CABLE** from [vb-audio.com/Cable](https://vb-audio.com/Cable/). It is separate software with its own license, and Audora never installs it for you. Installing it needs administrator rights and a restart.
+
+## Build it yourself
+
+See [Build from source](../README.md#build-from-source) in the README.
+
+## Next steps
+
+[Safety](SAFETY.md) · [Troubleshooting](TROUBLESHOOTING.md) · [Privacy](../PRIVACY.md)

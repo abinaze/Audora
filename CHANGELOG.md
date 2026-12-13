@@ -40,6 +40,7 @@ All notable changes are listed here. The format follows
 - A new website in the same glass look as the app, with short text, Ready and Early labels, and the voice cleaner and cleaned microphone explained
 - README, roadmap and the noise guide describe the voice cleaners, the cleaned microphone, the glass look and the installer
 - A new README with an animated banner and screenshots, a sliding screenshot gallery and animated sound bars on the website, and a test that checks the links between documents
+- Install, safety, troubleshooting, privacy, security, support and contributing guides rewritten with a summary on top, short steps, tables, and the newest features
 - A title bar that matches the window, a slimmer top panel, Bluetooth and saved devices that slide sideways, and Settings and Microphone pages in two columns
 - Noise removal for what you hear now has three plain choices on each device, Off, During calls and Always, and each device can use the Studio engine. The log says when a call app comes in front or leaves
 - Noise removal for the sound a device plays: off by default, set per device, with a Strength slider. It is for calls and talk, not music. See docs/NOISE.md
