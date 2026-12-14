@@ -437,15 +437,26 @@
               <TextBlock Text="{Binding BluetoothHint}" Style="{StaticResource CaptionText}" Margin="4,0,0,12"
                          Visibility="{Binding HasBluetoothHint, Converter={StaticResource BoolToVis}}"/>
 
-              <!-- Bluetooth: a dropdown, closed until you want it -->
-              <Expander Style="{StaticResource AudoraExpander}" Margin="0,4,0,14">
+              <!-- Bluetooth, saved devices and virtual cables: one dropdown with three views -->
+              <Expander Style="{StaticResource AudoraExpander}" Margin="0,4,0,16">
                 <Expander.Header>
                   <StackPanel>
-                    <TextBlock Text="Bluetooth" Style="{StaticResource LeadText}"/>
-                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0"
-                               Text="{Binding BluetoothDevices.Count, StringFormat={}{0} paired devices}"/>
+                    <TextBlock Text="Bluetooth and more" Style="{StaticResource LeadText}"/>
+                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
+                      <Run Text="{Binding BluetoothDevices.Count, Mode=OneWay}"/><Run Text=" paired  -  "/><Run Text="{Binding KnownDevices.Count, Mode=OneWay}"/><Run Text=" saved  -  "/><Run Text="{Binding CableView.Count, Mode=OneWay}"/><Run Text=" virtual cables"/>
+                    </TextBlock>
                   </StackPanel>
                 </Expander.Header>
+                <StackPanel>
+                  <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
+                    <RadioButton x:Name="MoreBluetooth" Style="{StaticResource SegmentButton}" Content="Bluetooth" GroupName="MoreDevices" IsChecked="True"/>
+                    <RadioButton x:Name="MoreSaved" Style="{StaticResource SegmentButton}" Content="Saved devices" GroupName="MoreDevices"
+                                 Visibility="{Binding HasKnownDevices, Converter={StaticResource BoolToVis}}"/>
+                    <RadioButton x:Name="MoreCables" Style="{StaticResource SegmentButton}" Content="Virtual cables" GroupName="MoreDevices"
+                                 Visibility="{Binding HasCables, Converter={StaticResource BoolToVis}}"/>
+                  </StackPanel>
+
+                  <StackPanel Visibility="{Binding IsChecked, ElementName=MoreBluetooth, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                   <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,12"
                              Text="Most PCs can play on two to four Bluetooth devices at once."/>
@@ -484,18 +495,8 @@
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </StackPanel>
-              </Expander>
-
-              <!-- Devices used before: another dropdown -->
-              <Expander Style="{StaticResource AudoraExpander}" Margin="0,0,0,16"
-                        Visibility="{Binding HasKnownDevices, Converter={StaticResource BoolToVis}}">
-                <Expander.Header>
-                  <StackPanel>
-                    <TextBlock Text="Saved devices" Style="{StaticResource LeadText}"/>
-                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0"
-                               Text="{Binding KnownDevices.Count, StringFormat={}{0} remembered}"/>
                   </StackPanel>
-                </Expander.Header>
+                  <StackPanel Visibility="{Binding IsChecked, ElementName=MoreSaved, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                   <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,12"
                              Text="Devices you used before keep their sound settings and return when they reconnect."/>
@@ -533,18 +534,8 @@
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
                 </StackPanel>
-              </Expander>
-
-              <!-- Virtual cables: one small dropdown instead of big cards -->
-              <Expander Style="{StaticResource AudoraExpander}" Margin="0,0,0,16"
-                        Visibility="{Binding HasCables, Converter={StaticResource BoolToVis}}">
-                <Expander.Header>
-                  <StackPanel>
-                    <TextBlock Text="Virtual cables" Style="{StaticResource LeadText}"/>
-                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0"
-                               Text="{Binding CableView.Count, StringFormat={}{0} found}"/>
                   </StackPanel>
-                </Expander.Header>
+                  <StackPanel Visibility="{Binding IsChecked, ElementName=MoreCables, Converter={StaticResource BoolToVis}}">
                 <StackPanel>
                   <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,12"
                              Text="Audora uses these for Full control and the cleaned microphone. It never plays sound on them."/>
@@ -583,6 +574,8 @@
                       </DataTemplate>
                     </ItemsControl.ItemTemplate>
                   </ItemsControl>
+                </StackPanel>
+                  </StackPanel>
                 </StackPanel>
               </Expander>
                 </StackPanel>
