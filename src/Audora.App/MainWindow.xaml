@@ -534,6 +534,57 @@
                   </ItemsControl>
                 </StackPanel>
               </Expander>
+
+              <!-- Virtual cables: one small dropdown instead of big cards -->
+              <Expander Style="{StaticResource AudoraExpander}" Margin="0,0,0,16"
+                        Visibility="{Binding HasCables, Converter={StaticResource BoolToVis}}">
+                <Expander.Header>
+                  <StackPanel>
+                    <TextBlock Text="Virtual cables" Style="{StaticResource LeadText}"/>
+                    <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0"
+                               Text="{Binding CableView.Count, StringFormat={}{0} found}"/>
+                  </StackPanel>
+                </Expander.Header>
+                <StackPanel>
+                  <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,12"
+                             Text="Audora uses these for Full control and the cleaned microphone. It never plays sound on them."/>
+                  <ItemsControl ItemsSource="{Binding CableView}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel/>
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Border Width="392" Margin="0,0,16,12" Padding="14,12" Background="{DynamicResource SurfaceAltBrush}"
+                                BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="{StaticResource RadiusTile}">
+                          <Grid>
+                            <Grid.ColumnDefinitions>
+                              <ColumnDefinition Width="*"/>
+                              <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center">
+                              <TextBlock Text="{Binding Name}" Style="{StaticResource RowTitle}" TextWrapping="NoWrap"
+                                         TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                              <TextBlock Text="{Binding StateText, Mode=OneWay}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Turn on Full control" Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
+                                    Padding="12,6" FontSize="12"
+                                    Visibility="{Binding ShowTurnOnFullControl, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding DataContext.TurnOnFullControlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    ToolTip="Makes this cable your Windows default, so Audora plays every device itself and all have full control."/>
+                            <Button Grid.Column="1" Content="Turn off Full control" Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
+                                    Padding="12,6" FontSize="12"
+                                    Visibility="{Binding ShowTurnOffFullControl, Converter={StaticResource BoolToVis}}"
+                                    Command="{Binding DataContext.TurnOffFullControlCommand, RelativeSource={RelativeSource AncestorType=Window}}"
+                                    ToolTip="Gives the Windows default back to the device you used before."/>
+                          </Grid>
+                        </Border>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                </StackPanel>
+              </Expander>
                 </StackPanel>
               </ScrollViewer>
             </Grid>

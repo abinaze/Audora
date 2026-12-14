@@ -24,10 +24,11 @@
 
       <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
         <RadioButton x:Name="PageMine" Style="{StaticResource SegmentButton}" Content="Your microphone" GroupName="MicrophonePages" IsChecked="True"/>
+        <RadioButton x:Name="PageTest" Style="{StaticResource SegmentButton}" Content="Test" GroupName="MicrophonePages"/>
         <RadioButton x:Name="PageApps" Style="{StaticResource SegmentButton}" Content="Other apps" GroupName="MicrophonePages"/>
       </StackPanel>
 
-      <!-- Page one: pick a microphone, clean it, test it -->
+      <!-- Page one: pick a microphone and clean it -->
       <StackPanel Visibility="{Binding IsChecked, ElementName=PageMine, Converter={StaticResource BoolToVis}}">
         <TextBlock Text="Microphone" Style="{StaticResource GroupLabel}"/>
         <Border Style="{StaticResource Card}" Padding="22,16,22,12" Margin="0,0,0,18">
@@ -112,9 +113,12 @@
             </StackPanel>
           </StackPanel>
         </Border>
+      </StackPanel>
 
-        <TextBlock Text="Test" Style="{StaticResource GroupLabel}"/>
-        <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,0,0,8">
+      <!-- Page two: test the microphone -->
+      <StackPanel Visibility="{Binding IsChecked, ElementName=PageTest, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="{Binding SelectedText}" Style="{StaticResource GroupLabel}" TextTrimming="CharacterEllipsis"/>
+                <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,0,0,8">
           <StackPanel>
             <Grid>
               <Grid.ColumnDefinitions>
@@ -175,7 +179,7 @@
                    Text="Only silence? The microphone may be muted in Windows or blocked in Privacy settings."/>
       </StackPanel>
 
-      <!-- Page two: send the cleaned voice to other apps -->
+      <!-- Page three: send the cleaned voice to other apps -->
       <StackPanel Visibility="{Binding IsChecked, ElementName=PageApps, Converter={StaticResource BoolToVis}}">
         <TextBlock Text="Cleaned microphone" Style="{StaticResource GroupLabel}"/>
         <Border Style="{StaticResource Card}" Padding="22,2" DataContext="{Binding Bridge}">

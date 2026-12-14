@@ -54,6 +54,9 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         View.Filter = Filter;
         View.SortDescriptions.Add(new SortDescription(nameof(DeviceViewModel.IsDefault), ListSortDirection.Descending));
         View.SortDescriptions.Add(new SortDescription(nameof(DeviceViewModel.Name), ListSortDirection.Ascending));
+        CableView = new CollectionViewSource { Source = Devices }.View;
+        CableView.Filter = CableFilter;
+        CableView.SortDescriptions.Add(new SortDescription(nameof(DeviceViewModel.Name), ListSortDirection.Ascending));
 
         RefreshCommand = new RelayCommand(() => _ = RefreshAsync());
         SelectAllCommand = new RelayCommand(() => SetAll(d => d.CanSelect, d => d.IsSelected = true));
@@ -91,6 +94,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public ObservableCollection<DeviceViewModel> Devices { get; } = new();
 
     public ICollectionView View { get; }
+    public ICollectionView CableView { get; }
 
     public SoundViewModel Sound { get; }
 
@@ -237,6 +241,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     public bool HasNoDevices => Devices.Count == 0;
+    public bool HasCables => Devices.Any(d => d.IsVirtualCable);
 
     public void Dispose()
     {
@@ -311,8 +316,11 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     }
 
     private bool Filter(object item) =>
-        string.IsNullOrWhiteSpace(_search)
-        || ((DeviceViewModel)item).Name.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase);
+        !((DeviceViewModel)item).IsVirtualCable
+        && (string.IsNullOrWhiteSpace(_search)
+            || ((DeviceViewModel)item).Name.Contains(_search.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    private static bool CableFilter(object item) => ((DeviceViewModel)item).IsVirtualCable;
 
     private void SetAll(Func<DeviceViewModel, bool> include, Action<DeviceViewModel> change)
     {
@@ -529,6 +537,8 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
         RoutingText = text;
         AfterApply(visible);
         Raise(nameof(HasNoDevices));
+        CableView.Refresh();
+        Raise(nameof(HasCables));
         View.Refresh();
     }
 }

@@ -55,6 +55,8 @@ All notable changes are listed here. The format follows
 - A clean command in the command-line tool removes noise from the sound of a recording or a video, for example a screen recording, and writes a new WAV file with the same timing. See docs/CLEAN-RECORDING.md
 
 ### Changed
+- Virtual cables are one small dropdown on the Devices page instead of two large cards
+- The Microphone page has a separate Test view, so no view needs scrolling
 - Controls no longer draw a blue border after a click or when reached by keyboard
 - Settings, About has a Get the latest version button that opens the Audora website, where the newest download is
 - Bluetooth and Saved devices are dropdowns on the Devices page, and the advanced equalizer is a dropdown that names what each pitch range does
