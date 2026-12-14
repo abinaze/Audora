@@ -13,6 +13,7 @@ namespace Audora.App.ViewModels;
 public sealed partial class MainViewModel : ObservableObject, IDisposable
 {
     private const string CablePage = "https://vb-audio.com/Cable/";
+    private const string DownloadPage = "https://abinaze.github.io/Audora/";
 
     private readonly Dispatcher _ui;
     private readonly DeviceEnumerator _devices;
@@ -74,6 +75,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
             Raise(nameof(ThemeButtonText));
         });
         GetCableCommand = new RelayCommand(() => OpenLink(CablePage));
+        OpenDownloadPageCommand = new RelayCommand(() => OpenLink(DownloadPage));
         Bridge.GetCableCommand = GetCableCommand;
         TurnOnFullControlCommand = new RelayCommand(TurnOnFullControl);
         TurnOffFullControlCommand = new RelayCommand(TurnOffFullControl);
@@ -105,6 +107,7 @@ public sealed partial class MainViewModel : ObservableObject, IDisposable
     public RelayCommand ToggleThemeCommand { get; }
 
     public RelayCommand GetCableCommand { get; }
+    public RelayCommand OpenDownloadPageCommand { get; }
 
     public RelayCommand TurnOnFullControlCommand { get; }
 

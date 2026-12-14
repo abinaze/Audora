@@ -17,7 +17,6 @@
                     BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -26,9 +25,6 @@
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Root" Property="Opacity" Value="0.85"/>
               <Setter TargetName="Root" Property="RenderTransform" Value="{StaticResource PressedScale}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
@@ -53,7 +49,6 @@
                     BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -62,9 +57,6 @@
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Root" Property="Background" Value="{DynamicResource PressedBrush}"/>
               <Setter TargetName="Root" Property="RenderTransform" Value="{StaticResource PressedScale}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
@@ -89,7 +81,6 @@
                     BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -98,9 +89,6 @@
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Root" Property="Background" Value="{DynamicResource PressedBrush}"/>
               <Setter TargetName="Root" Property="RenderTransform" Value="{StaticResource PressedScale}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
@@ -125,7 +113,6 @@
                     BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -134,9 +121,6 @@
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Root" Property="Opacity" Value="0.85"/>
               <Setter TargetName="Root" Property="RenderTransform" Value="{StaticResource PressedScale}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
@@ -159,7 +143,6 @@
                     BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="16,8">
               <ContentPresenter x:Name="Content" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -172,9 +155,6 @@
             </Trigger>
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Root" Property="RenderTransform" Value="{StaticResource PressedScale}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
@@ -199,7 +179,6 @@
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
               <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -212,9 +191,6 @@
             </DataTrigger>
             <Trigger Property="IsPressed" Value="True">
               <Setter TargetName="Root" Property="RenderTransform" Value="{StaticResource PressedScale}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -243,15 +219,11 @@
               <TextBlock x:Name="Mark" Text="i" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"
                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusSwitch}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBrush}"/>
               <Setter TargetName="Mark" Property="Foreground" Value="{DynamicResource TextBrush}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -273,7 +245,6 @@
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
               <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -283,9 +254,6 @@
               <Setter TargetName="Root" Property="Background" Value="{DynamicResource PrimaryGradientBrush}"/>
               <Setter TargetName="Root" Property="BorderBrush" Value="Transparent"/>
               <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource OnFillBrush}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

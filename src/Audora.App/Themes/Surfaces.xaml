@@ -115,7 +115,6 @@
                 <TextBlock Text="{TemplateBinding Content}" FontSize="14" FontWeight="SemiBold" Margin="14,0,0,0" VerticalAlignment="Center"/>
               </StackPanel>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -125,9 +124,6 @@
             <Trigger Property="IsChecked" Value="True">
               <Setter TargetName="Root" Property="Background" Value="{DynamicResource AccentSoftBrush}"/>
               <Setter Property="Foreground" Value="{DynamicResource AccentTextBrush}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>
@@ -155,7 +151,6 @@
                       Margin="16,0,0,0" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"/>
               </Grid>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusCard}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -164,9 +159,6 @@
             <Trigger Property="IsChecked" Value="True">
               <Setter TargetName="Chevron" Property="RenderTransform" Value="{StaticResource ChevronFlip}"/>
               <Setter TargetName="Chevron" Property="Stroke" Value="{DynamicResource TextBrush}"/>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
           </ControlTemplate.Triggers>
         </ControlTemplate>

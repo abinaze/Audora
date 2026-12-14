@@ -76,7 +76,7 @@ Buttons, chips, switches and the search box are rounded rectangles, never ovals.
 ## Controls
 
 `PrimaryButton` is the one main action on a screen. `AudoraButton` is the quiet glass button, `GhostButton` sits inside a glass bar,
-`DangerButton` removes things. Switches, sliders and chips follow the same round, white-knob style. Every control shows a ring inside its edge when reached by keyboard, and never the dotted Windows box.
+`DangerButton` removes things. Switches, sliders and chips follow the same round, white-knob style. Controls draw no focus border: no dotted Windows box, and no blue ring after a click. A pressed control shrinks a little, and the chosen one is filled with the accent.
 `SegmentButton` switches between two views of one page. `AudoraExpander` is a card that opens and closes; use it for the parts most people leave alone, such as Bluetooth and the advanced equalizer.
 
 ## Page layout

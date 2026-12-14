@@ -59,12 +59,8 @@
                 <Thumb Style="{StaticResource SliderKnob}"/>
               </Track.Thumb>
             </Track>
-            <Border x:Name="Ring" Margin="-8,0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
-            </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
             </Trigger>
@@ -95,12 +91,8 @@
                 <Thumb Style="{StaticResource SliderKnob}"/>
               </Track.Thumb>
             </Track>
-            <Border x:Name="Ring" Margin="-8,-4" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
-            </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.45"/>
             </Trigger>
@@ -123,7 +115,6 @@
               <Border x:Name="Knob" Width="14" Height="14" CornerRadius="{StaticResource RadiusKnob}" Background="{DynamicResource TrackBrush}"
                       HorizontalAlignment="Left" Margin="6,0,0,0"/>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusSwitch}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -149,9 +140,6 @@
                   </Storyboard>
                 </BeginStoryboard>
               </Trigger.ExitActions>
-            </Trigger>
-            <Trigger Property="IsKeyboardFocused" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
             </Trigger>
             <Trigger Property="IsEnabled" Value="False">
               <Setter Property="Opacity" Value="0.5"/>
@@ -188,14 +176,12 @@
                            Visibility="Collapsed" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
               </Grid>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="Text" Value="">
               <Setter TargetName="Hint" Property="Visibility" Value="Visible"/>
             </Trigger>
             <Trigger Property="IsKeyboardFocusWithin" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
               <Setter TargetName="Hint" Property="Visibility" Value="Collapsed"/>
             </Trigger>
           </ControlTemplate.Triggers>
@@ -223,14 +209,12 @@
                            Visibility="Collapsed" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
               </Grid>
             </Border>
-            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="Text" Value="">
               <Setter TargetName="Hint" Property="Visibility" Value="Visible"/>
             </Trigger>
             <Trigger Property="IsKeyboardFocusWithin" Value="True">
-              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
               <Setter TargetName="Hint" Property="Visibility" Value="Collapsed"/>
             </Trigger>
           </ControlTemplate.Triggers>

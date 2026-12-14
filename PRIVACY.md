@@ -39,6 +39,8 @@ If this ever changes, this page changes first.
 
 The website at abinaze.github.io/Audora has no cookies and no analytics. Its download buttons ask GitHub for the newest version and the file sizes. That request goes to GitHub, not to us. The buttons work without it.
 
+In Settings, the Get the latest version button opens that website in your browser. You press it; Audora itself sends nothing.
+
 ## Other software
 
 The virtual cable (VB-CABLE) is separate software from VB-Audio, with its own license. Audora never installs it.
