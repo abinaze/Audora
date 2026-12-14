@@ -4,6 +4,7 @@
   <!-- Buttons. AudoraButton is the quiet glass button, PrimaryButton is the one main action on a screen,
        GhostButton sits inside a glass bar and DangerButton is for removing things. -->
   <Style x:Key="PrimaryButton" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource OnFillBrush}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="Padding" Value="22,10"/>
@@ -12,11 +13,11 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource PrimaryGradientBrush}" BorderBrush="Transparent"
                     BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -39,6 +40,7 @@
   </Style>
 
   <Style x:Key="AudoraButton" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="Padding" Value="16,9"/>
@@ -47,11 +49,11 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -74,6 +76,7 @@
   </Style>
 
   <Style x:Key="GhostButton" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="FontWeight" Value="Normal"/>
     <Setter Property="Padding" Value="14,8"/>
@@ -82,11 +85,11 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="Transparent" BorderBrush="Transparent"
                     BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -109,6 +112,7 @@
   </Style>
 
   <Style x:Key="DangerButton" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource OnFillBrush}"/>
     <Setter Property="FontWeight" Value="SemiBold"/>
     <Setter Property="Padding" Value="22,10"/>
@@ -117,11 +121,11 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource DangerFillBrush}" BorderBrush="Transparent"
                     BorderThickness="0" CornerRadius="{StaticResource RadiusControl}" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -144,17 +148,18 @@
   </Style>
 
   <Style x:Key="ToggleChip" TargetType="ToggleButton">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" Background="{DynamicResource SurfaceAltBrush}" BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1" CornerRadius="{StaticResource RadiusControl}" Padding="16,8">
               <ContentPresenter x:Name="Content" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -182,6 +187,7 @@
 
   <!-- Choice chip: the chosen one is filled with the accent -->
   <Style x:Key="PresetChip" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Margin" Value="0,0,8,8"/>
@@ -189,11 +195,11 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" CornerRadius="{StaticResource RadiusControl}" Padding="16,8" Background="{DynamicResource SurfaceBrush}"
                     BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
               <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -219,6 +225,7 @@
 
   <!-- Small "i" button. Hover it to read the detail, so screens can keep one short line. The detail is in its Tag. -->
   <Style x:Key="InfoButton" TargetType="Button">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Width" Value="24"/>
     <Setter Property="Height" Value="24"/>
     <Setter Property="Cursor" Value="Help"/>
@@ -231,17 +238,51 @@
       <Setter.Value>
         <ControlTemplate TargetType="Button">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" CornerRadius="{StaticResource RadiusSwitch}" Background="Transparent"
                     BorderBrush="{DynamicResource TrackBrush}" BorderThickness="1.5">
               <TextBlock x:Name="Mark" Text="i" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource MutedBrush}"
                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusSwitch}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
               <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBrush}"/>
               <Setter TargetName="Mark" Property="Foreground" Value="{DynamicResource TextBrush}"/>
+            </Trigger>
+            <Trigger Property="IsKeyboardFocused" Value="True">
+              <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>
+            </Trigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <!-- Page switch: a row of these picks one view of a page. The chosen one is filled with the accent. -->
+  <Style x:Key="SegmentButton" TargetType="RadioButton">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+    <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
+    <Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Margin" Value="0,0,8,0"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid>
+            <Border x:Name="Root" RenderTransformOrigin="0.5,0.5" CornerRadius="{StaticResource RadiusControl}" Padding="18,9" Background="{DynamicResource SurfaceBrush}"
+                    BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1">
+              <TextBlock x:Name="Label" Text="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True">
+              <Setter TargetName="Root" Property="Background" Value="{DynamicResource HoverBrush}"/>
+            </Trigger>
+            <Trigger Property="IsChecked" Value="True">
+              <Setter TargetName="Root" Property="Background" Value="{DynamicResource PrimaryGradientBrush}"/>
+              <Setter TargetName="Root" Property="BorderBrush" Value="Transparent"/>
+              <Setter TargetName="Label" Property="Foreground" Value="{DynamicResource OnFillBrush}"/>
             </Trigger>
             <Trigger Property="IsKeyboardFocused" Value="True">
               <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource FocusRingBrush}"/>

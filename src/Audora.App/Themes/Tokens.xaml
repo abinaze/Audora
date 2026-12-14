@@ -17,4 +17,8 @@
   <!-- The switch is a rounded square, not a capsule -->
   <CornerRadius x:Key="RadiusSwitch">8</CornerRadius>
   <CornerRadius x:Key="RadiusKnob">5</CornerRadius>
+
+  <!-- The arrow on a dropdown turns over when it is open -->
+  <RotateTransform x:Key="ChevronFlip" Angle="180"/>
+
 </ResourceDictionary>

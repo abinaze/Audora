@@ -55,6 +55,10 @@ All notable changes are listed here. The format follows
 - A clean command in the command-line tool removes noise from the sound of a recording or a video, for example a screen recording, and writes a new WAV file with the same timing. See docs/CLEAN-RECORDING.md
 
 ### Changed
+- Bluetooth and Saved devices are dropdowns on the Devices page, and the advanced equalizer is a dropdown that names what each pitch range does
+- Settings is one aligned column of grouped cards, and the Microphone page has two views: Your microphone and Other apps
+- The Sound page fits a full-height window, and every page uses the same title, group, row and caption text styles
+- Keyboard focus rings sit inside the control, with no dotted Windows box, and slider rings are rounded rectangles instead of ovals
 - Clearer, shorter wording across the app
 - The log records level checks only when something changes, and once every five minutes otherwise
 - Dependabot leaves major versions of System packages alone and groups the rest

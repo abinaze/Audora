@@ -65,17 +65,24 @@ white text 4.5 to 1 or better on every filled button.
 ## Type
 
 **12** caption, **14** body, **16** lead, **28** title, and **20** for icons. Semibold for emphasis, never bold or italic.
-Use the styles `TitleText`, `LeadText`, `SubtitleText` and `CaptionText` from `Themes/Typography.xaml`.
+Use the styles from `Themes/Typography.xaml`: `TitleText` for the page title, `SubtitleText` for the line under it, `GroupLabel` above a group of cards,
+`LeadText` for a card heading, `RowTitle` for the name of a row, `CaptionText` for its explanation and `ValueText` for a value on the right.
 
 ## Shape
 
 Seven corner radii in `Themes/Tokens.xaml`: **3** tracks, **12** fields, **16** tiles, **24** cards, **100** round ends, **8** switches and **5** switch knobs.
-Buttons, chips, switches and the search box are pills.
+Buttons, chips, switches and the search box are rounded rectangles, never ovals.
 
 ## Controls
 
 `PrimaryButton` is the one main action on a screen. `AudoraButton` is the quiet glass button, `GhostButton` sits inside a glass bar,
-`DangerButton` removes things. Switches, sliders and chips follow the same round, white-knob style, and every control shows a ring when reached by keyboard.
+`DangerButton` removes things. Switches, sliders and chips follow the same round, white-knob style. Every control shows a ring inside its edge when reached by keyboard, and never the dotted Windows box.
+`SegmentButton` switches between two views of one page. `AudoraExpander` is a card that opens and closes; use it for the parts most people leave alone, such as Bluetooth and the advanced equalizer.
+
+## Page layout
+
+Every page has the same order: `TitleText`, one `SubtitleText` line, then groups. A group is a `GroupLabel` above one glass card. Rows inside a card have a `RowTitle`,
+an optional `CaptionText`, the control on the right, and a `RowDivider` between rows. Pages that hold settings are one column, at most 920 wide. A page should fit a full-height window without scrolling.
 
 ## Style files
 
@@ -85,4 +92,4 @@ Buttons, chips, switches and the search box are pills.
 ## Still to do
 
 Motion (a switch knob that slides, a fade on hover), real window blur on Windows 11, a shorter microphone page introduction,
-the Sound, Microphone and Health pages laid out with the same large-title header, and a spacing scale.
+and a spacing scale.

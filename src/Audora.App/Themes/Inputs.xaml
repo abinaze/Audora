@@ -39,6 +39,7 @@
   </Style>
 
   <Style x:Key="AudoraSlider" TargetType="Slider">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="IsMoveToPointEnabled" Value="True"/>
     <Setter Property="Minimum" Value="0"/>
     <Setter Property="Maximum" Value="100"/>
@@ -46,7 +47,6 @@
       <Setter.Value>
         <ControlTemplate TargetType="Slider">
           <Grid Height="28" Background="Transparent">
-            <Border x:Name="Ring" Margin="-3,0" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border Height="6" CornerRadius="{StaticResource RadiusTrack}" Background="{DynamicResource TrackBrush}" VerticalAlignment="Center"/>
             <Track x:Name="PART_Track">
               <Track.DecreaseRepeatButton>
@@ -59,6 +59,7 @@
                 <Thumb Style="{StaticResource SliderKnob}"/>
               </Track.Thumb>
             </Track>
+            <Border x:Name="Ring" Margin="-8,0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsKeyboardFocused" Value="True">
@@ -75,13 +76,13 @@
 
   <!-- Vertical slider for the equalizer -->
   <Style x:Key="VerticalSlider" TargetType="Slider">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Orientation" Value="Vertical"/>
     <Setter Property="IsMoveToPointEnabled" Value="True"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="Slider">
           <Grid Width="28" Background="Transparent">
-            <Border x:Name="Ring" Margin="0,-3" CornerRadius="{StaticResource RadiusPill}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border Width="6" CornerRadius="{StaticResource RadiusTrack}" Background="{DynamicResource TrackBrush}" HorizontalAlignment="Center"/>
             <Track x:Name="PART_Track" Orientation="Vertical">
               <Track.DecreaseRepeatButton>
@@ -94,6 +95,7 @@
                 <Thumb Style="{StaticResource SliderKnob}"/>
               </Track.Thumb>
             </Track>
+            <Border x:Name="Ring" Margin="-8,-4" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsKeyboardFocused" Value="True">
@@ -110,17 +112,18 @@
 
   <!-- On/off switch in the style of a phone: a wide pill with a round white knob -->
   <Style x:Key="AudoraSwitch" TargetType="ToggleButton">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template">
       <Setter.Value>
         <ControlTemplate TargetType="ToggleButton">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Track" Width="50" Height="30" CornerRadius="{StaticResource RadiusSwitch}" Background="Transparent"
                     BorderBrush="{DynamicResource TrackBrush}" BorderThickness="2">
               <Border x:Name="Knob" Width="14" Height="14" CornerRadius="{StaticResource RadiusKnob}" Background="{DynamicResource TrackBrush}"
                       HorizontalAlignment="Left" Margin="6,0,0,0"/>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusSwitch}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="IsMouseOver" Value="True">
@@ -161,6 +164,7 @@
 
   <!-- Search box (with a magnifier) and plain text field, both pill shaped. The hint disappears as soon as you click in. -->
   <Style x:Key="SearchBox" TargetType="TextBox">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
     <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}"/>
@@ -169,7 +173,6 @@
       <Setter.Value>
         <ControlTemplate TargetType="TextBox">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1" CornerRadius="{StaticResource RadiusControl}">
               <Grid>
@@ -185,6 +188,7 @@
                            Visibility="Collapsed" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
               </Grid>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="Text" Value="">
@@ -201,6 +205,7 @@
   </Style>
 
   <Style x:Key="TextField" TargetType="TextBox">
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Foreground" Value="{DynamicResource TextBrush}"/>
     <Setter Property="CaretBrush" Value="{DynamicResource TextBrush}"/>
     <Setter Property="SelectionBrush" Value="{DynamicResource AccentBrush}"/>
@@ -209,7 +214,6 @@
       <Setter.Value>
         <ControlTemplate TargetType="TextBox">
           <Grid>
-            <Border x:Name="Ring" Margin="-3" CornerRadius="{StaticResource RadiusTile}" BorderThickness="2" BorderBrush="Transparent"/>
             <Border x:Name="Root" Background="{DynamicResource SurfaceBrush}" BorderBrush="{DynamicResource BorderBrush}"
                     BorderThickness="1" CornerRadius="{StaticResource RadiusControl}">
               <Grid>
@@ -219,6 +223,7 @@
                            Visibility="Collapsed" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
               </Grid>
             </Border>
+            <Border x:Name="Ring" Margin="0" CornerRadius="{StaticResource RadiusControl}" BorderThickness="2" BorderBrush="Transparent" IsHitTestVisible="False"/>
           </Grid>
           <ControlTemplate.Triggers>
             <Trigger Property="Text" Value="">

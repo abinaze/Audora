@@ -14,201 +14,222 @@
   </UserControl.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel MaxWidth="1100" HorizontalAlignment="Left">
-      <StackPanel Orientation="Horizontal"><TextBlock Text="Microphone" FontSize="28" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="A test lasts up to 15 seconds. Your voice stays in memory only and is never saved or sent."/></StackPanel>
-      <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
-                 Text="Try noise removal, then play back the test before and after cleaning."/>
-
-      <TextBlock Text="Microphone" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
-      <ItemsControl ItemsSource="{Binding Microphones}" ItemTemplate="{StaticResource MicrophoneChoiceTemplate}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <WrapPanel/>
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-      </ItemsControl>
-      <TextBlock Text="No microphone is connected." Foreground="{DynamicResource MutedBrush}" Margin="0,4,0,0"
-                 Visibility="{Binding HasNoMicrophones, Converter={StaticResource BoolToVis}}"/>
-      <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-        <Button Content="Refresh list" Style="{StaticResource AudoraButton}" Command="{Binding RefreshCommand}"
-                ToolTip="Look for microphones again. The list also updates by itself when you plug one in."/>
-        <Button Content="Windows sound settings" Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
-                Command="{Binding OpenSoundSettingsCommand}"
-                ToolTip="Opens Windows settings, where you can turn a microphone on."/>
+    <StackPanel MaxWidth="920" HorizontalAlignment="Left" Margin="0,0,0,16">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Microphone" Style="{StaticResource TitleText}"/>
+        <Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="A test lasts up to 15 seconds. Your voice stays in memory only and is never saved or sent."/>
       </StackPanel>
-      <TextBlock Text="{Binding UnavailableText}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"
-                 Foreground="{DynamicResource MutedBrush}"
-                 Visibility="{Binding HasUnavailable, Converter={StaticResource BoolToVis}}"/>
-      <TextBlock Text="{Binding SelectedText}" FontSize="12" Margin="0,8,0,14" Foreground="{DynamicResource MutedBrush}"/>
+      <TextBlock Style="{StaticResource SubtitleText}" Margin="0,4,0,16"
+                 Text="Clean your voice, test it, and send it to other apps."/>
 
-      <Grid>
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="*"/>
-          <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-        <StackPanel Margin="0,0,7,0">
-      <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-        <StackPanel>
-          <Grid>
+      <StackPanel Orientation="Horizontal" Margin="0,0,0,18">
+        <RadioButton x:Name="PageMine" Style="{StaticResource SegmentButton}" Content="Your microphone" GroupName="MicrophonePages" IsChecked="True"/>
+        <RadioButton x:Name="PageApps" Style="{StaticResource SegmentButton}" Content="Other apps" GroupName="MicrophonePages"/>
+      </StackPanel>
+
+      <!-- Page one: pick a microphone, clean it, test it -->
+      <StackPanel Visibility="{Binding IsChecked, ElementName=PageMine, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Microphone" Style="{StaticResource GroupLabel}"/>
+        <Border Style="{StaticResource Card}" Padding="22,16,22,12" Margin="0,0,0,18">
+          <StackPanel>
+            <ItemsControl ItemsSource="{Binding Microphones}" ItemTemplate="{StaticResource MicrophoneChoiceTemplate}">
+              <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                  <WrapPanel/>
+                </ItemsPanelTemplate>
+              </ItemsControl.ItemsPanel>
+            </ItemsControl>
+            <TextBlock Text="No microphone is connected." Style="{StaticResource ValueText}" Margin="0,0,0,8"
+                       Visibility="{Binding HasNoMicrophones, Converter={StaticResource BoolToVis}}"/>
+            <WrapPanel>
+              <Button Content="Refresh list" Style="{StaticResource AudoraButton}" Margin="0,0,8,8"
+                      Command="{Binding RefreshCommand}"
+                      ToolTip="Look for microphones again. The list also updates by itself when you plug one in."/>
+              <Button Content="Windows sound settings" Style="{StaticResource AudoraButton}" Margin="0,0,8,8"
+                      Command="{Binding OpenSoundSettingsCommand}"
+                      ToolTip="Opens Windows settings, where you can turn a microphone on."/>
+            </WrapPanel>
+            <TextBlock Text="{Binding UnavailableText}" Style="{StaticResource CaptionText}" Margin="0,0,0,4"
+                       Visibility="{Binding HasUnavailable, Converter={StaticResource BoolToVis}}"/>
+          </StackPanel>
+        </Border>
+
+        <TextBlock Text="Noise removal" Style="{StaticResource GroupLabel}"/>
+        <Border Style="{StaticResource Card}" Padding="22,2" Margin="0,0,0,18">
+          <StackPanel>
+          <Grid Margin="0,14">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="Noise removal" FontWeight="SemiBold"/>
-              <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                         Text="Removes fans and hum from your voice. It dulls music, so use it for talking."/>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+              <TextBlock Text="Noise removal" Style="{StaticResource RowTitle}"/>
+              <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0" Text="Removes fans and hum from your voice. It dulls music, so use it for talking."/>
             </StackPanel>
             <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
-                          IsChecked="{Binding NoiseRemoval, Mode=TwoWay}" IsEnabled="{Binding HasSelection}"
-                          AutomationProperties.Name="Noise removal"/>
+                          IsChecked="{Binding NoiseRemoval, Mode=TwoWay}" IsEnabled="{Binding HasSelection}" AutomationProperties.Name="Noise removal"/>
           </Grid>
-          <Grid Margin="0,10,0,0" Visibility="{Binding ShowNoiseOptions, Converter={StaticResource BoolToVis}}">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="80"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="70"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="Strength" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100"
-                    Value="{Binding NoiseStrength, Mode=TwoWay}" AutomationProperties.Name="Noise removal strength"/>
-            <TextBlock Grid.Column="2" Text="{Binding NoiseStrength, StringFormat={}{0:0}%}" HorizontalAlignment="Right"
-                       VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-          </Grid>
-          <StackPanel Margin="0,10,0,0" Visibility="{Binding ShowNoiseOptions, Converter={StaticResource BoolToVis}}">
-            <StackPanel Orientation="Horizontal" IsEnabled="{Binding CanChangeEngine}">
-              <TextBlock Text="Engine" Width="80" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-              <ItemsControl ItemsSource="{Binding EngineChoices}">
-                <ItemsControl.ItemsPanel>
-                  <ItemsPanelTemplate>
-                    <StackPanel Orientation="Horizontal"/>
-                  </ItemsPanelTemplate>
-                </ItemsControl.ItemsPanel>
-                <ItemsControl.ItemTemplate>
-                  <DataTemplate>
-                    <Button Content="{Binding Label}" Style="{StaticResource PresetChip}" ToolTip="{Binding ToolTip}"
-                            Command="{Binding DataContext.ChooseEngineCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
-                            CommandParameter="{Binding Key}"/>
-                  </DataTemplate>
-                </ItemsControl.ItemTemplate>
-              </ItemsControl>
+
+            <StackPanel Visibility="{Binding ShowNoiseOptions, Converter={StaticResource BoolToVis}}">
+              <Border Style="{StaticResource RowDivider}"/>
+              <Grid Margin="0,14">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="110"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="70"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Strength" Style="{StaticResource RowTitle}" VerticalAlignment="Center"/>
+                <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="16,0"
+                        Value="{Binding NoiseStrength, Mode=TwoWay}" AutomationProperties.Name="Noise removal strength"/>
+                <TextBlock Grid.Column="2" Text="{Binding NoiseStrength, StringFormat={}{0:0}%}" Style="{StaticResource ValueText}"
+                           HorizontalAlignment="Right" VerticalAlignment="Center"/>
+              </Grid>
+              <Border Style="{StaticResource RowDivider}"/>
+              <Grid Margin="0,14" IsEnabled="{Binding CanChangeEngine}">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="110"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Text="Engine" Style="{StaticResource RowTitle}" Margin="0,9,0,0"/>
+                <StackPanel Grid.Column="1">
+                  <ItemsControl ItemsSource="{Binding EngineChoices}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate>
+                        <WrapPanel/>
+                      </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate>
+                        <Button Content="{Binding Label}" Style="{StaticResource PresetChip}" ToolTip="{Binding ToolTip}"
+                                Command="{Binding DataContext.ChooseEngineCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                CommandParameter="{Binding Key}"/>
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <TextBlock Style="{StaticResource CaptionText}" Text="{Binding EngineText}"/>
+                </StackPanel>
+              </Grid>
             </StackPanel>
-            <TextBlock Margin="80,6,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                       Text="{Binding EngineText}"/>
           </StackPanel>
-        </StackPanel>
-      </Border>
+        </Border>
 
-      <Border Style="{StaticResource Card}" Margin="0,0,0,14">
-        <StackPanel>
-          <StackPanel Orientation="Horizontal">
-            <Button Content="{Binding TestButtonText}" Command="{Binding TestCommand}"
-                    Style="{StaticResource AudoraButton}" MinWidth="150" HorizontalAlignment="Left"/>
+        <TextBlock Text="Test" Style="{StaticResource GroupLabel}"/>
+        <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,0,0,8">
+          <StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Button Content="{Binding TestButtonText}" Command="{Binding TestCommand}"
+                      Style="{StaticResource AudoraButton}" MinWidth="150" VerticalAlignment="Center"/>
+              <TextBlock Grid.Column="1" Text="{Binding Status}" Style="{StaticResource RowTitle}" Margin="18,0,0,0"
+                         VerticalAlignment="Center"/>
+            </Grid>
+
+            <Grid Margin="0,18,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="70"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="Before cleaning" Style="{StaticResource ValueText}" VerticalAlignment="Center"/>
+              <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Height="10" BorderThickness="0"
+                           Value="{Binding InputBar, Mode=OneWay}" Foreground="{DynamicResource AccentTextBrush}"
+                           Background="{DynamicResource SurfaceAltBrush}" AutomationProperties.Name="Level before cleaning"/>
+              <TextBlock Grid.Column="2" Text="{Binding InputText}" Style="{StaticResource ValueText}"
+                         HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+            <Grid Margin="0,12,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="130"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="70"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock Text="After cleaning" Style="{StaticResource ValueText}" VerticalAlignment="Center"/>
+              <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Height="10" BorderThickness="0"
+                           Value="{Binding OutputBar, Mode=OneWay}" Foreground="{DynamicResource AccentTextBrush}"
+                           Background="{DynamicResource SurfaceAltBrush}" AutomationProperties.Name="Level after cleaning"/>
+              <TextBlock Grid.Column="2" Text="{Binding OutputText}" Style="{StaticResource ValueText}"
+                         HorizontalAlignment="Right" VerticalAlignment="Center"/>
+            </Grid>
+
+            <StackPanel Visibility="{Binding HasRecording, Converter={StaticResource BoolToVis}}">
+              <Border Style="{StaticResource RowDivider}" Margin="0,18,0,14"/>
+              <TextBlock Text="{Binding RecordingText}" Style="{StaticResource CaptionText}" Margin="0,0,0,12"/>
+              <WrapPanel>
+                <Button Content="{Binding PlayBeforeText}" Command="{Binding PlayBeforeCommand}"
+                        Style="{StaticResource AudoraButton}" MinWidth="170" Margin="0,0,8,0"
+                        ToolTip="Plays your voice as the microphone heard it, before noise removal."/>
+                <Button Content="{Binding PlayAfterText}" Command="{Binding PlayAfterCommand}"
+                        Style="{StaticResource AudoraButton}" MinWidth="170" Margin="0,0,8,0"
+                        ToolTip="Plays your voice after noise removal."/>
+                <Button Content="Delete" Command="{Binding DeleteRecordingCommand}"
+                        Style="{StaticResource AudoraButton}"
+                        ToolTip="Deletes the recording from memory."/>
+              </WrapPanel>
+            </StackPanel>
           </StackPanel>
-          <TextBlock Text="{Binding Status}" Margin="0,12,0,14" FontSize="14" TextWrapping="Wrap"/>
+        </Border>
+        <TextBlock Style="{StaticResource CaptionText}" Margin="8,0,0,0"
+                   Text="Only silence? The microphone may be muted in Windows or blocked in Privacy settings."/>
+      </StackPanel>
 
-          <Grid Margin="0,0,0,10">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="130"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="70"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="Before cleaning" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-            <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Height="10" BorderThickness="0"
-                         Value="{Binding InputBar, Mode=OneWay}" Foreground="{DynamicResource AccentTextBrush}"
-                         Background="{DynamicResource SurfaceAltBrush}" AutomationProperties.Name="Level before cleaning"/>
-            <TextBlock Grid.Column="2" Text="{Binding InputText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
-          </Grid>
-          <Grid>
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="130"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="70"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="After cleaning" VerticalAlignment="Center" Foreground="{DynamicResource MutedBrush}"/>
-            <ProgressBar Grid.Column="1" Minimum="0" Maximum="1" Height="10" BorderThickness="0"
-                         Value="{Binding OutputBar, Mode=OneWay}" Foreground="{DynamicResource AccentTextBrush}"
-                         Background="{DynamicResource SurfaceAltBrush}" AutomationProperties.Name="Level after cleaning"/>
-            <TextBlock Grid.Column="2" Text="{Binding OutputText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
-          </Grid>
-        </StackPanel>
-      </Border>
-
-      <Border Style="{StaticResource Card}" Margin="0,0,0,14" Visibility="{Binding HasRecording, Converter={StaticResource BoolToVis}}">
-        <StackPanel>
-          <TextBlock Text="Your last test" FontSize="14" FontWeight="SemiBold"/>
-          <TextBlock Text="{Binding RecordingText}" Margin="0,6,0,12" FontSize="12" TextWrapping="Wrap"
-                     Foreground="{DynamicResource MutedBrush}"/>
-          <StackPanel Orientation="Horizontal">
-            <Button Content="{Binding PlayBeforeText}" Command="{Binding PlayBeforeCommand}"
-                    Style="{StaticResource AudoraButton}" MinWidth="170"
-                    ToolTip="Plays your voice as the microphone heard it, before noise removal."/>
-            <Button Content="{Binding PlayAfterText}" Command="{Binding PlayAfterCommand}"
-                    Style="{StaticResource AudoraButton}" MinWidth="170" Margin="10,0,0,0"
-                    ToolTip="Plays your voice after noise removal."/>
-            <Button Content="Delete" Command="{Binding DeleteRecordingCommand}"
-                    Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
-                    ToolTip="Deletes the recording from memory."/>
-          </StackPanel>
-        </StackPanel>
-      </Border>
-
-        </StackPanel>
-        <StackPanel Grid.Column="1" Margin="7,0,0,0">
-      <Border Style="{StaticResource Card}" Margin="0,0,0,14" DataContext="{Binding Bridge}">
-        <StackPanel>
-          <Grid>
+      <!-- Page two: send the cleaned voice to other apps -->
+      <StackPanel Visibility="{Binding IsChecked, ElementName=PageApps, Converter={StaticResource BoolToVis}}">
+        <TextBlock Text="Cleaned microphone" Style="{StaticResource GroupLabel}"/>
+        <Border Style="{StaticResource Card}" Padding="22,2" DataContext="{Binding Bridge}">
+          <StackPanel>
+          <Grid Margin="0,14">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <StackPanel Orientation="Horizontal"><TextBlock Text="Cleaned microphone for other apps" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,0,0,0" VerticalAlignment="Center" Tag="Also turn off Voice Focus in Windows. If callers hear nothing, check that the microphone is not muted in Windows."/></StackPanel>
-              <TextBlock Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                         Text="Sends your cleaned voice to a virtual cable. Pick the cable's microphone in your app."/>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="Cleaned microphone for other apps" Style="{StaticResource RowTitle}" VerticalAlignment="Center"/>
+                <Button Style="{StaticResource InfoButton}" Margin="10,0,0,0" VerticalAlignment="Center" Tag="Also turn off Voice Focus in Windows. If callers hear nothing, check that the microphone is not muted in Windows."/>
+              </StackPanel>
+              <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0" Text="Sends your cleaned voice to a virtual cable. Pick the cable's microphone in your app."/>
             </StackPanel>
             <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
-                          IsChecked="{Binding Enabled, Mode=TwoWay}"
-                          AutomationProperties.Name="Cleaned microphone for other apps"/>
+                          IsChecked="{Binding Enabled, Mode=TwoWay}" AutomationProperties.Name="Cleaned microphone for other apps"/>
           </Grid>
-          <TextBlock Text="{Binding Text}" Margin="0,12,0,0" FontSize="14" TextWrapping="Wrap"/>
-          <TextBlock Text="{Binding MicrophoneText}" Margin="0,6,0,0" FontSize="12" TextWrapping="Wrap"
-                     Foreground="{DynamicResource MutedBrush}"/>
-          <Grid Margin="0,14,0,0">
+
+            <Border Style="{StaticResource RowDivider}"/>
+            <StackPanel Margin="0,14">
+              <TextBlock Text="{Binding Text}" Style="{StaticResource RowTitle}"/>
+              <TextBlock Text="{Binding MicrophoneText}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
+              <WrapPanel>
+                <Button Content="Use the selected microphone" Style="{StaticResource AudoraButton}" Margin="0,14,8,0"
+                        Command="{Binding UseSelectedCommand}"
+                        Visibility="{Binding CanUseSelected, Converter={StaticResource BoolToVis}}"
+                        ToolTip="Send the microphone picked on the first page to other apps instead."/>
+                <Button Content="Get VB-CABLE" Style="{StaticResource AudoraButton}" Margin="0,14,8,0"
+                        Command="{Binding GetCableCommand}"
+                        Visibility="{Binding CableMissing, Converter={StaticResource BoolToVis}}"
+                        ToolTip="Opens the VB-Audio page where the free VB-CABLE is downloaded."/>
+              </WrapPanel>
+            </StackPanel>
+            <Border Style="{StaticResource RowDivider}"/>
+          <Grid Margin="0,14">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="Auto"/>
             </Grid.ColumnDefinitions>
-            <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
-              <TextBlock Text="Make it my Windows default microphone" FontSize="14" FontWeight="SemiBold"/>
-              <TextBlock Text="{Binding DefaultText}" Margin="0,3,0,0" FontSize="12" TextWrapping="Wrap"
-                         Foreground="{DynamicResource MutedBrush}"/>
+            <StackPanel VerticalAlignment="Center" Margin="0,0,24,0">
+              <TextBlock Text="Make it my Windows default microphone" Style="{StaticResource RowTitle}"/>
+              <TextBlock Text="{Binding DefaultText}" Style="{StaticResource CaptionText}" Margin="0,2,0,0"/>
             </StackPanel>
             <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center"
-                          IsChecked="{Binding SetsDefault, Mode=TwoWay}"
-                          AutomationProperties.Name="Make the cleaned microphone my Windows default microphone"/>
+                          IsChecked="{Binding SetsDefault, Mode=TwoWay}" AutomationProperties.Name="Make the cleaned microphone my Windows default microphone"/>
           </Grid>
-          <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
-            <Button Content="Use the selected microphone" Style="{StaticResource AudoraButton}"
-                    Command="{Binding UseSelectedCommand}"
-                    Visibility="{Binding CanUseSelected, Converter={StaticResource BoolToVis}}"
-                    ToolTip="Send the microphone picked above to other apps instead."/>
-            <Button Content="Get VB-CABLE" Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
-                    Command="{Binding GetCableCommand}"
-                    Visibility="{Binding CableMissing, Converter={StaticResource BoolToVis}}"
-                    ToolTip="Opens the VB-Audio page where the free VB-CABLE is downloaded."/>
-          </StackPanel>
-          <TextBlock Margin="0,12,0,0" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"
-                     Text="Tip: turn off noise suppression in your call app, so your voice is not cleaned twice."/>
-        </StackPanel>
-      </Border>
 
-      <TextBlock TextWrapping="Wrap" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,24"
-                 Text="Only silence? The microphone may be muted in Windows or blocked in Privacy settings."/>
-        </StackPanel>
-      </Grid>
+          </StackPanel>
+        </Border>
+        <TextBlock Style="{StaticResource CaptionText}" Margin="8,12,0,0"
+                   Text="Tip: turn off noise suppression in your call app, so your voice is not cleaned twice."/>
+      </StackPanel>
     </StackPanel>
   </ScrollViewer>
 </UserControl>

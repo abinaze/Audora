@@ -31,6 +31,38 @@ public sealed class BandViewModel : ObservableObject
         }
     }
 
+    /// <summary>A short name for what this pitch range does, shown under the slider.</summary>
+    public string Role => Label switch
+    {
+        "31" => "Rumble",
+        "62" => "Deep bass",
+        "125" => "Bass",
+        "250" => "Warmth",
+        "500" => "Body",
+        "1k" => "Voice",
+        "2k" => "Clarity",
+        "4k" => "Presence",
+        "8k" => "Brightness",
+        "16k" => "Air",
+        _ => string.Empty,
+    };
+
+    /// <summary>What this pitch range does, shown when you hover the band.</summary>
+    public string Meaning => Label switch
+    {
+        "31" => "31 Hz, rumble: the lowest sounds you feel more than hear, such as explosions.",
+        "62" => "62 Hz, deep bass: the weight of kick drums and bass guitar. Too much sounds boomy.",
+        "125" => "125 Hz, bass: the fullness of bass notes and low voices. Too much sounds muddy.",
+        "250" => "250 Hz, warmth: the warmth of music. Too much sounds boxy, too little sounds thin.",
+        "500" => "500 Hz, body: the body of voices and instruments. Too much sounds hollow.",
+        "1k" => "1 kHz, voice: the core of the human voice. Too much sounds honky.",
+        "2k" => "2 kHz, clarity: how clear speech is, and the bite of guitars.",
+        "4k" => "4 kHz, presence: detail and nearness. Too much sounds harsh, too little sounds distant.",
+        "8k" => "8 kHz, brightness: crisp cymbals and the S sounds in speech. Too much sounds sharp.",
+        "16k" => "16 kHz, air: sparkle and openness. Many adults hear this range only faintly.",
+        _ => string.Empty,
+    };
+
     public string GainText => _gain.ToString("+0.#;-0.#;0");
 
     public void SetSilently(double gain)

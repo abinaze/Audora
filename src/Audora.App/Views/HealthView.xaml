@@ -69,9 +69,9 @@
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
     <StackPanel MaxWidth="1040" HorizontalAlignment="Left">
-      <TextBlock Text="Health" FontSize="28" FontWeight="SemiBold"/>
+      <TextBlock Text="Health" Style="{StaticResource TitleText}"/>
 
-      <ItemsControl ItemsSource="{Binding Pages}" ItemTemplate="{StaticResource PageChipTemplate}" Margin="0,10,0,6">
+      <ItemsControl ItemsSource="{Binding Pages}" ItemTemplate="{StaticResource PageChipTemplate}" Margin="0,14,0,10">
         <ItemsControl.ItemsPanel>
           <ItemsPanelTemplate>
             <WrapPanel/>
@@ -81,14 +81,13 @@
 
       <!-- Scan -->
       <StackPanel Visibility="{Binding IsScanPage, Converter={StaticResource BoolToVis}}">
-        <TextBlock Margin="0,0,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
+        <TextBlock Style="{StaticResource SubtitleText}" Margin="0,0,0,14"
                    Text="Checks audio services, outputs, microphones, drivers and settings. Read-only."/>
 
         <StackPanel Orientation="Horizontal" Margin="0,0,0,14">
           <Button Content="{Binding ButtonText}" Command="{Binding ScanCommand}"
                   Style="{StaticResource AudoraButton}" MinWidth="120" HorizontalAlignment="Left"/>
-          <TextBlock Text="{Binding Summary}" VerticalAlignment="Center" Margin="16,0,0,0" FontSize="14"
-                     Foreground="{DynamicResource MutedBrush}"/>
+          <TextBlock Text="{Binding Summary}" Style="{StaticResource ValueText}" VerticalAlignment="Center" Margin="16,0,0,0"/>
         </StackPanel>
 
         <Border Style="{StaticResource Card}" Margin="0,0,0,14"
@@ -126,10 +125,12 @@
       <!-- Sound Check -->
       <StackPanel Visibility="{Binding IsSoundCheckPage, Converter={StaticResource BoolToVis}}">
         <StackPanel DataContext="{Binding SoundCheck}">
-          <TextBlock Margin="0,0,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
+          <TextBlock Style="{StaticResource SubtitleText}" Margin="0,0,0,14"
                      Text="Play a short, quiet tone and listen. Stop ends it at once. Audora never changes your volume."/>
 
-          <TextBlock Text="Output device" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <Border Style="{StaticResource Card}" Padding="22,16,22,8" Margin="0,0,0,14">
+          <StackPanel>
+          <TextBlock Text="Output device" Style="{StaticResource GroupLabel}" Margin="0,0,0,8"/>
           <ItemsControl ItemsSource="{Binding Devices}" ItemTemplate="{StaticResource DeviceChoiceTemplate}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
@@ -163,6 +164,8 @@
             <Button Content="Stop" Command="{Binding StopCommand}"
                     Style="{StaticResource AudoraButton}" MinWidth="80"/>
           </StackPanel>
+          </StackPanel>
+          </Border>
 
           <TextBlock Text="{Binding Message}" TextWrapping="Wrap" FontSize="14" Margin="0,0,0,8"/>
           <Button Content="Play anyway" Command="{Binding PlayAnywayCommand}"

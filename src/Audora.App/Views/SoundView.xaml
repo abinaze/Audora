@@ -5,15 +5,15 @@
   <UserControl.Resources>
     <BooleanToVisibilityConverter x:Key="BoolToVis"/>
 
-    <!-- One equalizer band -->
+    <!-- One equalizer band: its gain, a slider, its pitch and what that pitch does. Hover for more. -->
     <DataTemplate x:Key="BandTemplate">
-      <StackPanel Width="56" HorizontalAlignment="Center">
-        <TextBlock Text="{Binding GainText}" FontSize="12" HorizontalAlignment="Center"
-                   Foreground="{DynamicResource MutedBrush}"/>
+      <StackPanel Width="84" HorizontalAlignment="Center" ToolTip="{Binding Meaning}" Background="Transparent">
+        <TextBlock Text="{Binding GainText}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
         <Slider Style="{StaticResource VerticalSlider}" Minimum="-12" Maximum="12" SmallChange="0.5" LargeChange="2"
-                TickFrequency="0.5" IsSnapToTickEnabled="True" Height="200" Margin="0,8" HorizontalAlignment="Center"
+                TickFrequency="0.5" IsSnapToTickEnabled="True" Height="170" Margin="0,10" HorizontalAlignment="Center"
                 Value="{Binding Gain, Mode=TwoWay}" AutomationProperties.Name="{Binding Label}"/>
-        <TextBlock Text="{Binding Label}" FontSize="12" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding Label}" Style="{StaticResource RowTitle}" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding Role}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center" TextAlignment="Center"/>
       </StackPanel>
     </DataTemplate>
 
@@ -33,187 +33,209 @@
   </UserControl.Resources>
 
   <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-    <StackPanel>
-      <StackPanel Orientation="Horizontal"><TextBlock Text="Sound" FontSize="28" FontWeight="SemiBold"/><Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="The Windows default device cannot be changed unless Full control is on in Settings."/></StackPanel>
-      <TextBlock Margin="0,6,0,14" TextWrapping="Wrap" FontSize="14" Foreground="{DynamicResource MutedBrush}"
+    <StackPanel Margin="0,0,0,16">
+      <StackPanel Orientation="Horizontal">
+        <TextBlock Text="Sound" Style="{StaticResource TitleText}"/>
+        <Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="The Windows default device cannot be changed unless Full control is on in Settings."/>
+      </StackPanel>
+      <TextBlock Style="{StaticResource SubtitleText}" Margin="0,4,0,16"
                  Text="Pick a profile, or let Smart choose. Changes apply to the devices Audora plays on."/>
 
-      <TextBlock Text="Edit sound for" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
-      <ItemsControl ItemsSource="{Binding Targets}" ItemTemplate="{StaticResource TargetTemplate}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <WrapPanel/>
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-      </ItemsControl>
-      <TextBlock Text="{Binding ScopeNote}" TextWrapping="Wrap" FontSize="12" Margin="0,0,0,14"
-                 Foreground="{DynamicResource MutedBrush}"/>
+      <!-- Where the sound goes, and which profile -->
+      <Border Style="{StaticResource Card}" Padding="22,16,22,8" Margin="0,0,0,14">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="130"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+          </Grid.RowDefinitions>
 
-      <TextBlock Text="Profiles" FontSize="12" Foreground="{DynamicResource MutedBrush}" Margin="0,0,0,8"/>
-      <ItemsControl ItemsSource="{Binding Presets}" ItemTemplate="{StaticResource PresetTemplate}">
-        <ItemsControl.ItemsPanel>
-          <ItemsPanelTemplate>
-            <WrapPanel/>
-          </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-      </ItemsControl>
-      <TextBlock TextWrapping="Wrap" FontSize="12" Margin="0,0,0,14" Foreground="{DynamicResource MutedBrush}">
-        <Run Text="Now using: "/><Run Text="{Binding Summary, Mode=OneWay}" FontWeight="SemiBold"
-                                        Foreground="{DynamicResource TextBrush}"/><Run Text="  -  "/><Run Text="{Binding ActiveDescription, Mode=OneWay}"/>
-      </TextBlock>
+          <TextBlock Text="Edit sound for" Style="{StaticResource RowTitle}" Margin="0,9,0,0"/>
+          <ItemsControl Grid.Column="1" ItemsSource="{Binding Targets}" ItemTemplate="{StaticResource TargetTemplate}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
 
-      <Grid Margin="0,0,0,14">
-        <Grid.ColumnDefinitions>
-          <ColumnDefinition Width="280"/>
-          <ColumnDefinition Width="Auto"/>
-          <ColumnDefinition Width="Auto"/>
-        </Grid.ColumnDefinitions>
-        <TextBox Style="{StaticResource TextField}" Tag="Name this sound, then press Save"
-                 Text="{Binding NewPresetName, UpdateSourceTrigger=PropertyChanged}"
-                 AutomationProperties.Name="Preset name"/>
-        <Button Grid.Column="1" Content="Save as my preset" Style="{StaticResource AudoraButton}" Margin="10,0,0,0"
-                Command="{Binding SavePresetCommand}"/>
-        <Button Grid.Column="2" Content="Delete this preset" Style="{StaticResource AudoraButton}" Margin="8,0,0,0"
-                Command="{Binding DeletePresetCommand}"
-                Visibility="{Binding CanDeletePreset, Converter={StaticResource BoolToVis}}"/>
-      </Grid>
+          <TextBlock Grid.Row="1" Text="Profile" Style="{StaticResource RowTitle}" Margin="0,9,0,0"/>
+          <ItemsControl Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Presets}" ItemTemplate="{StaticResource PresetTemplate}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <WrapPanel/>
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+          </ItemsControl>
+
+          <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,8">
+            <TextBlock Text="{Binding ScopeNote}" Style="{StaticResource CaptionText}"/>
+            <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
+              <Run Text="Now using: "/><Run Text="{Binding Summary, Mode=OneWay}" FontWeight="SemiBold"
+                                              Foreground="{DynamicResource TextBrush}"/><Run Text="  -  "/><Run Text="{Binding ActiveDescription, Mode=OneWay}"/>
+            </TextBlock>
+          </StackPanel>
+        </Grid>
+      </Border>
 
       <!-- Effects -->
-      <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="22,18">
+      <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,0,0,14">
         <StackPanel>
-          <TextBlock Text="{Binding TargetTitle}" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
-          <TextBlock Text="Effects" FontSize="16" FontWeight="SemiBold" Margin="0,2,0,14"/>
+          <TextBlock Text="{Binding TargetTitle}" Style="{StaticResource CaptionText}"/>
+          <TextBlock Text="Effects" Style="{StaticResource LeadText}" Margin="0,2,0,16"/>
 
           <Grid>
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="170"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="70"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="Bass" VerticalAlignment="Center"/>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="-10" Maximum="10" TickFrequency="0.5"
-                    IsSnapToTickEnabled="True" Margin="14,0" Value="{Binding Bass, Mode=TwoWay}" AutomationProperties.Name="Bass"/>
-            <TextBlock Grid.Column="2" Text="{Binding BassText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
-          </Grid>
-
-          <Grid Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="170"/>
-              <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="70"/>
-            </Grid.ColumnDefinitions>
-            <TextBlock Text="Treble" VerticalAlignment="Center"/>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="-10" Maximum="10" TickFrequency="0.5"
-                    IsSnapToTickEnabled="True" Margin="14,0" Value="{Binding Treble, Mode=TwoWay}" AutomationProperties.Name="Treble"/>
-            <TextBlock Grid.Column="2" Text="{Binding TrebleText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
-          </Grid>
-
-          <Grid Margin="0,12,0,0">
-            <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="170"/>
+              <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="Voice clarity"/>
-              <TextBlock Text="Clearer speech and dialogue" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Bass" Style="{StaticResource RowTitle}"/>
             </StackPanel>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
-                    Value="{Binding VoiceClarity, Mode=TwoWay}" AutomationProperties.Name="Voice clarity"/>
-            <TextBlock Grid.Column="2" Text="{Binding VoiceText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
+            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="-10" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" Value="{Binding Bass, Mode=TwoWay}" Margin="16,0"
+                    AutomationProperties.Name="Bass"/>
+            <TextBlock Grid.Column="2" Text="{Binding BassText}" Style="{StaticResource ValueText}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-
-          <Grid Margin="0,12,0,0">
+          <Grid Margin="0,14,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="170"/>
+              <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="Volume stabilizer"/>
-              <TextBlock Text="Evens out loud and quiet parts" FontSize="12" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Treble" Style="{StaticResource RowTitle}"/>
             </StackPanel>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
-                    Value="{Binding Stabilizer, Mode=TwoWay}" AutomationProperties.Name="Volume stabilizer"/>
-            <TextBlock Grid.Column="2" Text="{Binding StabilizerText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
+            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="-10" Maximum="10" TickFrequency="0.5" IsSnapToTickEnabled="True" Value="{Binding Treble, Mode=TwoWay}" Margin="16,0"
+                    AutomationProperties.Name="Treble"/>
+            <TextBlock Grid.Column="2" Text="{Binding TrebleText}" Style="{StaticResource ValueText}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-
-          <Grid Margin="0,12,0,0">
+          <Grid Margin="0,14,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="170"/>
+              <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
             <StackPanel VerticalAlignment="Center">
-              <TextBlock Text="Surround (3D)"/>
-              <TextBlock Text="Wider, more spread out, best on headphones" FontSize="12" TextWrapping="Wrap" Foreground="{DynamicResource MutedBrush}"/>
+              <TextBlock Text="Voice clarity" Style="{StaticResource RowTitle}"/>
+              <TextBlock Text="Clearer speech and dialogue" Style="{StaticResource CaptionText}"/>
             </StackPanel>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Margin="14,0"
-                    Value="{Binding Virtualizer, Mode=TwoWay}" AutomationProperties.Name="Surround"/>
-            <TextBlock Grid.Column="2" Text="{Binding VirtualizerText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
+            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Value="{Binding VoiceClarity, Mode=TwoWay}" Margin="16,0"
+                    AutomationProperties.Name="Voice clarity"/>
+            <TextBlock Grid.Column="2" Text="{Binding VoiceText}" Style="{StaticResource ValueText}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-
-          <Grid Margin="0,12,0,0">
+          <Grid Margin="0,14,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="170"/>
+              <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
-            <TextBlock Text="Stereo width" VerticalAlignment="Center"/>
-            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="200" Margin="14,0"
-                    Value="{Binding Width, Mode=TwoWay}" AutomationProperties.Name="Stereo width"/>
-            <TextBlock Grid.Column="2" Text="{Binding WidthText}" HorizontalAlignment="Right" VerticalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Volume stabilizer" Style="{StaticResource RowTitle}"/>
+              <TextBlock Text="Evens out loud and quiet parts" Style="{StaticResource CaptionText}"/>
+            </StackPanel>
+            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Value="{Binding Stabilizer, Mode=TwoWay}" Margin="16,0"
+                    AutomationProperties.Name="Volume stabilizer"/>
+            <TextBlock Grid.Column="2" Text="{Binding StabilizerText}" Style="{StaticResource ValueText}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          </Grid>
+          <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="70"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Surround (3D)" Style="{StaticResource RowTitle}"/>
+              <TextBlock Text="Wider and more spread out. Best on headphones." Style="{StaticResource CaptionText}"/>
+            </StackPanel>
+            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="100" Value="{Binding Virtualizer, Mode=TwoWay}" Margin="16,0"
+                    AutomationProperties.Name="Surround"/>
+            <TextBlock Grid.Column="2" Text="{Binding VirtualizerText}" Style="{StaticResource ValueText}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          </Grid>
+          <Grid Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="70"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel VerticalAlignment="Center">
+              <TextBlock Text="Stereo width" Style="{StaticResource RowTitle}"/>
+            </StackPanel>
+            <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="200" Value="{Binding Width, Mode=TwoWay}" Margin="16,0"
+                    AutomationProperties.Name="Stereo width"/>
+            <TextBlock Grid.Column="2" Text="{Binding WidthText}" Style="{StaticResource ValueText}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
 
-          <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
-            <Button Content="Back to Original" Style="{StaticResource AudoraButton}" Command="{Binding ResetCommand}"/>
-            <Button Content="Use the All devices sound" Style="{StaticResource AudoraButton}" Margin="8,0,0,0"
+          <Border Style="{StaticResource RowDivider}" Margin="0,18,0,16"/>
+
+          <WrapPanel>
+            <Button Content="Back to Original" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
+                    Command="{Binding ResetCommand}"/>
+            <Button Content="Use the All devices sound" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
                     Command="{Binding FollowAllCommand}"
                     Visibility="{Binding ShowFollowAll, Converter={StaticResource BoolToVis}}"/>
-          </StackPanel>
+            <TextBox Style="{StaticResource TextField}" Tag="Name this sound, then press Save" Width="260" Margin="16,0,8,0"
+                     Text="{Binding NewPresetName, UpdateSourceTrigger=PropertyChanged}"
+                     AutomationProperties.Name="Preset name"/>
+            <Button Content="Save as my preset" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
+                    Command="{Binding SavePresetCommand}"/>
+            <Button Content="Delete this preset" Style="{StaticResource AudoraButton}"
+                    Command="{Binding DeletePresetCommand}"
+                    Visibility="{Binding CanDeletePreset, Converter={StaticResource BoolToVis}}"/>
+          </WrapPanel>
         </StackPanel>
       </Border>
 
-      <!-- Advanced equalizer -->
-      <ToggleButton Style="{StaticResource ToggleChip}" HorizontalAlignment="Left" Margin="0,0,0,12"
-                    Content="Advanced equalizer" IsChecked="{Binding ShowAdvanced, Mode=TwoWay}"/>
-
-      <Border Style="{StaticResource Card}" Margin="0,0,0,16" Padding="22,18"
-              Visibility="{Binding ShowAdvanced, Converter={StaticResource BoolToVis}}">
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
-          </Grid.ColumnDefinitions>
-
-          <StackPanel Grid.Column="0" Width="72" Margin="0,0,10,0">
-            <TextBlock Text="{Binding PreampText}" FontSize="12" HorizontalAlignment="Center"
-                       Foreground="{DynamicResource MutedBrush}"/>
-            <Slider Style="{StaticResource VerticalSlider}" Minimum="-12" Maximum="12" SmallChange="0.5" LargeChange="2"
-                    TickFrequency="0.5" IsSnapToTickEnabled="True" Height="200" Margin="0,8" HorizontalAlignment="Center"
-                    Value="{Binding Preamp, Mode=TwoWay}" AutomationProperties.Name="Preamp"/>
-            <TextBlock Text="Preamp" FontSize="12" HorizontalAlignment="Center"/>
+      <!-- Advanced equalizer: a dropdown, closed until you want it -->
+      <Expander Style="{StaticResource AudoraExpander}" IsExpanded="{Binding ShowAdvanced, Mode=TwoWay}">
+        <Expander.Header>
+          <StackPanel>
+            <TextBlock Text="Advanced equalizer" Style="{StaticResource LeadText}"/>
+            <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0"
+                       Text="Ten pitch ranges, from deep bass to treble. Hover one to see what it does."/>
           </StackPanel>
+        </Expander.Header>
+        <StackPanel>
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
 
-          <StackPanel Grid.Column="1">
-            <ItemsControl ItemsSource="{Binding Bands}" ItemTemplate="{StaticResource BandTemplate}" HorizontalAlignment="Center">
+            <StackPanel Width="84">
+              <TextBlock Text="{Binding PreampText}" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
+              <Slider Style="{StaticResource VerticalSlider}" Minimum="-12" Maximum="12" SmallChange="0.5" LargeChange="2"
+                      TickFrequency="0.5" IsSnapToTickEnabled="True" Height="170" Margin="0,10" HorizontalAlignment="Center"
+                      Value="{Binding Preamp, Mode=TwoWay}" AutomationProperties.Name="Preamp"/>
+              <TextBlock Text="Preamp" Style="{StaticResource RowTitle}" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+              <TextBlock Text="Overall level" Style="{StaticResource CaptionText}" HorizontalAlignment="Center"/>
+            </StackPanel>
+
+            <Border Grid.Column="1" Width="1" Margin="12,20,12,0" Background="{DynamicResource BorderBrush}"/>
+
+            <ItemsControl Grid.Column="2" ItemsSource="{Binding Bands}" ItemTemplate="{StaticResource BandTemplate}">
               <ItemsControl.ItemsPanel>
                 <ItemsPanelTemplate>
                   <StackPanel Orientation="Horizontal"/>
                 </ItemsPanelTemplate>
               </ItemsControl.ItemsPanel>
             </ItemsControl>
-            <TextBlock Text="Frequency in Hz. Drag a band up to boost or down to cut, up to 12 dB."
-                       FontSize="12" HorizontalAlignment="Center" Margin="0,8,0,0" Foreground="{DynamicResource MutedBrush}"/>
-          </StackPanel>
-        </Grid>
-      </Border>
+          </Grid>
+          <TextBlock Style="{StaticResource CaptionText}" Margin="0,14,0,0"
+                     Text="Pitch is in Hz, low to high. Drag up to boost a band, down to cut it."/>
+        </StackPanel>
+      </Expander>
     </StackPanel>
   </ScrollViewer>
 </UserControl>
