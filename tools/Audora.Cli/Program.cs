@@ -40,6 +40,9 @@ internal static class Program
             case "calibrate":
                 return CalibrateCommand.Run(devices, args.Contains("--ok", StringComparer.OrdinalIgnoreCase));
 
+            case "fidelity":
+                return FidelityCommand.Run(devices, args.Skip(1).Where(a => !a.StartsWith("--")).ToArray(), args.Contains("--ok", StringComparer.OrdinalIgnoreCase));
+
             case "mic":
                 return MicCommand.Run(devices, args.Skip(1).Where(a => !a.StartsWith("--")).ToArray());
 
@@ -57,7 +60,7 @@ internal static class Program
                 return 0;
 
             default:
-                Console.WriteLine("Usage: Audora.Cli [list|watch|dump|mirror|probe|setdefault|run|scan|tone|calibrate|mic|lab|clean] [--all]");
+                Console.WriteLine("Usage: Audora.Cli [list|watch|dump|mirror|probe|setdefault|run|scan|tone|calibrate|fidelity|mic|lab|clean] [--all]");
                 return 1;
         }
     }

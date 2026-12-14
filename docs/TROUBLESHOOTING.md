@@ -14,6 +14,7 @@
 | Left and right play on both sides | [Mono audio](#left-and-right-play-on-both-sides) |
 | A device plays no sound | [Muted device](#a-device-plays-no-sound) |
 | Everything sounds wrong | [Start here](#my-sound-sounds-wrong-or-stopped) |
+| A device sounds worse through Audora | [Run the Quality check](#a-device-sounds-worse-through-audora) |
 
 ## My device is not in the list
 
@@ -68,6 +69,24 @@ Open **Health**, then **Scan now**. If it says "Windows Mono audio is on", turn 
 ## A device plays no sound
 
 Open **Health**, then **Scan now**. A muted device is listed with an **Unmute** button. Sound Check also refuses to play on a muted device and says so.
+
+## A device sounds worse through Audora
+
+The Quality check compares what Windows plays with the copy Audora sends to a device. It shows if Audora changes the sound. It needs the source code, because it is a command-line tool.
+
+1. **Close Audora.** Pause any other sound.
+2. **Lower the Windows volume** of the default output and of the device to 50% or less. The check plays quiet noise for 12 seconds.
+3. **Run it.** In Git Bash, in the Audora folder: `dotnet run -c Release --project tools/Audora.Cli -- fidelity "part of the device name"`.
+4. **Read the verdict.** It checks loudness, tone, gaps and timing.
+
+| The check says | What it means |
+|---|---|
+| Audora passes the sound on cleanly | The difference comes after Windows: the device, its driver, Windows enhancements or Bluetooth. |
+| Loudness differs | The device volume in Audora or the Master volume is not at 100%. This is the most common cause. |
+| A pitch range is quieter | Sound settings or the equalizer change the tone, or the device loses that range. |
+| Gaps or timing change | The device clock and the source clock differ, which causes crackles. |
+
+The check cannot hear what happens after Windows, so it cannot judge the Bluetooth link or the speaker.
 
 ## My sound sounds wrong or stopped
 
