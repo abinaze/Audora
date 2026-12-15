@@ -4,12 +4,31 @@ labels: ["bug"]
 body:
   - type: markdown
     attributes:
-      value: Thank you for reporting this. The more detail you give, the faster we can fix it.
+      value: |
+        Thank you for reporting this. The more detail you give, the faster we can fix it.
+        Check [Troubleshooting](https://github.com/abinaze/Audora/blob/main/docs/TROUBLESHOOTING.md) first. It covers the most common problems.
   - type: textarea
     id: what-happened
     attributes:
       label: What happened?
       description: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where did it happen?
+      options:
+        - Devices
+        - Groups
+        - Sound
+        - Microphone
+        - Health
+        - Settings
+        - Installer or update
+        - Website
+        - Documents
+        - Something else
     validations:
       required: true
   - type: textarea
@@ -18,7 +37,7 @@ body:
       label: Steps to reproduce
       placeholder: |
         1. Start music
-        2. Run Audora with two devices
+        2. Turn Audora on and switch on two devices
         3. Turn one device off
     validations:
       required: false
@@ -26,7 +45,7 @@ body:
     id: version
     attributes:
       label: Audora version
-      placeholder: "For example 0.1.0, or the commit you built"
+      placeholder: "Settings, About shows it. For example 0.1.0, or the commit you built"
     validations:
       required: true
   - type: input
@@ -40,14 +59,23 @@ body:
     id: devices
     attributes:
       label: Audio devices involved
-      description: Name and type of each (Bluetooth, USB, HDMI, 3.5 mm). Running `dotnet run --project tools/Audora.Cli -- list` and pasting the result is perfect.
+      description: Name and type of each (Bluetooth, USB, HDMI, 3.5 mm). Running `dotnet run -c Release --project tools/Audora.Cli -- list` and pasting the result is perfect.
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
       label: Messages or logs
-      description: Anything Audora printed, such as error codes.
+      description: Anything Audora printed, or the end of the log. In Git Bash, `tail -n 25 "$LOCALAPPDATA/Audora/logs/audora.log"` shows it.
       render: shell
     validations:
       required: false
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send
+      options:
+        - label: I looked for an existing issue about this
+          required: true
+        - label: I removed anything private, such as names of devices I do not want to share, from what I pasted
+          required: true

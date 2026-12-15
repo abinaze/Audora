@@ -171,12 +171,21 @@ public sealed partial class MainViewModel
         item.IsBusy = false;
         await RefreshBluetoothAsync();
 
+        // Some headsets need longer than the first wait. Look again for a few seconds before saying it failed.
+        for (var attempt = 0; connect && !item.IsConnected && result != BluetoothResult.NotFound && attempt < 3 && !_disposed; attempt++)
+        {
+            BluetoothMessage = $"Still connecting {item.Name}...";
+            await Task.Delay(1500);
+            await RefreshBluetoothAsync();
+        }
+
         BluetoothMessage = result switch
         {
             BluetoothResult.Done when connect && item.IsConnected => $"{item.Name} is connected. It shows up in the device list above.",
             BluetoothResult.Done when connect => $"Connection requested for {item.Name}. If it does not appear shortly, check that it is on and near the PC.",
             BluetoothResult.Done => $"{item.Name} was disconnected.",
             BluetoothResult.NotFound => $"{item.Name} is not paired in Windows. Pair it again in Bluetooth settings.",
+            BluetoothResult.Failed when connect && item.IsConnected => $"{item.Name} is connected. It shows up in the device list above.",
             _ => $"Windows could not {(connect ? "connect" : "disconnect")} {item.Name}. Make sure it is switched on, close to the PC and not connected to a phone."
         };
     }
