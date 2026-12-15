@@ -6,8 +6,8 @@ keep the style files in step with this page.
 ## Look
 
 Audora is made of glass. A deep blue backdrop carries two soft glows, purple at the top left and blue at the bottom right.
-Cards, the sidebar and the bars are see-through white laid over it, with a light edge on top, like the glass in iOS and iPadOS.
-Round shapes, large titles, one main action per screen. The light theme is the same glass over a pale backdrop.
+In the dark theme, cards, the sidebar and the bars are dark blue glass, a little lighter than the window, with a light edge on top. The white text is slightly dimmed, which is easier on tired eyes.
+Round shapes, large titles, one main action per screen. The light theme is see-through white over a pale backdrop.
 
 ## Principles
 

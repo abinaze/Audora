@@ -21,14 +21,14 @@
   <!-- Glass: white laid over the backdrop -->
   <SolidColorBrush x:Key="BgBrush" Color="#0A1022"/>
   <SolidColorBrush x:Key="CaptionBrush" Color="#0E1736"/>
-  <SolidColorBrush x:Key="SurfaceBrush" Color="#1AFFFFFF"/>
-  <SolidColorBrush x:Key="SurfaceAltBrush" Color="#26FFFFFF"/>
-  <SolidColorBrush x:Key="HoverBrush" Color="#33FFFFFF"/>
-  <SolidColorBrush x:Key="PressedBrush" Color="#40FFFFFF"/>
+  <SolidColorBrush x:Key="SurfaceBrush" Color="#73101A3A"/>
+  <SolidColorBrush x:Key="SurfaceAltBrush" Color="#99101A3A"/>
+  <SolidColorBrush x:Key="HoverBrush" Color="#1AFFFFFF"/>
+  <SolidColorBrush x:Key="PressedBrush" Color="#29FFFFFF"/>
   <SolidColorBrush x:Key="PopupBrush" Color="#1B2440"/>
   <SolidColorBrush x:Key="BorderBrush" Color="#2EFFFFFF"/>
 
-  <SolidColorBrush x:Key="TextBrush" Color="#F5F7FF"/>
+  <SolidColorBrush x:Key="TextBrush" Color="#E3E8F6"/>
   <SolidColorBrush x:Key="MutedBrush" Color="#B0BCD8"/>
   <SolidColorBrush x:Key="AccentBrush" Color="#7E33F5"/>
   <SolidColorBrush x:Key="AccentBlueBrush" Color="#1676FC"/>
