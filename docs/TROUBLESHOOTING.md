@@ -15,6 +15,7 @@
 | A device plays no sound | [Muted device](#a-device-plays-no-sound) |
 | Everything sounds wrong | [Start here](#my-sound-sounds-wrong-or-stopped) |
 | A device sounds worse through Audora | [Run the Quality check](#a-device-sounds-worse-through-audora) |
+| A Bluetooth headset sounds thin or mono | [Check the call profile](#a-bluetooth-headset-sounds-thin-or-mono) |
 
 ## My device is not in the list
 
@@ -69,6 +70,18 @@ Open **Health**, then **Scan now**. If it says "Windows Mono audio is on", turn 
 ## A device plays no sound
 
 Open **Health**, then **Scan now**. A muted device is listed with an **Unmute** button. Sound Check also refuses to play on a muted device and says so.
+
+## A Bluetooth headset sounds thin or mono
+
+A Bluetooth headset has two ways to play. The stereo profile is for music and videos. The call profile, named **Hands-Free**, is for calls: it is mono and sounds thin. Windows uses the call profile while any app uses the headset microphone, and some headsets offer only the call profile when they connect badly.
+
+1. **Look at the Windows output list.** Open Settings, System, Sound, and look at the outputs. If you see only an entry named **Headset (your headset Hands-Free)**, Windows is using the call profile. If a **Headphones** or **Stereo** entry for the same headset is listed, choose that one.
+2. **Close apps that use the headset microphone.** That means call apps, browser tabs that show a microphone icon, and voice recorders. Windows usually switches back to stereo a few seconds later.
+3. **Do not pick the headset microphone in Audora** on the Microphone page unless you need it. Using it keeps the call profile on.
+4. **Connect it again.** Switch the headset off and on, or remove it and add it again in Settings, Bluetooth and devices.
+5. **Run a scan.** Health, Scan now says when a headset offers only the call profile, or when the call profile is the default.
+
+Audora cannot switch the profile for you, and Windows has no setting for it.
 
 ## A device sounds worse through Audora
 

@@ -7,6 +7,7 @@ All notable changes are listed here. The format follows
 ## [Unreleased]
 
 ### Added
+- The scan tells you when a Bluetooth headset offers only its low-quality call profile, or is the Windows default in call mode
 - Quality check (command line, `fidelity`): plays quiet noise, lets Audora copy it to a device and reports loudness, tone, gaps and timing differences in plain words
 - Audora engine on/off switch (starts off by default), Restore Windows audio, and a safer start with Windows that refuses development builds
 - Read-only audio scan (Health page and command line): checks the Windows audio services, sound outputs, microphones, driver status and sound format, and changes nothing

@@ -6,7 +6,7 @@
 
 | Tool | What it does | Changes anything? |
 | --- | --- | --- |
-| Scan | Checks Windows audio services, outputs, microphones, drivers, sound format, enhancements and Windows Mono audio | No. It also works while Audora is off |
+| Scan | Checks Windows audio services, outputs, microphones, drivers, sound format, enhancements and Windows Mono audio, and a Bluetooth headset that offers only its call profile | No. It also works while Audora is off |
 | Sound Check | Plays a short, quiet tone on one device and reports what Windows measured | No. It never changes the volume |
 | Fix | Unmutes one device, or opens the Windows Mono audio page | Only after you approve, one device at a time |
 | Quality check | A command-line test of whether Audora passes sound to a device unchanged | No |
