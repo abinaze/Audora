@@ -44,6 +44,13 @@ internal static class FidelityCommand
             return 1;
         }
 
+        if (source.Name.Contains(args[0], StringComparison.OrdinalIgnoreCase))
+        {
+            Console.WriteLine($"{source.Name} is the Windows default, so Windows plays it directly and Audora does not touch it.");
+            Console.WriteLine("Make another device the default first, then check this one. For example: Audora.Cli setdefault \"Speakers\"");
+            return 1;
+        }
+
         var matches = active.Where(d => !d.IsDefault && d.Name.Contains(args[0], StringComparison.OrdinalIgnoreCase)).ToList();
         if (matches.Count != 1)
         {
