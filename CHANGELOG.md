@@ -57,6 +57,7 @@ All notable changes are listed here. The format follows
 - A clean command in the command-line tool removes noise from the sound of a recording or a video, for example a screen recording, and writes a new WAV file with the same timing. See docs/CLEAN-RECORDING.md
 
 ### Changed
+- The volume value on a device card no longer hides the word "boost", and the Sound and Settings pages fit a full-height window
 - Connecting a Bluetooth device waits a few seconds longer, so a headset that connects late no longer shows "could not connect"
 - New Code of Conduct, bug report form, pull request template and website guide
 - The dark theme uses dark blue glass, a little lighter than the window, and slightly dimmed white text, which is easier on the eyes

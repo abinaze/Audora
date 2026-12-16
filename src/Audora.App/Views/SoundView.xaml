@@ -54,7 +54,7 @@
             <RowDefinition Height="Auto"/>
           </Grid.RowDefinitions>
 
-          <TextBlock Text="Edit sound for" Style="{StaticResource RowTitle}" Margin="0,9,0,0"/>
+          <TextBlock Text="Edit sound for" Style="{StaticResource RowTitle}" Margin="0,9,0,0" ToolTip="{Binding ScopeNote}" Background="Transparent"/>
           <ItemsControl Grid.Column="1" ItemsSource="{Binding Targets}" ItemTemplate="{StaticResource TargetTemplate}">
             <ItemsControl.ItemsPanel>
               <ItemsPanelTemplate>
@@ -73,7 +73,6 @@
           </ItemsControl>
 
           <StackPanel Grid.Row="2" Grid.Column="1" Margin="0,0,0,8">
-            <TextBlock Text="{Binding ScopeNote}" Style="{StaticResource CaptionText}"/>
             <TextBlock Style="{StaticResource CaptionText}" Margin="0,2,0,0">
               <Run Text="Now using: "/><Run Text="{Binding Summary, Mode=OneWay}" FontWeight="SemiBold"
                                               Foreground="{DynamicResource TextBrush}"/><Run Text="  -  "/><Run Text="{Binding ActiveDescription, Mode=OneWay}"/>
@@ -83,10 +82,12 @@
       </Border>
 
       <!-- Effects -->
-      <Border Style="{StaticResource Card}" Padding="22,18" Margin="0,0,0,14">
+      <Border Style="{StaticResource Card}" Padding="22,16" Margin="0,0,0,12">
         <StackPanel>
-          <TextBlock Text="{Binding TargetTitle}" Style="{StaticResource CaptionText}"/>
-          <TextBlock Text="Effects" Style="{StaticResource LeadText}" Margin="0,2,0,16"/>
+          <Grid Margin="0,0,0,12">
+            <TextBlock Text="Effects" Style="{StaticResource LeadText}"/>
+            <TextBlock Text="{Binding TargetTitle}" Style="{StaticResource CaptionText}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+          </Grid>
 
           <Grid>
             <Grid.ColumnDefinitions>
@@ -102,7 +103,7 @@
             <TextBlock Grid.Column="2" Text="{Binding BassText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,14,0,0">
+          <Grid Margin="0,9,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
@@ -116,7 +117,7 @@
             <TextBlock Grid.Column="2" Text="{Binding TrebleText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,14,0,0">
+          <Grid Margin="0,9,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
@@ -131,7 +132,7 @@
             <TextBlock Grid.Column="2" Text="{Binding VoiceText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,14,0,0">
+          <Grid Margin="0,9,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
@@ -146,7 +147,7 @@
             <TextBlock Grid.Column="2" Text="{Binding StabilizerText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,14,0,0">
+          <Grid Margin="0,9,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
@@ -161,7 +162,7 @@
             <TextBlock Grid.Column="2" Text="{Binding VirtualizerText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,14,0,0">
+          <Grid Margin="0,9,0,0">
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="220"/>
               <ColumnDefinition Width="*"/>
@@ -176,20 +177,20 @@
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
 
-          <Border Style="{StaticResource RowDivider}" Margin="0,18,0,16"/>
+          <Border Style="{StaticResource RowDivider}" Margin="0,14,0,12"/>
 
           <WrapPanel>
-            <Button Content="Back to Original" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
+            <Button Content="Back to Original" Style="{StaticResource AudoraButton}" VerticalAlignment="Center" Margin="0,0,8,0"
                     Command="{Binding ResetCommand}"/>
-            <Button Content="Use the All devices sound" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
+            <Button Content="Use the All devices sound" Style="{StaticResource AudoraButton}" VerticalAlignment="Center" Margin="0,0,8,0"
                     Command="{Binding FollowAllCommand}"
                     Visibility="{Binding ShowFollowAll, Converter={StaticResource BoolToVis}}"/>
-            <TextBox Style="{StaticResource TextField}" Tag="Name this sound, then press Save" Width="260" Margin="16,0,8,0"
+            <TextBox Style="{StaticResource TextField}" Tag="Name this sound, then press Save" Width="260" Height="44" VerticalAlignment="Center" Margin="16,0,8,0"
                      Text="{Binding NewPresetName, UpdateSourceTrigger=PropertyChanged}"
                      AutomationProperties.Name="Preset name"/>
-            <Button Content="Save as my preset" Style="{StaticResource AudoraButton}" Margin="0,0,8,0"
+            <Button Content="Save as my preset" Style="{StaticResource AudoraButton}" VerticalAlignment="Center" Margin="0,0,8,0"
                     Command="{Binding SavePresetCommand}"/>
-            <Button Content="Delete this preset" Style="{StaticResource AudoraButton}"
+            <Button Content="Delete this preset" Style="{StaticResource AudoraButton}" VerticalAlignment="Center"
                     Command="{Binding DeletePresetCommand}"
                     Visibility="{Binding CanDeletePreset, Converter={StaticResource BoolToVis}}"/>
           </WrapPanel>

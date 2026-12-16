@@ -51,7 +51,7 @@
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
               <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="56"/>
+              <ColumnDefinition Width="104"/>
             </Grid.ColumnDefinitions>
             <ToggleButton Content="Mute" Style="{StaticResource ToggleChip}" IsChecked="{Binding IsMuted, Mode=TwoWay}"/>
             <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Margin="16,0" Minimum="0" Maximum="200"
@@ -204,7 +204,7 @@
             <Grid.ColumnDefinitions>
               <ColumnDefinition Width="Auto"/>
               <ColumnDefinition Width="*"/>
-              <ColumnDefinition Width="80"/>
+              <ColumnDefinition Width="104"/>
             </Grid.ColumnDefinitions>
             <ToggleButton Content="Mute" Style="{StaticResource ToggleChip}" IsChecked="{Binding IsMuted, Mode=TwoWay}"/>
             <Slider Grid.Column="1" Style="{StaticResource AudoraSlider}" Minimum="0" Maximum="200" Margin="14,0"
@@ -222,7 +222,7 @@
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="210"/>
                     <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="84"/>
+                    <ColumnDefinition Width="104"/>
                     <ColumnDefinition Width="Auto"/>
                   </Grid.ColumnDefinitions>
                   <StackPanel VerticalAlignment="Center">
@@ -634,12 +634,12 @@
         <Grid Visibility="{Binding IsSettingsTab, Converter={StaticResource BoolToVis}}">
           <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
             <StackPanel MaxWidth="920" HorizontalAlignment="Left" Margin="0,0,0,16">
-              <TextBlock Text="Settings" Style="{StaticResource TitleText}" Margin="0,0,0,16"/>
+              <TextBlock Text="Settings" Style="{StaticResource TitleText}" Margin="0,0,0,10"/>
 
               <TextBlock Text="App" Style="{StaticResource GroupLabel}"/>
-              <Border Style="{StaticResource Card}" Padding="22,2" Margin="0,0,0,18">
+              <Border Style="{StaticResource Card}" Padding="22,0" Margin="0,0,0,14">
                 <StackPanel>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -651,7 +651,7 @@
                     <Button Grid.Column="1" Content="{Binding ThemeButtonText}" Command="{Binding ToggleThemeCommand}" Style="{StaticResource AudoraButton}" VerticalAlignment="Center"/>
                   </Grid>
                   <Border Style="{StaticResource RowDivider}"/>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -663,7 +663,7 @@
                     <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center" IsChecked="{Binding CloseToTray, Mode=TwoWay}" AutomationProperties.Name="Keep running in the tray"/>
                   </Grid>
                   <Border Style="{StaticResource RowDivider}"/>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -675,7 +675,7 @@
                     <ToggleButton Grid.Column="1" Style="{StaticResource AudoraSwitch}" VerticalAlignment="Center" IsChecked="{Binding MinimizeToTray, Mode=TwoWay}" AutomationProperties.Name="Hide from the taskbar when minimized"/>
                   </Grid>
                   <Border Style="{StaticResource RowDivider}"/>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -689,13 +689,13 @@
                 </StackPanel>
               </Border>
 
-              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                 <TextBlock Text="Audora and Windows audio" Style="{StaticResource GroupLabel}" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 <Button Style="{StaticResource InfoButton}" Margin="10,0,0,0" VerticalAlignment="Center" Tag="While Audora is on, it changes Windows audio only when you ask: master volume, Mute all, Make Windows default or Full control."/>
               </StackPanel>
-              <Border Style="{StaticResource Card}" Padding="22,2" Margin="0,0,0,18">
+              <Border Style="{StaticResource Card}" Padding="22,0" Margin="0,0,0,14">
                 <StackPanel>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -719,7 +719,7 @@
                     </TextBlock.Style>
                   </TextBlock>
                   <Border Style="{StaticResource RowDivider}"/>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -745,13 +745,13 @@
                 </StackPanel>
               </Border>
 
-              <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+              <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
                 <TextBlock Text="Full control" Style="{StaticResource GroupLabel}" Margin="8,0,0,0" VerticalAlignment="Center"/>
                 <Button Style="{StaticResource InfoButton}" Margin="10,0,0,0" VerticalAlignment="Center" Tag="Windows plays the default device directly. Full control routes everything through a free virtual cable, so every device gets the equalizer, boost, balance and delay. VB-CABLE has its own license and needs administrator rights."/>
               </StackPanel>
-              <Border Style="{StaticResource Card}" Padding="22,2" Margin="0,0,0,18">
+              <Border Style="{StaticResource Card}" Padding="22,0" Margin="0,0,0,14">
                 <StackPanel>
-                  <Grid Margin="0,14">
+                  <Grid Margin="0,11">
                     <Grid.ColumnDefinitions>
                       <ColumnDefinition Width="*"/>
                       <ColumnDefinition Width="Auto"/>
@@ -772,14 +772,14 @@
                               Visibility="{Binding FullControlOn, Converter={StaticResource BoolToVis}}"/>
                     </StackPanel>
                   </Grid>
-                  <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,14"
+                  <TextBlock Style="{StaticResource CaptionText}" Margin="0,0,0,11"
                              Visibility="{Binding CableMissing, Converter={StaticResource BoolToVis}}"
                              Text="The virtual cable (VB-CABLE) is separate software. Audora does not include it."/>
                 </StackPanel>
               </Border>
 
               <TextBlock Text="About" Style="{StaticResource GroupLabel}"/>
-              <Border Style="{StaticResource Card}" Padding="22,16">
+              <Border Style="{StaticResource Card}" Padding="22,12">
                 <Grid>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
