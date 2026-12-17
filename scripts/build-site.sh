@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the website into _site/ and checks it. The logo shapes are read from assets/brand and put straight
-# into the pages, so the logo can never be missing. Screenshots in assets/screenshots are used when they exist.
+# into the pages, so the logo can never be missing. The six screenshots in assets/screenshots are copied into the site.
 # SITE_URL sets the public address of the site (default: https://abinaze.github.io/Audora).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,7 +13,9 @@ if ! [[ "$SITE_URL" =~ ^https?://[A-Za-z0-9._:/-]+$ ]]; then
 fi
 
 for f in assets/brand/mark.svg assets/brand/wordmark-dark.svg assets/brand/social-preview.png \
-         site/index.html site/404.html site/style.css site/main.js; do
+         site/index.html site/404.html site/style.css site/main.js \
+         assets/screenshots/devices.png assets/screenshots/sound.png assets/screenshots/groups.png \
+         assets/screenshots/microphone.png assets/screenshots/health.png assets/screenshots/settings.png; do
   [ -f "$f" ] || { echo "Missing $f"; exit 1; }
 done
 
@@ -27,20 +29,10 @@ if [ -z "$MARK_DARK" ] || [ -z "$MARK_BLUE" ] || [ -z "$MARK_PURPLE" ] || [ -z "
   exit 1
 fi
 
-HERO=site/snippets/hero-mock.html
-[ -f assets/screenshots/devices.png ] && HERO=site/snippets/hero-shot.html
-SHOTS=/dev/null
-if [ -f assets/screenshots/sound.png ] && [ -f assets/screenshots/groups.png ]; then
-  SHOTS=site/snippets/shots.html
-fi
-
 rm -rf _site
 mkdir -p _site
 
-awk -v hero="$HERO" -v shots="$SHOTS" '
-/\{\{HERO\}\}/  { while ((getline line < hero)  > 0) print line; close(hero);  next }
-/\{\{SHOTS\}\}/ { while ((getline line < shots) > 0) print line; close(shots); next }
-{ print }' site/index.html > _site/index.html
+cp site/index.html _site/index.html
 cp site/404.html _site/404.html
 
 for page in _site/index.html _site/404.html; do
@@ -84,4 +76,4 @@ if command -v node >/dev/null 2>&1 && grep -q 'application/ld+json' _site/index.
 fi
 [ "$fail" = 0 ] || { echo "The site checks failed."; exit 1; }
 
-echo "Website built in _site/ ($(basename "$HERO"), address $SITE_URL)"
+echo "Website built in _site/ (address $SITE_URL)"

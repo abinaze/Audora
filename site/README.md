@@ -9,13 +9,13 @@ bash scripts/preview-site.sh
 
 ## How it is built
 
-- `index.html` is a template. The build puts the logo shapes (read from `assets/brand`) and the first-screen picture into it.
+- `index.html` is a template. The build puts the logo shapes (read from `assets/brand`) into it.
 - The pages use no outside fonts or scripts. The only request the site makes is to GitHub's public API, for the latest release.
 - The build also writes `404.html`, `robots.txt` and `sitemap.xml`, then checks the pages: no placeholder left, every `#link` has a target, nothing loads from another site, and the structured data is valid.
 
 ## Pictures
 
-`assets/screenshots/` holds `devices.png`, `sound.png`, `groups.png`, `microphone.png`, `health.png` and `settings.png`. `devices.png` is the picture in the first screen, and all six slide sideways in "A look inside". Replace a file and build again. Without `devices.png` the site shows a simple drawing.
+`assets/screenshots/` holds `devices.png`, `sound.png`, `groups.png`, `microphone.png`, `health.png` and `settings.png`. `devices.png` is the big picture in the first screen. Each of the next four tells one story: Devices, Sound, Voice and Health. Groups and Settings sit under "And the rest". Replace a file and build again. The build stops if one is missing.
 
 ## Download buttons
 

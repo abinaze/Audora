@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/devices.png" alt="The Audora window with a card for each device" width="900">
+  <img src="assets/screenshots/devices.png" alt="The Audora window with a card for each device" width="960">
 </p>
 
 ## Why Audora
@@ -38,7 +38,7 @@ Ready works well in our tests. Early works, but needs more testing on other PCs.
 | Many devices at once | One card per device. Switch each on or off at any time. | Ready |
 | Own volume and sound | Volume, mute, balance, delay and a ten-band equalizer per device. | Ready |
 | Groups and profiles | Save a set of devices or a sound and use it in one click. | Ready |
-| Health check | Scan Windows audio and play quiet test tones. Read-only, with undoable fixes. | Ready |
+| Health check | Scan Windows audio, spot a headset stuck in call mode, and play quiet test tones. Read-only, with undoable fixes. | Ready |
 | Voice cleaner | Removes steady noise from voices. Standard or Studio. Off by default. | Ready |
 | Cleaned microphone | Sends your cleaned voice to calls and recorders through a free virtual cable. | Early |
 | Full control | Shapes the Windows default device too. Needs a free virtual cable. | Ready |
@@ -48,12 +48,16 @@ Ready works well in our tests. Early works, but needs more testing on other PCs.
 
 <table>
   <tr>
-    <td width="50%"><img src="assets/screenshots/sound.png" alt="The Sound page with profiles and effects"><br><sub><b>Sound.</b> Profiles, equalizer and effects.</sub></td>
-    <td width="50%"><img src="assets/screenshots/groups.png" alt="The Groups page"><br><sub><b>Groups.</b> Play a saved set in one click.</sub></td>
+    <td width="50%"><img src="assets/screenshots/sound.png" alt="The Sound page with profiles and effects"><br><sub><b>Sound.</b> Profiles, effects and a ten-band equalizer that names every pitch range.</sub></td>
+    <td width="50%"><img src="assets/screenshots/microphone.png" alt="The Microphone page with noise removal"><br><sub><b>Microphone.</b> Try the voice cleaner, test it, and send it to other apps.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/microphone.png" alt="The Microphone page with noise removal"><br><sub><b>Microphone.</b> Try the voice cleaner.</sub></td>
-    <td width="50%"><img src="assets/screenshots/health.png" alt="The Health page with scan results"><br><sub><b>Health.</b> Scan Windows audio.</sub></td>
+    <td width="50%"><img src="assets/screenshots/health.png" alt="The Health page with scan results"><br><sub><b>Health.</b> Scan Windows audio. Nothing changes without your approval.</sub></td>
+    <td width="50%"><img src="assets/screenshots/groups.png" alt="The Groups page with a saved group"><br><sub><b>Groups.</b> Play a saved set of devices in one click.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/settings.png" alt="The Settings page"><br><sub><b>Settings.</b> The tray, startup and Full control.</sub></td>
+    <td width="50%" valign="top"><br><b>Dark and light.</b><br>Audora has a dark blue glass look and a light one. Switch in Settings.<br><br><b>Short words.</b><br>One short line on each page. Detail sits behind the small <b>i</b> button.</td>
   </tr>
 </table>
 
@@ -103,12 +107,13 @@ Standard (RNNoise) is light and adds 20 ms. Studio (DeepFilterNet3) is the clean
 | [Install](docs/INSTALL.md) | Installer, portable zip and checking your download |
 | [Safety](docs/SAFETY.md) | What Audora changes in Windows, and how to undo it |
 | [Noise](docs/NOISE.md) | The voice cleaners and the cleaned microphone |
-| [Health checks](docs/DIAGNOSTICS.md) | The scan, Sound Check and fixes |
+| [Health checks](docs/DIAGNOSTICS.md) | The scan, Sound Check, fixes and the Quality check |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | When something sounds wrong |
 | [Architecture](docs/ARCHITECTURE.md) | How it is built |
 | [Design](docs/DESIGN.md) | Colours, type, shapes and how we write |
-| [Lab](docs/LAB.md) and [Clean a recording](docs/CLEAN-RECORDING.md) | Measuring noise removal |
+| [Lab](docs/LAB.md) and [Clean a recording](docs/CLEAN-RECORDING.md) | Measuring noise removal, and cleaning a recording |
 | [Roadmap](docs/ROADMAP.md) | What is done and what is next |
+| [Releasing](docs/RELEASING.md) and [Going public](docs/LAUNCH-CHECKLIST.md) | For maintainers |
 | [Privacy](PRIVACY.md), [Security](SECURITY.md), [Support](SUPPORT.md) | Policies and how to get help |
 
 ## Build from source

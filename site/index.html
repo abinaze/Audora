@@ -79,44 +79,102 @@
 
   <main id="main">
     <section class="hero wrap" id="top">
-      <div class="hero-text">
-        <p class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Free for Windows 10 and 11</p>
-        <h1>Every speaker. Every headphone. One sound.</h1>
-        <p class="lead">Play Windows audio on many devices at once, each with its own volume and sound.</p>
-        <p class="actions">
-          <a class="button primary" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Setup.exe" data-download="installer">Download for Windows</a>
-          <a class="button" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Portable.zip" data-download="portable">Portable version</a>
-        </p>
-        <p class="meta"><span data-version>Free</span> · No account · No tracking</p>
-      </div>
-      {{HERO}}
+      <p class="eyebrow"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Free for Windows 10 and 11</p>
+      <h1>Every speaker. Every headphone. One sound.</h1>
+      <p class="lead">Play Windows audio on many devices at once, each with its own volume and sound.</p>
+      <p class="actions">
+        <a class="button primary" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Setup.exe" data-download="installer">Download for Windows</a>
+        <a class="button" href="https://github.com/abinaze/Audora/releases/latest/download/Audora-Portable.zip" data-download="portable">Portable version</a>
+      </p>
+      <p class="meta"><span data-version>Free</span> · No account · No tracking</p>
+      <figure class="stage window">
+        <img src="assets/screenshots/devices.png" alt="The Audora window with a card for each device" width="1600" height="899" fetchpriority="high" decoding="async">
+      </figure>
     </section>
 
-    {{SHOTS}}
-
-    <section class="wrap" id="features">
-      <h2>What it does</h2>
-      <p class="note">Ready works well in our tests. Early works, but needs more testing on other PCs.</p>
-      <div class="grid">
-        <div class="item"><span class="tag ready">Ready</span><h3>Many devices at once</h3><p>Bluetooth, USB, wired and HDMI together.</p></div>
-        <div class="item"><span class="tag ready">Ready</span><h3>Their own sound</h3><p>Volume up to 200%, mute, balance, delay and a ten-band equalizer for each.</p></div>
-        <div class="item"><span class="tag ready">Ready</span><h3>Groups and profiles</h3><p>Save a set of devices, or a sound, and use it in one click.</p></div>
-        <div class="item"><span class="tag ready">Ready</span><h3>Health check</h3><p>Scan Windows audio and play quiet test tones to hear each side.</p></div>
-        <div class="item"><span class="tag ready">Ready</span><h3>Voice cleaner</h3><p>Removes steady noise from voices. Off by default. Not for music.</p></div>
-        <div class="item"><span class="tag early">Early</span><h3>Cleaned microphone</h3><p>Sends your cleaned voice to calls and recorders through a free virtual cable.</p></div>
-        <div class="item"><span class="tag ready">Ready</span><h3>Full control</h3><p>Shapes the Windows default device too. Needs a free virtual cable.</p></div>
-        <div class="item"><span class="tag ready">Ready</span><h3>Private</h3><p>No account, no tracking. The app never uses the internet.</p></div>
-      </div>
+    <section class="wrap facts" aria-label="At a glance">
+      <p class="fact"><b>Starts off</b><span>Changes Windows only when you ask.</span></p>
+      <p class="fact"><b>Private</b><span>No account. The app never uses the internet.</span></p>
+      <p class="fact"><b>Yours to keep</b><span>Free for personal and noncommercial use.</span></p>
     </section>
 
-    <section class="wrap" id="voice">
-      <h2>A cleaner voice</h2>
-      <p class="note">Choose a voice cleaner for each device and microphone. It is made for talking, not for music.</p>
-      <div class="two">
-        <div class="box"><h3>Standard</h3><p>Light on your processor and adds 20 ms. A good start for calls.</p></div>
-        <div class="box"><h3>Studio</h3><p>The cleanest in our lab tests on 60 speech clips. Uses more of your processor and adds 40 ms.</p></div>
+    <section class="story wrap" id="features">
+      <div class="story-text reveal">
+        <p class="tags"><span class="tag ready">Ready</span></p>
+        <h2>Play on every device</h2>
+        <p class="lead">Bluetooth, USB, wired and HDMI, together. Switch each one on or off at any time.</p>
+        <ul class="ticks">
+          <li>Volume up to 200%, mute and balance for each device</li>
+          <li>A delay for each device lines up Bluetooth with wired</li>
+          <li>Save a set as a group and play it in one click</li>
+        </ul>
       </div>
-      <p class="small">This is not noise cancelling for headphones. That needs microphones at your ear and a very fast chip. A PC cannot do it.</p>
+      <figure class="window reveal">
+        <img src="assets/screenshots/devices.png" alt="The Devices page with a card for each device" width="1600" height="899" loading="lazy" decoding="async">
+      </figure>
+    </section>
+    <section class="story wrap flip">
+      <div class="story-text reveal">
+        <p class="tags"><span class="tag ready">Ready</span></p>
+        <h2>Give each one its own sound</h2>
+        <p class="lead">Pick a profile, or let Smart choose from the app in front.</p>
+        <ul class="ticks">
+          <li>Music, Movie, Communication and Gaming profiles</li>
+          <li>Bass, treble, voice clarity, volume stabilizer and surround</li>
+          <li>A ten-band equalizer that names every pitch range</li>
+        </ul>
+      </div>
+      <figure class="window reveal">
+        <img src="assets/screenshots/sound.png" alt="The Sound page with profiles and effects" width="1600" height="899" loading="lazy" decoding="async">
+      </figure>
+    </section>
+    <section class="story wrap" id="voice">
+      <div class="story-text reveal">
+        <p class="tags"><span class="tag ready">Ready</span> <span class="tag early">Cleaned microphone: Early</span></p>
+        <h2>A cleaner voice</h2>
+        <p class="lead">Removes steady noise from voices. It is made for talking, not for music.</p>
+        <ul class="ticks">
+          <li>Standard is light and adds 20 ms. Studio is the cleanest in our lab tests and adds 40 ms</li>
+          <li>Test your microphone and play back the sound before and after</li>
+          <li>Send the cleaned voice to calls through a free virtual cable</li>
+        </ul>
+        <p class="small">This is not noise cancelling for headphones. That needs microphones at your ear and a very fast chip. A PC cannot do it.</p>
+      </div>
+      <figure class="window reveal">
+        <img src="assets/screenshots/microphone.png" alt="The Microphone page with noise removal" width="1600" height="899" loading="lazy" decoding="async">
+      </figure>
+    </section>
+    <section class="story wrap flip">
+      <div class="story-text reveal">
+        <p class="tags"><span class="tag ready">Ready</span></p>
+        <h2>Find out why it sounds wrong</h2>
+        <p class="lead">Scan Windows audio, play a quiet tone on each side and see what Windows measured.</p>
+        <ul class="ticks">
+          <li>Read-only. Fixes ask first and can be undone</li>
+          <li>Spots muted devices, Windows Mono audio and a headset stuck in call mode</li>
+          <li>Nothing is saved or sent</li>
+        </ul>
+      </div>
+      <figure class="window reveal">
+        <img src="assets/screenshots/health.png" alt="The Health page with scan results" width="1600" height="899" loading="lazy" decoding="async">
+      </figure>
+    </section>
+    <section class="wrap" id="more">
+      <h2>And the rest</h2>
+      <div class="duo">
+        <article class="item reveal">
+          <span class="tag ready">Ready</span>
+          <h3>Groups</h3>
+          <p>Save the devices you play on together, such as Living room, and play them in one click.</p>
+          <img src="assets/screenshots/groups.png" alt="The Groups page with a saved group" width="1600" height="899" loading="lazy" decoding="async">
+        </article>
+        <article class="item reveal">
+          <span class="tag ready">Ready</span>
+          <h3>Tray, startup and Full control</h3>
+          <p>Run quietly in the tray and start with Windows. Shape the Windows default device too, with a free virtual cable.</p>
+          <img src="assets/screenshots/settings.png" alt="The Settings page" width="1600" height="899" loading="lazy" decoding="async">
+        </article>
+      </div>
     </section>
 
     <section class="wrap" id="safety">
@@ -171,6 +229,7 @@
       <details><summary>How many Bluetooth devices can play at once?</summary><p>That depends on your PC's Bluetooth adapter, usually two to four. Audora has no limit of its own.</p></details>
       <details><summary>Why is one device a little behind?</summary><p>Windows plays the default device directly, and Audora copies the sound to the rest. Bluetooth is usually the most behind. Each device has its own delay setting to line them up.</p></details>
       <details><summary>Why can't I change my default device's sound?</summary><p>Windows plays it directly. Turn on Full control in Settings, with a free virtual cable, and every device can be changed.</p></details>
+      <details><summary>Why does my Bluetooth headset sound thin?</summary><p>Windows switches a headset to its mono call profile while any app uses its microphone. Close those apps and the stereo sound usually returns. Health, Scan tells you when a headset is stuck in call mode.</p></details>
       <details><summary>Which versions of Windows work?</summary><p>Windows 10 (1809 or newer) and Windows 11, 64-bit.</p></details>
       <details><summary>How do I uninstall it?</summary><p>Windows Settings, Apps, Audora, Uninstall. For the portable version, delete the folder. Uninstall asks before it deletes your settings.</p></details>
     </section>
