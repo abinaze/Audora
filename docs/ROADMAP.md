@@ -20,7 +20,6 @@
 | Work | Why |
 | --- | --- |
 | Find out why some devices sound worse through Audora | Reported on one device. The Quality check already cleared one Bluetooth headphone, so the next step is the device that has the problem |
-| Retake the screenshots and add installer pictures | The current ones show an old state |
 | Branded installer pictures and a dark installer on Inno Setup 6.6 | The installer should feel as polished as the app |
 | Motion and an animated logo | Small, careful animation, and it respects reduced motion |
 | Settings migration check and tests for the view models | Old settings files must always load |

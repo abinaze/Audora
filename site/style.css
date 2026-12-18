@@ -181,7 +181,7 @@ footer { padding-block: 36px 48px; color: var(--muted); font-size: .85rem; }
   .bar { flex-direction: column; align-items: flex-start; }
   .story, .story.flip { grid-template-columns: 1fr; gap: 24px; }
   .story.flip .story-text { order: 0; }
-  .hero { padding-block: 48px 16px; }
+  .hero { padding-block: 32px 16px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -207,9 +207,9 @@ code { font: .9em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
 .notfound .lead { margin-inline: auto; }
 
 /* first screen: a centred headline and one large window */
-.hero { text-align: center; padding-block: 64px 24px; }
-.hero h1 { font-size: clamp(2.2rem, 6vw, 4rem); max-width: 14em; margin-inline: auto; letter-spacing: -0.03em; }
-.lead { font-size: 1.12rem; color: var(--muted); margin: 14px 0 24px; max-width: 30em; }
+.hero { text-align: center; padding-block: 36px 24px; }
+.hero h1 { font-size: clamp(2.1rem, 5.4vw, 3.5rem); max-width: 14em; margin-inline: auto; letter-spacing: -0.03em; }
+.lead { font-size: 1.12rem; color: var(--muted); margin: 12px 0 20px; max-width: 30em; }
 .hero .lead { margin-inline: auto; }
 .hero .actions { justify-content: center; }
 .hero .eyebrow { display: flex; align-items: center; justify-content: center; }
@@ -265,7 +265,7 @@ code { font: .9em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
 @media (max-width: 820px) {
   .story, .story.flip { grid-template-columns: 1fr; gap: 24px; padding-block: 40px; }
   .story.flip .story-text { order: 0; }
-  .hero { padding-block: 48px 16px; }
+  .hero { padding-block: 32px 16px; }
   .stage { margin-top: 32px; }
   .duo { grid-template-columns: 1fr; }
 }
@@ -300,7 +300,7 @@ code { font: .9em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
 :root[data-theme="light"] .shot-light { display: block; }
 
 /* the big window in the first screen keeps its space above it */
-.hero .stage { margin: 44px auto 0; }
+.hero .stage { margin: 36px auto 0; }
 
 /* narrow screens: a compact header that scrolls away instead of covering the page */
 @media (max-width: 820px) {

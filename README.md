@@ -56,7 +56,7 @@ Audora has a dark blue glass look and a light look. You switch in Settings. Both
 <table>
   <tr>
     <td width="50%"><img src="assets/screenshots/sound.png" alt="The Sound page in the dark look"><br><sub><b>Sound.</b> Profiles, effects and a ten-band equalizer that names every pitch range.</sub></td>
-    <td width="50%"><img src="assets/screenshots/microphone.png" alt="The Microphone page in the dark look"><br><sub><b>Microphone.</b> Try the voice cleaner, test it, and send it to other apps.</sub></td>
+    <td width="50%"><img src="assets/screenshots/microphone.png" alt="The Microphone page in the dark look"><br><sub><b>Microphone.</b> Pick a microphone, switch Studio or Standard and test it on the same page, then send it to other apps.</sub></td>
   </tr>
   <tr>
     <td width="50%"><img src="assets/screenshots/health.png" alt="The Health page in the dark look"><br><sub><b>Health.</b> Scan Windows audio. Nothing changes without your approval.</sub></td>
@@ -78,6 +78,10 @@ Audora has a dark blue glass look and a light look. You switch in Settings. Both
   <tr>
     <td width="50%"><img src="assets/screenshots/groups-light.png" alt="The Groups page in the light look"><br><sub><b>Groups.</b> A saved group playing on three devices.</sub></td>
     <td width="50%"><img src="assets/screenshots/settings-light.png" alt="The Settings page in the light look"><br><sub><b>Settings.</b> Switch between the two looks here.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/microphone-light.png" alt="The Microphone page in the light look"><br><sub><b>Microphone.</b> Test the cleaned voice and compare the two engines.</sub></td>
+    <td width="50%" valign="top"><br><b>The website too.</b><br>It follows your system setting and has a sun or moon button to choose.</td>
   </tr>
 </table>
 

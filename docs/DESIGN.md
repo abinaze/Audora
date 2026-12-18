@@ -8,6 +8,7 @@ keep the style files in step with this page.
 Audora is made of glass. A deep blue backdrop carries two soft glows, purple at the top left and blue at the bottom right.
 In the dark theme, cards, the sidebar and the bars are dark blue glass, a little lighter than the window, with a light edge on top. The white text is slightly dimmed, which is easier on tired eyes.
 Round shapes, large titles, one main action per screen. The light theme is see-through white over a pale backdrop.
+The website wears the same two looks. It follows the visitor's system setting, has a sun or moon button to choose, and shows a dark or a light picture of each page to match.
 
 ## Principles
 
