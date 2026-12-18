@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Builds the website into _site/ and checks it. The logo shapes are read from assets/brand and put straight
-# into the pages, so the logo can never be missing. The six screenshots in assets/screenshots are copied into the site.
+# into the pages, so the logo can never be missing. The twelve screenshots in assets/screenshots (six dark, six light) are copied into the site.
 # SITE_URL sets the public address of the site (default: https://abinaze.github.io/Audora).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -13,10 +13,13 @@ if ! [[ "$SITE_URL" =~ ^https?://[A-Za-z0-9._:/-]+$ ]]; then
 fi
 
 for f in assets/brand/mark.svg assets/brand/wordmark-dark.svg assets/brand/social-preview.png \
-         site/index.html site/404.html site/style.css site/main.js \
-         assets/screenshots/devices.png assets/screenshots/sound.png assets/screenshots/groups.png \
-         assets/screenshots/microphone.png assets/screenshots/health.png assets/screenshots/settings.png; do
+         site/index.html site/404.html site/style.css site/main.js site/theme.js; do
   [ -f "$f" ] || { echo "Missing $f"; exit 1; }
+done
+for shot in devices sound groups microphone health settings; do
+  for f in "assets/screenshots/$shot.png" "assets/screenshots/$shot-light.png"; do
+    [ -f "$f" ] || { echo "Missing $f (every screenshot needs a dark and a light picture)"; exit 1; }
+  done
 done
 
 shape() { sed -n "s|.*fill=\"$1\" d=\"\([^\"]*\)\".*|\1|p" assets/brand/mark.svg | head -n 1; }
@@ -39,7 +42,7 @@ for page in _site/index.html _site/404.html; do
   sed -i "s|{{MARK_DARK}}|$MARK_DARK|; s|{{MARK_BLUE}}|$MARK_BLUE|; s|{{MARK_PURPLE}}|$MARK_PURPLE|; s|{{WORDMARK}}|$WORDMARK|; s|{{SITE_URL}}|$SITE_URL|g" "$page"
 done
 
-cp site/style.css site/main.js _site/
+cp site/style.css site/main.js site/theme.js _site/
 cp assets/brand/mark.svg _site/favicon.svg
 cp assets/brand/social-preview.png _site/social-preview.png
 if [ -d assets/screenshots ]; then
@@ -62,11 +65,14 @@ for page in _site/index.html _site/404.html; do
     grep -q "id=\"$id\"" "$page" || { echo "$page: a link to #$id has no matching id"; fail=1; }
   done
 done
-if grep -n 'src="http' _site/*.html; then
+for shot in $(grep -o 'assets/screenshots/[A-Za-z0-9-]*\.png' _site/index.html | sort -u); do
+  [ -f "_site/$shot" ] || { echo "The page uses $shot but it is not in the site."; fail=1; }
+done
+if grep -n 'src="http' _site/*.html | grep -v "src=\"$SITE_URL/"; then
   echo "A page loads a script or image from another site. The content policy blocks that."
   fail=1
 fi
-for f in index.html 404.html style.css main.js favicon.svg social-preview.png robots.txt sitemap.xml .nojekyll; do
+for f in index.html 404.html style.css main.js theme.js favicon.svg social-preview.png robots.txt sitemap.xml .nojekyll; do
   [ -f "_site/$f" ] || { echo "Missing _site/$f"; fail=1; }
 done
 if command -v node >/dev/null 2>&1 && grep -q 'application/ld+json' _site/index.html; then

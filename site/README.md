@@ -15,7 +15,11 @@ bash scripts/preview-site.sh
 
 ## Pictures
 
-`assets/screenshots/` holds `devices.png`, `sound.png`, `groups.png`, `microphone.png`, `health.png` and `settings.png`. `devices.png` is the big picture in the first screen. Each of the next four tells one story: Devices, Sound, Voice and Health. Groups and Settings sit under "And the rest". Replace a file and build again. The build stops if one is missing.
+`assets/screenshots/` holds six pages in two looks: `devices.png`, `sound.png`, `groups.png`, `microphone.png`, `health.png` and `settings.png` (dark), and the same names with `-light` before `.png`. Each is 1600 pixels wide. The page shows the one that matches the visitor's system, and the sun or moon button in the header lets them choose. `devices` is the big picture in the first screen. Each of the next four tells one story: Devices, Sound, Voice and Health. Groups and Settings sit under "And the rest". Replace a file and build again. The build stops if one is missing.
+
+## Light and dark
+
+`style.css` holds the colours as variables. The dark look is the default, the light look follows the system setting, and `theme.js` lets the visitor choose by hand. The choice is kept in the browser's local storage, never in a cookie, and never sent anywhere. Screenshots use `<picture>` with a dark source, so only one image is downloaded.
 
 ## Download buttons
 
