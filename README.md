@@ -17,9 +17,12 @@
   <a href="CHANGELOG.md">Changes</a>
 </p>
 
-<p align="center">
-  <img src="assets/screenshots/devices.png" alt="The Audora window with a card for each device" width="960">
-</p>
+<table align="center">
+  <tr>
+    <td width="50%"><img src="assets/screenshots/devices.png" alt="The Audora window in the dark look, with a card for each device"><br><sub align="center"><b>Dark</b></sub></td>
+    <td width="50%"><img src="assets/screenshots/devices-light.png" alt="The Audora window in the light look, with a card for each device"><br><sub align="center"><b>Light</b></sub></td>
+  </tr>
+</table>
 
 ## Why Audora
 
@@ -46,18 +49,35 @@ Ready works well in our tests. Early works, but needs more testing on other PCs.
 
 ## Screenshots
 
+Audora has a dark blue glass look and a light look. You switch in Settings. Both have the same layout and the same short words.
+
+### Dark
+
 <table>
   <tr>
-    <td width="50%"><img src="assets/screenshots/sound.png" alt="The Sound page with profiles and effects"><br><sub><b>Sound.</b> Profiles, effects and a ten-band equalizer that names every pitch range.</sub></td>
-    <td width="50%"><img src="assets/screenshots/microphone.png" alt="The Microphone page with noise removal"><br><sub><b>Microphone.</b> Try the voice cleaner, test it, and send it to other apps.</sub></td>
+    <td width="50%"><img src="assets/screenshots/sound.png" alt="The Sound page in the dark look"><br><sub><b>Sound.</b> Profiles, effects and a ten-band equalizer that names every pitch range.</sub></td>
+    <td width="50%"><img src="assets/screenshots/microphone.png" alt="The Microphone page in the dark look"><br><sub><b>Microphone.</b> Try the voice cleaner, test it, and send it to other apps.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/health.png" alt="The Health page with scan results"><br><sub><b>Health.</b> Scan Windows audio. Nothing changes without your approval.</sub></td>
-    <td width="50%"><img src="assets/screenshots/groups.png" alt="The Groups page with a saved group"><br><sub><b>Groups.</b> Play a saved set of devices in one click.</sub></td>
+    <td width="50%"><img src="assets/screenshots/health.png" alt="The Health page in the dark look"><br><sub><b>Health.</b> Scan Windows audio. Nothing changes without your approval.</sub></td>
+    <td width="50%"><img src="assets/screenshots/groups.png" alt="The Groups page in the dark look"><br><sub><b>Groups.</b> Play a saved set of devices in one click.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="assets/screenshots/settings.png" alt="The Settings page"><br><sub><b>Settings.</b> The tray, startup and Full control.</sub></td>
-    <td width="50%" valign="top"><br><b>Dark and light.</b><br>Audora has a dark blue glass look and a light one. Switch in Settings.<br><br><b>Short words.</b><br>One short line on each page. Detail sits behind the small <b>i</b> button.</td>
+    <td width="50%"><img src="assets/screenshots/settings.png" alt="The Settings page in the dark look"><br><sub><b>Settings.</b> The tray, startup and Full control.</sub></td>
+    <td width="50%" valign="top"><br><b>Short words.</b><br>One short line on each page. Detail sits behind the small <b>i</b> button.<br><br><b>Calm controls.</b><br>The parts most people leave alone, such as Bluetooth and the advanced equalizer, sit in dropdowns.</td>
+  </tr>
+</table>
+
+### Light
+
+<table>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/sound-light.png" alt="The Sound page in the light look"><br><sub><b>Sound.</b> The same controls on a pale glass backdrop.</sub></td>
+    <td width="50%"><img src="assets/screenshots/health-light.png" alt="The Health page in the light look"><br><sub><b>Health.</b> Readable in daylight.</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/screenshots/groups-light.png" alt="The Groups page in the light look"><br><sub><b>Groups.</b> A saved group playing on three devices.</sub></td>
+    <td width="50%"><img src="assets/screenshots/settings-light.png" alt="The Settings page in the light look"><br><sub><b>Settings.</b> Switch between the two looks here.</sub></td>
   </tr>
 </table>
 
