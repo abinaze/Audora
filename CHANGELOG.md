@@ -57,6 +57,7 @@ All notable changes are listed here. The format follows
 - A clean command in the command-line tool removes noise from the sound of a recording or a video, for example a screen recording, and writes a new WAV file with the same timing. See docs/CLEAN-RECORDING.md
 
 ### Changed
+- The website's scroll bar matches the look, and its header stays on top when the window is narrow, down to phone width
 - The website's first screen is tighter, so the Download button sits higher, and the README and website show the new Sound and Microphone pages in both looks
 - The website follows the system's light or dark setting, shows matching screenshots, and has a sun or moon button to choose; the first screen has one Download button
 - New screenshots in the README and on the website, and a redesigned website: a big first screen, then one short story each for Devices, Sound, Voice and Health
