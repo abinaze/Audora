@@ -18,14 +18,7 @@
     return root.getAttribute("data-theme") || (query && !query.matches ? "dark" : "light");
   }
 
-  // Screenshots come in a dark and a light version inside <picture>. Once the visitor chooses,
-  // the dark source is switched on or off by hand, because the system setting no longer decides.
-  function syncPictures(theme) {
-    var sources = document.querySelectorAll('picture source[media*="prefers-color-scheme"]');
-    for (var i = 0; i < sources.length; i++) {
-      sources[i].setAttribute("media", theme === "dark" ? "all" : "not all");
-    }
-  }
+  // The screenshots come in a dark and a light version. The style sheet shows the one that fits the look.
 
   function syncButton(theme) {
     var button = document.getElementById("theme-toggle");
@@ -40,14 +33,12 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     var button = document.getElementById("theme-toggle");
-    if (saved) syncPictures(saved);
     if (!button) return;
     syncButton(current());
     button.hidden = false;
     button.addEventListener("click", function () {
       var next = current() === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
-      syncPictures(next);
       syncButton(next);
       try {
         window.localStorage.setItem(KEY, next);

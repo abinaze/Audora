@@ -19,7 +19,7 @@ bash scripts/preview-site.sh
 
 ## Light and dark
 
-`style.css` holds the colours as variables. The dark look is the default, the light look follows the system setting, and `theme.js` lets the visitor choose by hand. The choice is kept in the browser's local storage, never in a cookie, and never sent anywhere. Screenshots use `<picture>` with a dark source, so only one image is downloaded.
+`style.css` holds the colours as variables. The dark look is the default, the light look follows the system setting, and `theme.js` lets the visitor choose by hand. The choice is kept in the browser's local storage, never in a cookie, and never sent anywhere. Each screenshot is two plain images, one dark and one light. The style sheet shows the one that fits the look, and the hidden one is lazy, so the browser does not download it.
 
 ## Download buttons
 
