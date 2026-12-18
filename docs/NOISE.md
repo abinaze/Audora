@@ -15,7 +15,7 @@ For your own microphone:
 
 1. Open **Microphone**, then **Your microphone**. Pick the microphone.
 2. Switch **Noise removal** on and choose an engine and strength.
-3. Open **Test** and press **Test microphone**. It listens for up to 15 seconds and shows the level before and after.
+3. Press **Test microphone** below. It listens for up to 15 seconds and shows the level before and after. Change noise removal or strength while it listens to see the effect. Picking another engine starts the test again.
 
 ## Choose a mode
 

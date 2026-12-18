@@ -38,7 +38,7 @@
         <TextBlock Text="Sound" Style="{StaticResource TitleText}"/>
         <Button Style="{StaticResource InfoButton}" Margin="12,8,0,0" VerticalAlignment="Center" Tag="The Windows default device cannot be changed unless Full control is on in Settings."/>
       </StackPanel>
-      <TextBlock Style="{StaticResource SubtitleText}" Margin="0,4,0,16"
+      <TextBlock Style="{StaticResource SubtitleText}" Margin="0,4,0,14"
                  Text="Pick a profile, or let Smart choose. Changes apply to the devices Audora plays on."/>
 
       <!-- Where the sound goes, and which profile -->
@@ -82,16 +82,16 @@
       </Border>
 
       <!-- Effects -->
-      <Border Style="{StaticResource Card}" Padding="22,16" Margin="0,0,0,12">
+      <Border Style="{StaticResource Card}" Padding="22,14" Margin="0,0,0,10">
         <StackPanel>
-          <Grid Margin="0,0,0,12">
+          <Grid Margin="0,0,0,8">
             <TextBlock Text="Effects" Style="{StaticResource LeadText}"/>
             <TextBlock Text="{Binding TargetTitle}" Style="{StaticResource CaptionText}" HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
 
           <Grid>
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="320"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
@@ -103,9 +103,9 @@
             <TextBlock Grid.Column="2" Text="{Binding BassText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,9,0,0">
+          <Grid Margin="0,6,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="320"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
@@ -117,9 +117,9 @@
             <TextBlock Grid.Column="2" Text="{Binding TrebleText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,9,0,0">
+          <Grid Margin="0,6,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="320"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
@@ -132,9 +132,9 @@
             <TextBlock Grid.Column="2" Text="{Binding VoiceText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,9,0,0">
+          <Grid Margin="0,6,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="320"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
@@ -147,9 +147,9 @@
             <TextBlock Grid.Column="2" Text="{Binding StabilizerText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,9,0,0">
+          <Grid Margin="0,6,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="320"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
@@ -162,9 +162,9 @@
             <TextBlock Grid.Column="2" Text="{Binding VirtualizerText}" Style="{StaticResource ValueText}"
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
-          <Grid Margin="0,9,0,0">
+          <Grid Margin="0,6,0,0">
             <Grid.ColumnDefinitions>
-              <ColumnDefinition Width="220"/>
+              <ColumnDefinition Width="320"/>
               <ColumnDefinition Width="*"/>
               <ColumnDefinition Width="70"/>
             </Grid.ColumnDefinitions>
@@ -177,7 +177,7 @@
                        HorizontalAlignment="Right" VerticalAlignment="Center"/>
           </Grid>
 
-          <Border Style="{StaticResource RowDivider}" Margin="0,14,0,12"/>
+          <Border Style="{StaticResource RowDivider}" Margin="0,12,0,10"/>
 
           <WrapPanel>
             <Button Content="Back to Original" Style="{StaticResource AudoraButton}" VerticalAlignment="Center" Margin="0,0,8,0"

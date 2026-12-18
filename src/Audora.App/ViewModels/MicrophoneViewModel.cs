@@ -11,8 +11,10 @@ using Audora.Core.Settings;
 namespace Audora.App.ViewModels;
 
 /// <summary>One microphone you can pick.</summary>
-public sealed class MicrophoneChoice
+public sealed class MicrophoneChoice : ObservableObject
 {
+    private bool _isActive;
+
     public MicrophoneChoice(string id, string name, bool isDefault)
     {
         Id = id;
@@ -28,6 +30,13 @@ public sealed class MicrophoneChoice
     public bool IsDefault { get; }
 
     public string Label { get; }
+
+    /// <summary>True for the microphone that is picked now. It is highlighted.</summary>
+    public bool IsActive
+    {
+        get => _isActive;
+        set => Set(ref _isActive, value);
+    }
 }
 
 /// <summary>
@@ -224,14 +233,14 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
         }
     }
 
-    /// <summary>"Studio" or "Standard". It is used from the next test and saved with the microphone.</summary>
+    /// <summary>"Studio" or "Standard", saved with the microphone. Changing it during a test starts the test again with the new engine.</summary>
     public string NoiseEngine
     {
         get => _engine;
         set
         {
             var engine = NoiseEngines.Normalize(value);
-            if (_testing || !Set(ref _engine, engine))
+            if (_starting || !Set(ref _engine, engine))
             {
                 return;
             }
@@ -241,12 +250,19 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
                 Remember();
             }
 
+            // A running test uses one engine, so a new engine means a new test.
+            if (_testing && !_applying)
+            {
+                EndTest(false);
+                StartTest();
+            }
+
             UpdateEngineText();
         }
     }
 
-    /// <summary>The engine can be changed while no test is running.</summary>
-    public bool CanChangeEngine => _selected is not null && !_testing;
+    /// <summary>The engine can be changed at any time, also while a test is running.</summary>
+    public bool CanChangeEngine => _selected is not null;
 
     /// <summary>A plain sentence about the engine in use, or why Standard is used instead.</summary>
     public string EngineText
@@ -339,10 +355,16 @@ public sealed class MicrophoneViewModel : ObservableObject, IDisposable
     {
         if (_testing)
         {
+            Status = "Stop the test to pick another microphone.";
             return;
         }
 
         _selected = choice;
+        foreach (var microphone in Microphones)
+        {
+            microphone.IsActive = ReferenceEquals(microphone, choice);
+        }
+
         _applying = true;
         try
         {

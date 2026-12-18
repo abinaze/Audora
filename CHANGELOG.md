@@ -64,7 +64,9 @@ All notable changes are listed here. The format follows
 - The dark theme uses dark blue glass, a little lighter than the window, and slightly dimmed white text, which is easier on the eyes
 - Bluetooth, saved devices and virtual cables share one dropdown on the Devices page, with one view for each
 - Virtual cables are one small dropdown on the Devices page instead of two large cards
-- The Microphone page has a separate Test view, so no view needs scrolling
+- The Microphone test sits on the Your microphone view, right under noise removal, and the microphone you picked is highlighted
+- Switching between Studio and Standard during a microphone test starts the test again with the new engine, so you can see and play back the difference
+- The Sound page is a little more compact, so the Advanced equalizer fits at the bottom of a full-height window
 - Controls no longer draw a blue border after a click or when reached by keyboard
 - Settings, About has a Get the latest version button that opens the Audora website, where the newest download is
 - Bluetooth and Saved devices are dropdowns on the Devices page, and the advanced equalizer is a dropdown that names what each pitch range does
