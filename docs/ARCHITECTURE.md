@@ -93,7 +93,7 @@ The desktop app is WPF with the model-view-viewmodel pattern.
 
 | What | Where |
 | --- | --- |
-| Settings | `%LOCALAPPDATA%\Audora\settings.json`, replaced in one step so a crash cannot leave half a file |
+| Settings | `%LOCALAPPDATA%\Audora\settings.json`, replaced in one step so a crash cannot leave half a file. A file that cannot be read as settings is kept as `settings.json.bad`. A file that is only busy is tried again and never moved |
 | Default microphone note | `%LOCALAPPDATA%\Audora\input-restore.json`, only while Audora holds the default microphone |
 | Log | `%LOCALAPPDATA%\Audora\logs\audora.log`, rotated at 1 MB |
 | Start with Windows | One entry in your own Windows startup list |

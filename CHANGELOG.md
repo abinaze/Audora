@@ -84,6 +84,7 @@ All notable changes are listed here. The format follows
 - The website lists every feature, has a safety section, more questions, sharing tags, a 404 page and a sitemap, and the build checks the pages
 
 ### Fixed
+- Settings that another program held for a moment, or that held an empty entry, are no longer set aside as damaged, so Audora keeps your devices, groups and sounds. Saved volume, balance and delay outside what the controls allow are brought back into range
 - A device muted with the Mute button is unmuted when the Windows default device changes
 - The scan describes a muted microphone as not recording
 - Quitting Audora gives back the Windows sound that its Mute button muted, and the log now says when Audora mutes or unmutes
