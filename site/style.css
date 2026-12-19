@@ -278,7 +278,7 @@ code { font: .9em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
 
 /* header: theme button and a Download button on the right, like a floating toolbar */
 .tools { display: flex; align-items: center; gap: 10px; }
-.button.small { min-height: 38px; padding: 0 18px; border-radius: 12px; font-size: .88rem; }
+.button.compact { min-height: 38px; padding: 0 18px; border-radius: 12px; font-size: .88rem; }
 .button.large { min-height: 54px; padding: 0 34px; border-radius: 16px; font-size: 1.02rem; box-shadow: 0 14px 34px -14px rgba(126, 51, 245, .8); }
 .icon { display: inline-grid; place-items: center; width: 38px; height: 38px; padding: 0; border-radius: 12px; cursor: pointer;
   color: var(--text); background: var(--glass-2); border: 1px solid var(--edge); transition: background .15s, transform .1s; }
@@ -324,7 +324,7 @@ code { font: .9em/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace; backgr
   .brand { gap: 8px; min-width: 0; }
   .wordmark { width: 118px; height: 10px; }
   .tools { gap: 8px; }
-  .button.small { padding: 0 14px; }
+  .button.compact { padding: 0 14px; }
 }
 
 /* scroll bars follow the look: a slim rounded thumb on a clear track, like the app */
